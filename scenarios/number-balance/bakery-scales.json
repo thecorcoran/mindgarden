@@ -1,0 +1,22 @@
+{
+  "id": "bakery-scales",
+  "engine": "number-balance",
+  "title": "Bakery Scales",
+  "ageRange": "7-10",
+  "skillTag": "Algebraic Equivalence",
+  "description": "Balance a 15-unit loaf of sourdough by combining weights on the right pan.",
+  "defaultSeed": 101,
+  "fixedLeftWeights": [15],
+  "availableWeights": [2, 4, 5, 6, 8, 10],
+  "allowLeftPan": false,
+  "hintText": "Try starting with a large weight like 10 or 8, then see what single weight or pair completes 15.",
+  "completionBadge": "Balanced Baker",
+  "pedagogy": {
+    "cognitiveSkill": "Additive Decomposition & Number Equivalence",
+    "learningGoal": "Helps learners see numbers as flexible sums (e.g., 15 = 10 + 5 = 6 + 5 + 4) rather than rigid single symbols.",
+    "discussionPrompts": [
+      "Can you find a second, completely different combination of weights that also balances 15?",
+      "Which weight combination uses the fewest pieces? Which uses the most?"
+    ]
+  }
+}

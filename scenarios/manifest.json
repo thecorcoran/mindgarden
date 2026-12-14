@@ -1,0 +1,74 @@
+{
+  "version": "1.0.0",
+  "engines": [
+    {
+      "id": "number-balance",
+      "name": "Number Balance",
+      "description": "Tactile pan-balance puzzles that build algebraic intuition and flexible number sense.",
+      "scenarios": [
+        {
+          "id": "bakery-scales",
+          "title": "Bakery Scales",
+          "ageRange": "7-10",
+          "skillTag": "Algebraic Equivalence",
+          "description": "Balance a 15-unit loaf of sourdough by combining weights on the right pan.",
+          "path": "scenarios/number-balance/bakery-scales.json"
+        },
+        {
+          "id": "alchemist-weights",
+          "title": "Alchemist's Counterweight",
+          "ageRange": "9-14",
+          "skillTag": "Algebraic Equivalence",
+          "description": "Place weights on both pans to discover a counterweight equation.",
+          "path": "scenarios/number-balance/alchemist-weights.json"
+        }
+      ]
+    },
+    {
+      "id": "starlight-grid",
+      "name": "Starlight Grid",
+      "description": "Calm lantern-toggle puzzles that reward spatial symmetry and parity reasoning.",
+      "scenarios": [
+        {
+          "id": "firefly-garden",
+          "title": "Firefly Garden",
+          "ageRange": "7-10",
+          "skillTag": "Spatial Symmetry",
+          "description": "Light up every lantern in the 3×3 garden using + toggle patterns.",
+          "path": "scenarios/starlight-grid/firefly-garden.json"
+        },
+        {
+          "id": "constellation-vault",
+          "title": "Constellation Vault",
+          "ageRange": "10-14",
+          "skillTag": "Parity & Inverse Logic",
+          "description": "Restore all 16 stars in the 4×4 vault using diagonal × toggle patterns.",
+          "path": "scenarios/starlight-grid/constellation-vault.json"
+        }
+      ]
+    },
+    {
+      "id": "card-policy",
+      "name": "Policy Deck",
+      "description": "Historically grounded decision decks where you balance four interdependent community meters.",
+      "scenarios": [
+        {
+          "id": "homestead-1846",
+          "title": "1846 Homestead Steward",
+          "ageRange": "9-14",
+          "skillTag": "Resource Trade-offs",
+          "description": "Balance Food, Timber, Morale, and Treasury across 12 seasonal frontier decisions.",
+          "path": "scenarios/card-policy/homestead-1846.json"
+        },
+        {
+          "id": "roman-aqueduct-100ad",
+          "title": "Roman Aqueduct Commissioner (100 AD)",
+          "ageRange": "10-14",
+          "skillTag": "Systems trade-offs & civic budgeting",
+          "description": "Balance Water Flow, Treasury, Civic Trust, and Stonework across 12 Roman civic decrees.",
+          "path": "scenarios/card-policy/roman-aqueduct-100ad.json"
+        }
+      ]
+    }
+  ]
+}

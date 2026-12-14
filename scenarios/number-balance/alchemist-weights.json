@@ -1,0 +1,22 @@
+{
+  "id": "alchemist-weights",
+  "engine": "number-balance",
+  "title": "Alchemist's Counterweight",
+  "ageRange": "9-14",
+  "skillTag": "Algebraic Equivalence",
+  "description": "No combination on the right pan alone equals 11. Place weights on BOTH pans to discover a counterweight equation.",
+  "defaultSeed": 202,
+  "fixedLeftWeights": [11],
+  "availableWeights": [3, 7, 12, 16, 20],
+  "allowLeftPan": true,
+  "hintText": "Adding a weight to the left pan raises the target (for example, 11 + 12 = 23). Can two remaining weights on the right make that new total?",
+  "completionBadge": "Master of Equilibrium",
+  "pedagogy": {
+    "cognitiveSkill": "Pre-Algebraic Counterbalancing (x + a = b + c)",
+    "learningGoal": "Builds intuition for moving terms across an equals sign by physically balancing both sides of a scale.",
+    "discussionPrompts": [
+      "How does placing a weight on the left pan act like subtraction on the right pan?",
+      "Write your winning scale as an equation with an equals sign in the middle."
+    ]
+  }
+}

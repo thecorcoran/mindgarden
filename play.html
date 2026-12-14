@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Play — MindGarden Games</title>
+  <link rel="stylesheet" href="./shared/theme.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container app-header__inner">
+      <div class="brand">
+        <a class="btn btn--ghost btn--sm" href="./index.html" aria-label="Back to game catalog">
+          ← Catalog
+        </a>
+        <div>
+          <h1 class="brand__title" id="game-title">Loading puzzle…</h1>
+          <p class="brand__subtitle" id="game-meta">Preparing board</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn--secondary btn--sm" id="skills-btn">
+          For Parents &amp; Teachers
+        </button>
+        <button type="button" class="btn btn--secondary btn--sm" id="restart-btn">
+          Restart
+        </button>
+        <button type="button" class="btn btn--ghost btn--sm" id="theme-toggle">
+          Theme
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container play-main">
+    <section id="game-stage" class="game-stage" aria-live="polite">
+      <p class="puzzle-intro">Loading game engine and scenario data…</p>
+    </section>
+
+    <aside id="debug-drawer-mount" hidden aria-label="Developer Debug Drawer"></aside>
+  </main>
+
+  <!-- For Parents & Teachers / Skills Practiced Modal -->
+  <div class="overlay" id="skills-modal" hidden role="dialog" aria-modal="true" aria-labelledby="skills-modal-title">
+    <div class="modal-card">
+      <div class="modal-card__header">
+        <div>
+          <span class="pill pill--accent">For Parents &amp; Teachers</span>
+          <h2 class="modal-card__title" id="skills-modal-title" style="margin-top: 0.45rem;">Skills Practiced</h2>
+        </div>
+        <button type="button" class="btn btn--ghost btn--sm" id="skills-close-btn" aria-label="Close modal">
+          Close
+        </button>
+      </div>
+
+      <div id="skills-modal-body"></div>
+
+      <div class="modal-section">
+        <h3>Guilt-Free Design Commitment</h3>
+        <p class="puzzle-intro" style="margin: 0;">
+          This game has no countdown timers, no streak penalties, and no randomized rewards.
+          Kids can pause, experiment, and reason through every step at their own pace.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error Boundary Overlay -->
+  <div class="overlay" id="error-overlay" hidden role="alertdialog" aria-modal="true" aria-labelledby="error-title">
+    <div class="modal-card">
+      <div class="modal-card__header">
+        <div>
+          <span class="pill" style="background: var(--danger-soft); color: var(--danger);">Error Boundary</span>
+          <h2 class="modal-card__title" id="error-title" style="margin-top: 0.45rem;">Something went sideways</h2>
+        </div>
+      </div>
+      <p class="puzzle-intro">
+        The game paused safely so nothing is lost. You can restart this puzzle or return to the catalog.
+      </p>
+      <pre class="error-details" id="error-details"></pre>
+      <div class="header-actions" style="margin-top: 1rem;">
+        <button type="button" class="btn btn--primary" id="error-restart-btn">Restart Game</button>
+        <a class="btn btn--secondary" href="./index.html">Back to Catalog</a>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createRng } from './shared/rng.js';
+    import {
+      getScenarioProgress,
+      recordCompletion,
+      getThemePreference,
+      setThemePreference
+    } from './shared/storage.js';
+    import { isDebugEnabled, mountDebugDrawer } from './shared/debug.js';
+
+    const stageEl = document.getElementById('game-stage');
+    const titleEl = document.getElementById('game-title');
+    const metaEl = document.getElementById('game-meta');
+    const restartBtn = document.getElementById('restart-btn');
+    const skillsBtn = document.getElementById('skills-btn');
+    const skillsModal = document.getElementById('skills-modal');
+    const skillsCloseBtn = document.getElementById('skills-close-btn');
+    const skillsModalBody = document.getElementById('skills-modal-body');
+    const errorOverlay = document.getElementById('error-overlay');
+    const errorDetailsEl = document.getElementById('error-details');
+    const errorRestartBtn = document.getElementById('error-restart-btn');
+    const debugMountEl = document.getElementById('debug-drawer-mount');
+    const themeToggleBtn = document.getElementById('theme-toggle');
+
+    const params = new URLSearchParams(window.location.search);
+    const engineId = params.get('engine') || '';
+    const scenarioId = params.get('scenario') || '';
+    const debugActive = isDebugEnabled(window.location.search);
+
+    let currentSeed = params.get('seed') || '1';
+    let engineStateMod = null;
+    let engineRenderMod = null;
+    let scenarioData = null;
+    let rng = null;
+    let state = null;
+    let debugController = null;
+    let recordedWinThisRun = false;
+
+    function initTheme() {
+      const saved = getThemePreference();
+      if (saved) {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+      updateThemeButtonLabel();
+    }
+
+    function getCurrentTheme() {
+      const explicit = document.documentElement.getAttribute('data-theme');
+      if (explicit === 'dark' || explicit === 'light') return explicit;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    function updateThemeButtonLabel() {
+      themeToggleBtn.textContent = getCurrentTheme() === 'dark' ? 'Light Mode' : 'Dark Mode';
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      setThemePreference(next);
+      updateThemeButtonLabel();
+    });
+
+    function showErrorBoundary(err, context = 'Runtime Error') {
+      const message = err instanceof Error ? `${context}: ${err.message}\n${err.stack || ''}` : `${context}: ${String(err)}`;
+      errorDetailsEl.textContent = message;
+      errorOverlay.hidden = false;
+    }
+
+    function hideErrorBoundary() {
+      errorOverlay.hidden = true;
+    }
+
+    window.addEventListener('error', (event) => {
+      showErrorBoundary(event.error || event.message, 'Uncaught Exception');
+    });
+
+    window.addEventListener('unhandledrejection', (event) => {
+      showErrorBoundary(event.reason, 'Unhandled Promise Rejection');
+    });
+
+    function openSkillsModal() {
+      skillsModal.hidden = false;
+      skillsCloseBtn.focus();
+    }
+
+    function closeSkillsModal() {
+      skillsModal.hidden = true;
+      skillsBtn.focus();
+    }
+
+    skillsBtn.addEventListener('click', openSkillsModal);
+    skillsCloseBtn.addEventListener('click', closeSkillsModal);
+    skillsModal.addEventListener('click', (event) => {
+      if (event.target === skillsModal) closeSkillsModal();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !skillsModal.hidden) {
+        closeSkillsModal();
+      }
+    });
+
+    function populateSkillsModal(scenario) {
+      const pedagogy = scenario.pedagogy || {};
+      const prompts = Array.isArray(pedagogy.discussionPrompts) ? pedagogy.discussionPrompts : [];
+      const progress = getScenarioProgress(engineId, scenarioId);
+
+      skillsModalBody.innerHTML = `
+        <div class="game-card__meta" style="margin-bottom: 0.75rem;">
+          <span class="pill pill--accent">${scenario.skillTag || 'Logic'}</span>
+          <span class="pill">Ages ${scenario.ageRange || '7–14'}</span>
+          ${progress && progress.completed ? `<span class="pill pill--success">★ Completed (${progress.completions}×)</span>` : ''}
+        </div>
+
+        <div class="modal-section">
+          <h3>Cognitive Skill Practiced</h3>
+          <p style="margin: 0;">${pedagogy.cognitiveSkill || scenario.skillTag || 'Structured problem solving and logical reasoning.'}</p>
+        </div>
+
+        <div class="modal-section">
+          <h3>Why It Matters</h3>
+          <p style="margin: 0;">${pedagogy.learningGoal || scenario.description || 'Encourages deliberate experimentation and hypothesis testing.'}</p>
+        </div>
+
+        ${prompts.length > 0 ? `
+          <div class="modal-section">
+            <h3>Conversation Starters</h3>
+            <ul style="margin: 0.35rem 0 0; padding-left: 1.2rem;">
+              ${prompts.map((prompt) => `<li style="margin-bottom: 0.35rem;">${prompt}</li>`).join('')}
+            </ul>
+          </div>
+        ` : ''}
+      `;
+    }
+
+    function renderCurrentState() {
+      try {
+        engineRenderMod.renderGame(stageEl, state, scenarioData, dispatchAction);
+        if (state && state.status === 'won' && !recordedWinThisRun) {
+          recordedWinThisRun = true;
+          recordCompletion(engineId, scenarioId, {
+            moves: typeof state.moves === 'number' ? state.moves : undefined,
+            badge: scenarioData.completionBadge || 'Solved'
+          });
+          populateSkillsModal(scenarioData);
+        }
+        if (debugController) {
+          debugController.update();
+        }
+      } catch (err) {
+        showErrorBoundary(err, 'Render Error');
+      }
+    }
+
+    function dispatchAction(action) {
+      try {
+        state = engineStateMod.applyAction(state, action, rng);
+        renderCurrentState();
+      } catch (err) {
+        showErrorBoundary(err, 'State Transition Error');
+      }
+    }
+
+    function resetGame(nextSeed = currentSeed) {
+      hideErrorBoundary();
+      currentSeed = String(nextSeed);
+      recordedWinThisRun = false;
+      rng = createRng(currentSeed);
+      state = engineStateMod.createInitialState(scenarioData, rng);
+      renderCurrentState();
+    }
+
+    function stepOnce() {
+      if (!engineStateMod || !state) return;
+      if (typeof engineStateMod.getAvailableActions === 'function') {
+        const actions = engineStateMod.getAvailableActions(state);
+        if (Array.isArray(actions) && actions.length > 0) {
+          dispatchAction(actions[0]);
+        }
+      }
+    }
+
+    function forceOutcome(outcome) {
+      if (!engineStateMod || !state) return;
+      try {
+        if (typeof engineStateMod.forceOutcome === 'function') {
+          state = engineStateMod.forceOutcome(state, outcome);
+        } else {
+          state = { ...state, status: outcome };
+        }
+        renderCurrentState();
+      } catch (err) {
+        showErrorBoundary(err, 'Debug Force Outcome Error');
+      }
+    }
+
+    restartBtn.addEventListener('click', () => resetGame(currentSeed));
+    errorRestartBtn.addEventListener('click', () => {
+      if (engineStateMod && scenarioData) {
+        resetGame(currentSeed);
+      } else {
+        window.location.reload();
+      }
+    });
+
+    function isSafeIdentifier(value) {
+      return /^[a-z0-9][a-z0-9-]*$/.test(value);
+    }
+
+    async function boot() {
+      initTheme();
+
+      if (!isSafeIdentifier(engineId) || !isSafeIdentifier(scenarioId)) {
+        showErrorBoundary(
+          new Error('Missing or invalid ?engine=<id>&scenario=<id> parameters in the URL.'),
+          'Invalid Launch Parameters'
+        );
+        return;
+      }
+
+      try {
+        const scenarioUrl = `./scenarios/${engineId}/${scenarioId}.json`;
+        const [scenarioRes, stateMod, renderMod] = await Promise.all([
+          fetch(scenarioUrl, { cache: 'no-store' }),
+          import(`./engines/${engineId}/state.js`),
+          import(`./engines/${engineId}/render.js`)
+        ]);
+
+        if (!scenarioRes.ok) {
+          throw new Error(`Could not load scenario at ${scenarioUrl} (HTTP ${scenarioRes.status}).`);
+        }
+
+        scenarioData = await scenarioRes.json();
+        engineStateMod = stateMod;
+        engineRenderMod = renderMod;
+
+        if (!params.get('seed') && scenarioData.defaultSeed !== undefined) {
+          currentSeed = String(scenarioData.defaultSeed);
+        }
+
+        document.title = `${scenarioData.title} — MindGarden Games`;
+        titleEl.textContent = scenarioData.title;
+        metaEl.textContent = `Ages ${scenarioData.ageRange} • ${scenarioData.skillTag}`;
+        populateSkillsModal(scenarioData);
+
+        resetGame(currentSeed);
+
+        if (debugActive) {
+          debugController = mountDebugDrawer({
+            mountEl: debugMountEl,
+            engineId,
+            scenarioId,
+            getSeed: () => currentSeed,
+            getState: () => state,
+            onApplySeed: (newSeed) => resetGame(newSeed),
+            onStep: () => stepOnce(),
+            onReset: () => resetGame(currentSeed),
+            onForceOutcome: (status) => forceOutcome(status)
+          });
+        }
+      } catch (err) {
+        showErrorBoundary(err, 'Initialization Error');
+      }
+    }
+
+    boot();
+  </script>
+</body>
+</html>

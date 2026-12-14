@@ -1,0 +1,326 @@
+{
+  "id": "roman-aqueduct-100ad",
+  "engine": "card-policy",
+  "title": "Roman Aqueduct Commissioner (100 AD)",
+  "ageRange": "10-14",
+  "skillTag": "Systems trade-offs & civic budgeting",
+  "learningGoal": "Explore civic engineering and public budgeting in 100 AD Rome by balancing water delivery, imperial funds, public trust, and masonry upkeep.",
+  "description": "Serve as Rome's Curator Aquarum in 100 AD. Balance Water Flow, Treasury, Civic Trust, and Stonework across 12 civic decrees to keep nine aqueducts serving a million citizens.",
+  "defaultSeed": 100,
+  "totalTurns": 12,
+  "turnLabel": "Decree",
+  "meters": [
+    {
+      "id": "water_flow",
+      "label": "Water Flow",
+      "icon": "💧",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Rome's neighborhood fountains ran dry in the summer heat. Without clean drinking water, the Senate suspended your commission.",
+      "highFailMessage": "Unchecked water pressure burst the lead distribution pipes beneath the Aventine Hill, flooding basements and halting supply."
+    },
+    {
+      "id": "treasury",
+      "label": "Treasury",
+      "icon": "🏛️",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "The water office ran out of sestertii to pay stonecutters and pipe inspectors, leaving urgent repairs stalled across Latium.",
+      "highFailMessage": "Hoarding water taxes while neglecting public works triggered an Imperial audit and forced your immediate resignation."
+    },
+    {
+      "id": "civic_trust",
+      "label": "Civic Trust",
+      "icon": "⚖️",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Citizens lost faith in fair water distribution after rumors of favoritism and dry tenements, sparking petitions in the Forum.",
+      "highFailMessage": "Promising unlimited free water to every bathhouse and villa created unsustainable expectations that overwhelmed the office."
+    },
+    {
+      "id": "stonework",
+      "label": "Stonework",
+      "icon": "🧱",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Two neglected arches of the Aqua Claudia cracked under their own weight, cutting off a major supply line into the city.",
+      "highFailMessage": "Constant over-quarrying and nonstop channel closures for premature rebuilding disrupted daily deliveries across Rome."
+    }
+  ],
+  "cards": [
+    {
+      "id": "illegal-taps",
+      "seasonTag": "Spring Audit",
+      "speaker": "Chief Pipe Inspector",
+      "title": "Unstamped Villa Pipes",
+      "prompt": "Inspectors found wealthy hillside villas secretly tapping the Aqua Marcia with oversized lead pipes that bypass the official bronze calix nozzles.",
+      "choices": [
+        {
+          "id": "seal-taps",
+          "label": "Tear out the illegal pipes and fine the villa owners",
+          "outcomeNote": "Public fountains surged back to life and fines refilled the coffer, though angered patricians grumbled in the Senate.",
+          "effects": { "water_flow": 14, "treasury": 12, "civic_trust": -10, "stonework": -4 }
+        },
+        {
+          "id": "license-taps",
+          "label": "Convert them into taxed, metered private permits",
+          "outcomeNote": "Permit fees boosted the budget smoothly, though common neighborhoods resented sharing precious pressure.",
+          "effects": { "treasury": 14, "civic_trust": -8, "water_flow": -8, "stonework": 4 }
+        }
+      ]
+    },
+    {
+      "id": "sinter-buildup",
+      "seasonTag": "Spring Maintenance",
+      "speaker": "Channel Foreman",
+      "title": "Limestone Crust in Aqua Marcia",
+      "prompt": "Thick calcium carbonate crust (sinter) has narrowed the channel by a third. Chiseling it out requires shutting the line down for four days.",
+      "choices": [
+        {
+          "id": "chisel-channel",
+          "label": "Shut the channel briefly and scrape the stonework clean",
+          "outcomeNote": "Clean channels strengthened the arches and improved long-term delivery, though the temporary outage cost coin and patience.",
+          "effects": { "stonework": 15, "water_flow": 6, "treasury": -12, "civic_trust": -6 }
+        },
+        {
+          "id": "delay-cleaning",
+          "label": "Keep the water running and postpone scraping until autumn",
+          "outcomeNote": "Fountains stayed flowing today, yet heavy mineral deposits strained the masonry and narrowed pressure.",
+          "effects": { "civic_trust": 8, "treasury": 8, "stonework": -14, "water_flow": -6 }
+        }
+      ]
+    },
+    {
+      "id": "anio-novus-silt",
+      "seasonTag": "Rainy Season",
+      "speaker": "Hydraulic Engineer",
+      "title": "Muddy Floodwaters in Anio Novus",
+      "prompt": "Mountain storms turned the Anio Novus river brown with silt. We can build a new settling basin or divert the muddy water straight to public mills.",
+      "choices": [
+        {
+          "id": "build-basin",
+          "label": "Construct a vaulted stone settling tank upriver",
+          "outcomeNote": "Clear water delighted households and protected downstream pipes, at a hefty masonry expense.",
+          "effects": { "civic_trust": 12, "stonework": 10, "treasury": -16, "water_flow": -4 }
+        },
+        {
+          "id": "divert-mills",
+          "label": "Route the silty stream to grain mills and flush the sewers",
+          "outcomeNote": "Millers paid modest fees and no coin was spent, though sediment scoured the lower stone channels.",
+          "effects": { "treasury": 10, "water_flow": 10, "stonework": -12, "civic_trust": -6 }
+        }
+      ]
+    },
+    {
+      "id": "trajan-baths",
+      "seasonTag": "Summer",
+      "speaker": "Imperial Architect",
+      "title": "Grand Public Bathhouse Supply",
+      "prompt": "The city's newest public baths request an expanded feeder pipe before the midsummer games. Meeting the request will lower reserve pressure elsewhere.",
+      "choices": [
+        {
+          "id": "supply-baths",
+          "label": "Grant the full bathhouse allocation for the games",
+          "outcomeNote": "Citizens celebrated the cool marble pools, though neighborhood cisterns dipped and masonry maintenance took a back seat.",
+          "effects": { "civic_trust": 15, "water_flow": -12, "treasury": -6 }
+        },
+        {
+          "id": "cap-baths",
+          "label": "Limit the baths to off-peak hours and protect tenement fountains",
+          "outcomeNote": "Steady fountain pressure prevented shortages, though bathhouse patrons grumbled loudly.",
+          "effects": { "water_flow": 12, "stonework": 6, "civic_trust": -12 }
+        }
+      ]
+    },
+    {
+      "id": "castellum-upgrade",
+      "seasonTag": "Summer",
+      "speaker": "Master Plumber",
+      "title": "Castellum Divisorium Valves",
+      "prompt": "Installing tiered bronze spillways at the main distribution tank will automatically prioritize drinking fountains during drought, but it requires skilled metalworkers.",
+      "choices": [
+        {
+          "id": "install-valves",
+          "label": "Fund the tiered bronze spillways right away",
+          "outcomeNote": "Balanced pressure protected both pipes and fountains, though the treasury shrank noticeably.",
+          "effects": { "water_flow": 10, "stonework": 10, "treasury": -14, "civic_trust": 4 }
+        },
+        {
+          "id": "manual-gates",
+          "label": "Keep wooden sluice gates operated by hand",
+          "outcomeNote": "We saved imperial silver, yet uneven surges rattled the masonry and irritated districts.",
+          "effects": { "treasury": 12, "stonework": -10, "civic_trust": -6 }
+        }
+      ]
+    },
+    {
+      "id": "tree-roots",
+      "seasonTag": "Late Summer",
+      "speaker": "Rural Surveyor",
+      "title": "Orchard Trees Near the Arches",
+      "prompt": "Farmers planted olive and fig trees right beside the Aqua Virgo piers. Their roots can crack mortar, yet uprooting mature groves hurts local livelihoods.",
+      "choices": [
+        {
+          "id": "clear-buffer",
+          "label": "Enforce the 15-foot stone buffer and compensate the farmers",
+          "outcomeNote": "The piers are safe for decades and farmers appreciated fair payment, at a clear cost to the treasury.",
+          "effects": { "stonework": 14, "civic_trust": 6, "treasury": -14 }
+        },
+        {
+          "id": "trim-roots",
+          "label": "Leave the groves standing and prune surface roots lightly",
+          "outcomeNote": "Farmers stayed happy and our ledger remained untouched, though deep roots slowly pried at the mortar.",
+          "effects": { "civic_trust": 10, "treasury": 8, "stonework": -14 }
+        }
+      ]
+    },
+    {
+      "id": "lead-stamps",
+      "seasonTag": "Autumn",
+      "speaker": "Registry Clerk",
+      "title": "Public Water Ledger",
+      "prompt": "Your clerk proposes engraving every legal pipe size and recipient on bronze tablets in the Forum so citizens can verify fair water sharing.",
+      "choices": [
+        {
+          "id": "publish-ledger",
+          "label": "Publish the open water ledger for all citizens to inspect",
+          "outcomeNote": "Transparency lifted public confidence and discouraged secret taps, though engraving and auditing cost silver.",
+          "effects": { "civic_trust": 14, "water_flow": 8, "treasury": -12 }
+        },
+        {
+          "id": "keep-private",
+          "label": "Keep the registry internal to avoid political arguments",
+          "outcomeNote": "Our office saved time and funds, yet whispered rumors of backroom favors eroded trust.",
+          "effects": { "treasury": 10, "stonework": 6, "civic_trust": -12 }
+        }
+      ]
+    },
+    {
+      "id": "aqua-claudia-arch",
+      "seasonTag": "Autumn",
+      "speaker": "Chief Mason",
+      "title": "Settling Pier on Aqua Claudia",
+      "prompt": "A towering arch outside the city gate shows hairline cracks. Reinforcing it with brick-faced concrete costs a fortune; bracing it with timber is faster.",
+      "choices": [
+        {
+          "id": "concrete-pier",
+          "label": "Reinforce the pier with Roman pozzolana concrete",
+          "outcomeNote": "The arch now stands rock-solid for generations, though the repair bill drained our budget.",
+          "effects": { "stonework": 16, "treasury": -15, "water_flow": 4 }
+        },
+        {
+          "id": "timber-brace",
+          "label": "Install heavy oak shoring and reduce water depth slightly",
+          "outcomeNote": "We conserved funds, but lower channel depth pinched supply and left the stone stressed.",
+          "effects": { "treasury": 10, "water_flow": -10, "stonework": -8 }
+        }
+      ]
+    },
+    {
+      "id": "fire-brigade",
+      "seasonTag": "Autumn",
+      "speaker": "Prefect of the Vigiles",
+      "title": "Emergency Fire Cisterns",
+      "prompt": "Rome's fire brigade asks for dedicated street-corner cisterns fed by the aqueducts so bucket chains never run dry during tenement fires.",
+      "choices": [
+        {
+          "id": "build-cisterns",
+          "label": "Link 20 new neighborhood fire cisterns to the main line",
+          "outcomeNote": "Families slept safer knowing water was nearby, though extra draw lowered daytime pressure and cost coin.",
+          "effects": { "civic_trust": 14, "water_flow": -10, "treasury": -8 }
+        },
+        {
+          "id": "use-overflow",
+          "label": "Feed cisterns solely from fountain overflow basins",
+          "outcomeNote": "Overflow recycling preserved pressure and funds, though the Vigiles worried about slow refills.",
+          "effects": { "water_flow": 10, "treasury": 8, "civic_trust": -10 }
+        }
+      ]
+    },
+    {
+      "id": "workshop-fees",
+      "seasonTag": "Winter",
+      "speaker": "Fullers' Guild",
+      "title": "Laundry & Dyeing Workshop Rates",
+      "prompt": "Cloth-cleaning workshops use huge volumes of water. Raising their fees fills the treasury, while offering rebates for settling wastewater protects drains.",
+      "choices": [
+        {
+          "id": "raise-guild-fees",
+          "label": "Raise commercial water rates on large workshops",
+          "outcomeNote": "Steady coin flowed into the repair fund, though guild members protested higher cloth prices.",
+          "effects": { "treasury": 15, "water_flow": 6, "civic_trust": -12 }
+        },
+        {
+          "id": "filter-rebates",
+          "label": "Cut fees for workshops that install grit-trapping tanks",
+          "outcomeNote": "Cleaner outflow protected our stone drains and won artisan goodwill, reducing short-term revenue.",
+          "effects": { "stonework": 10, "civic_trust": 10, "treasury": -12 }
+        }
+      ]
+    },
+    {
+      "id": "winter-crew",
+      "seasonTag": "Winter",
+      "speaker": "Waterworks Paymaster",
+      "title": "Permanent Maintenance Crew",
+      "prompt": "Two hundred skilled aqueduct workers need winter wages. Keeping the full crew trains apprentices; hiring seasonal contractors is cheaper.",
+      "choices": [
+        {
+          "id": "keep-crew",
+          "label": "Keep the permanent crew inspecting tunnels all winter",
+          "outcomeNote": "Early leak detection saved stonework and kept water steady, though payroll weighed on the treasury.",
+          "effects": { "stonework": 12, "water_flow": 8, "treasury": -14 }
+        },
+        {
+          "id": "hire-contractors",
+          "label": "Switch to low-bid seasonal contractors",
+          "outcomeNote": "The budget recovered quickly, but rushed patchwork weakened several mortar joints.",
+          "effects": { "treasury": 14, "stonework": -12, "civic_trust": -4 }
+        }
+      ]
+    },
+    {
+      "id": "spring-inspection",
+      "seasonTag": "Late Winter",
+      "speaker": "Imperial Senate",
+      "title": "Annual Aqueduct Report",
+      "prompt": "Emperor Trajan requests a full accounting of Rome's nine aqueducts. You can host a public fountain opening or invest the remaining surplus in spare lead piping.",
+      "choices": [
+        {
+          "id": "open-fountain",
+          "label": "Dedicate a new marble neighborhood fountain in Subura",
+          "outcomeNote": "Crowds cheered the fresh drinking water in a dense district, drawing down funds and pipe pressure.",
+          "effects": { "civic_trust": 14, "treasury": -10, "water_flow": -8 }
+        },
+        {
+          "id": "stock-pipes",
+          "label": "Stockpile stamped lead pipes and lime mortar for spring",
+          "outcomeNote": "Our depots are ready for any summer break, though citizens saw less visible celebration.",
+          "effects": { "stonework": 12, "water_flow": 8, "treasury": -6, "civic_trust": -8 }
+        }
+      ]
+    }
+  ],
+  "winMessage": "Your 100 AD term as Curator Aquarum concludes in triumph! Rome's aqueducts flow clean and steady, its stonework is sound, its books are balanced, and citizens trust the water office.",
+  "completionBadge": "Curator Aquarum",
+  "pedagogy": {
+    "cognitiveSkill": "Systems Trade-offs & Civic Budgeting",
+    "learningGoal": "Shows how real ancient infrastructure managers (like Frontinus in 100 AD Rome) balanced engineering maintenance, public equity, water pressure, and finite public budgets.",
+    "discussionPrompts": [
+      "Which civic trade-off felt hardest: raising revenue, maintaining hidden stonework, or keeping public trust high?",
+      "How does Frontinus's challenge of illegal pipes and aging stonework compare to modern city water systems?"
+    ]
+  }
+}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindGarden — Guilt-Free Educational Games</title>
+  <link rel="stylesheet" href="./shared/theme.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="container app-header__inner">
+      <div class="brand">
+        <div class="brand__mark" aria-hidden="true">M</div>
+        <div>
+          <h1 class="brand__title">MindGarden Games</h1>
+          <p class="brand__subtitle">Calm, intellectually satisfying puzzles for ages 7–14</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span class="pill pill--success" id="progress-summary">0 Solved</span>
+        <button type="button" class="btn btn--ghost btn--sm" id="theme-toggle" aria-label="Toggle color theme">
+          Theme
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" aria-label="About MindGarden">
+      <div class="hero__card">
+        <div>
+          <h2 class="hero__heading">Think deeply, at your own pace.</h2>
+          <p class="hero__copy">
+            No countdown timers, no streaks, and no loot boxes. Every puzzle is built to reward
+            curiosity, pattern recognition, and mathematical reasoning.
+          </p>
+        </div>
+        <div class="filter-group" aria-label="Core principles">
+          <span class="pill pill--accent">Zero Timers</span>
+          <span class="pill pill--accent">No Dark Patterns</span>
+          <span class="pill pill--accent">Ages 7–14</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="filters-bar" aria-label="Filter games">
+      <div class="filter-group" id="skill-filters" role="group" aria-label="Filter by cognitive skill">
+        <button type="button" class="btn btn--primary btn--sm" data-skill="all">All Skills</button>
+      </div>
+      <div class="filter-group">
+        <label for="age-filter" class="debug-label">Age</label>
+        <select id="age-filter" class="debug-input" aria-label="Filter by age range">
+          <option value="all">All Ages (7–14)</option>
+          <option value="7-10">Ages 7–10</option>
+          <option value="9-14">Ages 9–14</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="catalog-status" aria-live="polite"></section>
+    <section class="catalog-grid" id="catalog-grid" aria-label="Game catalog"></section>
+  </main>
+
+  <script type="module">
+    import {
+      getAllProgress,
+      getCompletedCount,
+      getThemePreference,
+      setThemePreference
+    } from './shared/storage.js';
+
+    const gridEl = document.getElementById('catalog-grid');
+    const statusEl = document.getElementById('catalog-status');
+    const skillFiltersEl = document.getElementById('skill-filters');
+    const ageFilterEl = document.getElementById('age-filter');
+    const progressSummaryEl = document.getElementById('progress-summary');
+    const themeToggleBtn = document.getElementById('theme-toggle');
+
+    let allItems = [];
+    let selectedSkill = 'all';
+    let selectedAge = 'all';
+
+    function initTheme() {
+      const saved = getThemePreference();
+      if (saved) {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+      updateThemeButtonLabel();
+    }
+
+    function getCurrentTheme() {
+      const explicit = document.documentElement.getAttribute('data-theme');
+      if (explicit === 'dark' || explicit === 'light') return explicit;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+
+    function updateThemeButtonLabel() {
+      const current = getCurrentTheme();
+      themeToggleBtn.textContent = current === 'dark' ? 'Light Mode' : 'Dark Mode';
+    }
+
+    themeToggleBtn.addEventListener('click', () => {
+      const next = getCurrentTheme() === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      setThemePreference(next);
+      updateThemeButtonLabel();
+    });
+
+    function ageOverlaps(scenarioAgeRange, filterValue) {
+      if (filterValue === 'all') return true;
+      const parseRange = (str) => {
+        const match = String(str).match(/(\d+)\s*[-–]\s*(\d+)/);
+        return match ? [Number(match[1]), Number(match[2])] : [7, 14];
+      };
+      const [sMin, sMax] = parseRange(scenarioAgeRange);
+      const [fMin, fMax] = parseRange(filterValue);
+      return sMin <= fMax && fMin <= sMax;
+    }
+
+    function renderFilters(items) {
+      const skills = Array.from(new Set(items.map((item) => item.skillTag))).sort();
+      skillFiltersEl.innerHTML = '';
+
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = `btn btn--sm ${selectedSkill === 'all' ? 'btn--primary' : 'btn--secondary'}`;
+      allBtn.textContent = 'All Skills';
+      allBtn.dataset.skill = 'all';
+      skillFiltersEl.appendChild(allBtn);
+
+      for (const skill of skills) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `btn btn--sm ${selectedSkill === skill ? 'btn--primary' : 'btn--secondary'}`;
+        btn.textContent = skill;
+        btn.dataset.skill = skill;
+        skillFiltersEl.appendChild(btn);
+      }
+    }
+
+    function renderCatalog() {
+      const progress = getAllProgress();
+      const filtered = allItems.filter((item) => {
+        const skillOk = selectedSkill === 'all' || item.skillTag === selectedSkill;
+        const ageOk = ageOverlaps(item.ageRange, selectedAge);
+        return skillOk && ageOk;
+      });
+
+      progressSummaryEl.textContent = `${getCompletedCount()} / ${allItems.length} Solved`;
+      gridEl.innerHTML = '';
+
+      if (filtered.length === 0) {
+        statusEl.innerHTML = `<p class="puzzle-intro">No games match the current filter.</p>`;
+        return;
+      }
+
+      statusEl.innerHTML = '';
+
+      for (const item of filtered) {
+        const entry = progress[`${item.engineId}:${item.scenarioId}`];
+        const isCompleted = Boolean(entry && entry.completed);
+        const launchUrl = `play.html?engine=${encodeURIComponent(item.engineId)}&scenario=${encodeURIComponent(item.scenarioId)}`;
+
+        const card = document.createElement('article');
+        card.className = 'game-card';
+        card.innerHTML = `
+          <div>
+            <div class="game-card__meta">
+              <span class="pill pill--accent">${item.skillTag}</span>
+              <span class="pill">Ages ${item.ageRange}</span>
+              ${isCompleted ? `<span class="pill pill--success">★ ${entry.badge || 'Solved'}</span>` : ''}
+            </div>
+            <h3 class="game-card__title">${item.title}</h3>
+            <p class="game-card__desc">${item.description || item.engineName}</p>
+          </div>
+          <div class="game-card__footer">
+            <span class="pill">${item.engineName}</span>
+            <a class="btn btn--primary btn--sm" href="${launchUrl}">
+              ${isCompleted ? 'Play Again' : 'Play'}
+            </a>
+          </div>
+        `;
+        gridEl.appendChild(card);
+      }
+    }
+
+    skillFiltersEl.addEventListener('click', (event) => {
+      const btn = event.target.closest('button[data-skill]');
+      if (!btn) return;
+      selectedSkill = btn.dataset.skill;
+      renderFilters(allItems);
+      renderCatalog();
+    });
+
+    ageFilterEl.addEventListener('change', () => {
+      selectedAge = ageFilterEl.value;
+      renderCatalog();
+    });
+
+    async function loadManifest() {
+      try {
+        const response = await fetch('./scenarios/manifest.json', { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} while loading manifest.json`);
+        }
+        const manifest = await response.json();
+        allItems = [];
+
+        for (const engine of manifest.engines || []) {
+          for (const scenario of engine.scenarios || []) {
+            allItems.push({
+              engineId: engine.id,
+              engineName: engine.name,
+              scenarioId: scenario.id,
+              title: scenario.title,
+              ageRange: scenario.ageRange,
+              skillTag: scenario.skillTag,
+              description: scenario.description || engine.description || '',
+              path: scenario.path
+            });
+          }
+        }
+
+        renderFilters(allItems);
+        renderCatalog();
+      } catch (err) {
+        statusEl.innerHTML = `
+          <div class="status-banner status-banner--lost">
+            <div>
+              <strong>Could not load the game catalog.</strong>
+              <div>Serve this folder over HTTP (for example, <code>npx serve .</code> or <code>python3 -m http.server</code>) so ES Modules and JSON files can load.</div>
+              <div class="error-details" style="margin-top: 0.5rem;">${String(err.message || err)}</div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    initTheme();
+    loadManifest();
+  </script>
+</body>
+</html>

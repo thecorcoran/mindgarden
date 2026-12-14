@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Starlight Grid Scenario Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "engine",
+    "title",
+    "ageRange",
+    "skillTag",
+    "description",
+    "defaultSeed",
+    "rows",
+    "cols",
+    "togglePattern",
+    "scrambleSteps",
+    "hintText",
+    "completionBadge",
+    "pedagogy"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "engine": {
+      "const": "starlight-grid"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ageRange": {
+      "type": "string",
+      "pattern": "^[0-9]+-[0-9]+$"
+    },
+    "skillTag": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "defaultSeed": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 6
+    },
+    "cols": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 6
+    },
+    "togglePattern": {
+      "type": "string",
+      "enum": ["cross", "x"]
+    },
+    "scrambleSteps": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 12
+    },
+    "hintText": {
+      "type": "string",
+      "minLength": 1
+    },
+    "completionBadge": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pedagogy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cognitiveSkill", "learningGoal", "discussionPrompts"],
+      "properties": {
+        "cognitiveSkill": { "type": "string", "minLength": 1 },
+        "learningGoal": { "type": "string", "minLength": 1 },
+        "discussionPrompts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

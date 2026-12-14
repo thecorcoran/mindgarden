@@ -1,0 +1,23 @@
+{
+  "id": "firefly-garden",
+  "engine": "starlight-grid",
+  "title": "Firefly Garden",
+  "ageRange": "7-10",
+  "skillTag": "Spatial Symmetry",
+  "description": "Light up every lantern in the 3×3 garden. Each tap flips that lantern and its + neighbors.",
+  "defaultSeed": 303,
+  "rows": 3,
+  "cols": 3,
+  "togglePattern": "cross",
+  "scrambleSteps": 3,
+  "hintText": "Notice that tapping the same lantern twice cancels out completely, and the order of your taps never matters.",
+  "completionBadge": "Garden Lighter",
+  "pedagogy": {
+    "cognitiveSkill": "Spatial Cause-and-Effect & Commutative Operations",
+    "learningGoal": "Develops mental simulation of local neighborhood effects and introduces the idea that some operations commute regardless of order.",
+    "discussionPrompts": [
+      "What happens if you tap two lanterns in one order versus the reverse order?",
+      "Why does tapping a corner lantern affect fewer tiles than tapping the center lantern?"
+    ]
+  }
+}

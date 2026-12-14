@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Number Balance Scenario Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "engine",
+    "title",
+    "ageRange",
+    "skillTag",
+    "description",
+    "defaultSeed",
+    "fixedLeftWeights",
+    "availableWeights",
+    "allowLeftPan",
+    "hintText",
+    "completionBadge",
+    "pedagogy"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "engine": {
+      "const": "number-balance"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ageRange": {
+      "type": "string",
+      "pattern": "^[0-9]+-[0-9]+$"
+    },
+    "skillTag": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "defaultSeed": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "fixedLeftWeights": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      }
+    },
+    "availableWeights": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 12,
+      "items": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 100
+      }
+    },
+    "allowLeftPan": {
+      "type": "boolean"
+    },
+    "hintText": {
+      "type": "string",
+      "minLength": 1
+    },
+    "completionBadge": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pedagogy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cognitiveSkill", "learningGoal", "discussionPrompts"],
+      "properties": {
+        "cognitiveSkill": { "type": "string", "minLength": 1 },
+        "learningGoal": { "type": "string", "minLength": 1 },
+        "discussionPrompts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

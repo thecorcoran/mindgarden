@@ -1,0 +1,326 @@
+{
+  "id": "homestead-1846",
+  "engine": "card-policy",
+  "title": "1846 Homestead Steward",
+  "ageRange": "9-14",
+  "skillTag": "Resource Trade-offs",
+  "learningGoal": "Practice balancing four interdependent resources across a full frontier year without letting any single meter collapse or overheat.",
+  "description": "Guide a frontier homestead through 12 seasonal decisions in 1846. Balance Food, Timber, Morale, and Treasury so the settlement thrives by next spring.",
+  "defaultSeed": 1846,
+  "totalTurns": 12,
+  "turnLabel": "Month",
+  "meters": [
+    {
+      "id": "food",
+      "label": "Food",
+      "icon": "🌾",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "The root cellar ran empty before spring thaw. Without enough rations, the homestead had to relocate to the nearest river fort.",
+      "highFailMessage": "Overstuffed granaries drew mice and damp rot across the barns, ruining the stored harvest and forcing a costly reset."
+    },
+    {
+      "id": "timber",
+      "label": "Timber",
+      "icon": "🪵",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Firewood and repair beams ran out during a cold snap, leaving the cabins vulnerable to wind and frost.",
+      "highFailMessage": "Clear-cutting too much timber stripped the windbreak ridge, exposing the fields to harsh prairie gales."
+    },
+    {
+      "id": "morale",
+      "label": "Morale",
+      "icon": "🧭",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Exhausted and discouraged by relentless strain, half the families packed their wagons to head back east.",
+      "highFailMessage": "Overconfidence and nonstop festivities left essential roof and fence maintenance unfinished before winter arrived."
+    },
+    {
+      "id": "treasury",
+      "label": "Treasury",
+      "icon": "🪙",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "With no coin left for iron tools, salt, or seed stock, the homestead fell into debt to the trading post.",
+      "highFailMessage": "Hoarding cash instead of reinvesting in tools and neighbors invited heavy land speculation and broke community trust."
+    }
+  ],
+  "cards": [
+    {
+      "id": "spring-plow",
+      "seasonTag": "Spring",
+      "speaker": "Blacksmith",
+      "title": "Iron Plowshare Offer",
+      "prompt": "A traveling smith offers a steel-tipped plowshare that will double our planting speed, but it takes a steep share of our silver.",
+      "choices": [
+        {
+          "id": "buy-plow",
+          "label": "Buy the steel plowshare for the spring fields",
+          "outcomeNote": "Deep furrows boosted the harvest outlook, though the cash box feels noticeably lighter.",
+          "effects": { "food": 14, "treasury": -14, "morale": 6 }
+        },
+        {
+          "id": "repair-wood",
+          "label": "Carve oak plowshares ourselves to save coin",
+          "outcomeNote": "We kept our silver intact, but carving replacements burned through seasoned timber and tired everyone out.",
+          "effects": { "treasury": 10, "timber": -12, "morale": -6 }
+        }
+      ]
+    },
+    {
+      "id": "river-ferry",
+      "seasonTag": "Spring",
+      "speaker": "Wagon Master",
+      "title": "High-Water Creek Crossing",
+      "prompt": "Spring snowmelt flooded the creek. We can build a sturdy log bridge or pay the downstream ferryman to haul our market goods.",
+      "choices": [
+        {
+          "id": "build-bridge",
+          "label": "Fell extra pines and build a permanent log bridge",
+          "outcomeNote": "The bridge thrilled the settlement and saved ferry fees, at the cost of our timber reserve.",
+          "effects": { "timber": -14, "morale": 10, "treasury": 8 }
+        },
+        {
+          "id": "hire-ferry",
+          "label": "Pay the ferryman and preserve our woodlot",
+          "outcomeNote": "Our woods remain healthy, though the ferry toll ate into our savings.",
+          "effects": { "timber": 10, "treasury": -12, "food": 4 }
+        }
+      ]
+    },
+    {
+      "id": "seed-trader",
+      "seasonTag": "Late Spring",
+      "speaker": "River Trader",
+      "title": "Drought-Hardy Corn Seed",
+      "prompt": "A riverboat trader is selling hardy heirloom seed corn, or he will buy our extra dried jerky for silver coin.",
+      "choices": [
+        {
+          "id": "buy-seed",
+          "label": "Buy the hardy seed corn for summer fields",
+          "outcomeNote": "Strong sprouts covered the south meadow, though we spent precious silver.",
+          "effects": { "food": 15, "treasury": -12 }
+        },
+        {
+          "id": "sell-jerky",
+          "label": "Sell surplus jerky to refill the treasury",
+          "outcomeNote": "Silver clinked back into the lockbox, but our pantry shelves look thinner.",
+          "effects": { "treasury": 14, "food": -12, "morale": -4 }
+        }
+      ]
+    },
+    {
+      "id": "barn-raising",
+      "seasonTag": "Summer",
+      "speaker": "Neighboring Families",
+      "title": "Community Barn Raising",
+      "prompt": "Neighbors three miles west lost their hay barn in a lightning storm and ask for timber and helping hands.",
+      "choices": [
+        {
+          "id": "help-neighbors",
+          "label": "Send beams, stew, and volunteers for two days",
+          "outcomeNote": "Spirits soared across the valley and we earned loyal allies, though our woodpile and larder dipped.",
+          "effects": { "morale": 15, "timber": -10, "food": -8 }
+        },
+        {
+          "id": "stay-home",
+          "label": "Decline politely and haul extra firewood for ourselves",
+          "outcomeNote": "Our sheds are well stocked, yet the settlement feels quieter and more isolated.",
+          "effects": { "timber": 12, "food": 6, "morale": -14 }
+        }
+      ]
+    },
+    {
+      "id": "sawmill-share",
+      "seasonTag": "Summer",
+      "speaker": "Millwright",
+      "title": "Creek Sawmill Partnership",
+      "prompt": "The millwright invites us to co-fund a water-powered saw blade. It promises steady lumber if we invest now.",
+      "choices": [
+        {
+          "id": "fund-sawmill",
+          "label": "Invest coin in the water-powered sawmill",
+          "outcomeNote": "Clean-cut planks stacked up rapidly, though our treasury took a hit.",
+          "effects": { "timber": 16, "treasury": -14, "morale": 4 }
+        },
+        {
+          "id": "sell-logs",
+          "label": "Haul raw logs to town for quick cash instead",
+          "outcomeNote": "The sale brought welcome coin, but our own timber pile shrank noticeably.",
+          "effects": { "treasury": 14, "timber": -12 }
+        }
+      ]
+    },
+    {
+      "id": "midsummer-fair",
+      "seasonTag": "Summer",
+      "speaker": "Schoolteacher",
+      "title": "Midsummer Harvest Picnic",
+      "prompt": "After weeks of weeding in July heat, families are weary. The teacher proposes a one-day music picnic and spelling bee.",
+      "choices": [
+        {
+          "id": "host-picnic",
+          "label": "Host the picnic with fresh pies and fiddle music",
+          "outcomeNote": "Laughter echoed past sunset and renewed everyone's energy, though we dipped into stored provisions.",
+          "effects": { "morale": 14, "food": -10, "treasury": -4 }
+        },
+        {
+          "id": "keep-working",
+          "label": "Keep crews in the fields and sell extra produce",
+          "outcomeNote": "We banked extra grain and coin, but tired shoulders lowered spirits.",
+          "effects": { "food": 10, "treasury": 8, "morale": -12 }
+        }
+      ]
+    },
+    {
+      "id": "orchard-cider",
+      "seasonTag": "Autumn",
+      "speaker": "Orchard Keeper",
+      "title": "Bumper Apple Harvest",
+      "prompt": "The young orchard produced far more apples than expected. We can press and barrel them for winter or haul crates to the county market.",
+      "choices": [
+        {
+          "id": "preserve-apples",
+          "label": "Build extra cedar crates and store the apples for winter",
+          "outcomeNote": "Sweet dried apples filled the cellar, using up spare lumber.",
+          "effects": { "food": 14, "timber": -8, "morale": 6 }
+        },
+        {
+          "id": "sell-apples",
+          "label": "Cart the bumper crop to market for silver coin",
+          "outcomeNote": "Buyers paid top price for crisp apples, boosting our treasury while leaving fewer treats at home.",
+          "effects": { "treasury": 15, "food": -8, "morale": -4 }
+        }
+      ]
+    },
+    {
+      "id": "chimney-repair",
+      "seasonTag": "Autumn",
+      "speaker": "Stone Mason",
+      "title": "Cracked Hearth Chimneys",
+      "prompt": "Two cabin chimneys show mortar cracks before the first frost. Hiring the mason costs coin; patching with clay and timber braces is cheaper.",
+      "choices": [
+        {
+          "id": "hire-mason",
+          "label": "Hire the mason for proper stone-and-lime repairs",
+          "outcomeNote": "Warm, safe hearths reassured everyone and saved firewood all winter, at a clear coin cost.",
+          "effects": { "morale": 10, "timber": 10, "treasury": -14 }
+        },
+        {
+          "id": "diy-patch",
+          "label": "Patch them ourselves and keep our silver",
+          "outcomeNote": "We saved coin, but smoky drafts and extra firewood use wore on everyone.",
+          "effects": { "treasury": 10, "timber": -10, "morale": -8 }
+        }
+      ]
+    },
+    {
+      "id": "salt-caravan",
+      "seasonTag": "Late Autumn",
+      "speaker": "Salt Merchant",
+      "title": "Preserving Salt Shipment",
+      "prompt": "A salt wagon arrived just before snow season. Salt preserves meat through winter, or we can trade cordwood for it.",
+      "choices": [
+        {
+          "id": "trade-timber",
+          "label": "Trade split cordwood for barrels of curing salt",
+          "outcomeNote": "Our smokehouse is stocked for months, though the woodstack shrank.",
+          "effects": { "food": 14, "timber": -12 }
+        },
+        {
+          "id": "pay-silver",
+          "label": "Pay in silver and keep every log for the stove",
+          "outcomeNote": "Both the smokehouse and woodpile are safe, though our cash reserve dropped.",
+          "effects": { "food": 10, "timber": 6, "treasury": -14 }
+        }
+      ]
+    },
+    {
+      "id": "winter-school",
+      "seasonTag": "Winter",
+      "speaker": "Homestead Council",
+      "title": "Winter Reading Room",
+      "prompt": "Short winter days leave children restless. Heating the schoolroom all afternoon takes extra firewood, or we can gather in one cabin to save fuel.",
+      "choices": [
+        {
+          "id": "heat-school",
+          "label": "Keep the schoolroom warm and buy new primers",
+          "outcomeNote": "Curious minds stayed bright through January, costing both firewood and coin.",
+          "effects": { "morale": 14, "timber": -10, "treasury": -6 }
+        },
+        {
+          "id": "conserve-fuel",
+          "label": "Share one hearth and repair harness gear together",
+          "outcomeNote": "Careful rationing saved timber and earned repair trade, though cabin fever crept in.",
+          "effects": { "timber": 12, "treasury": 8, "morale": -12 }
+        }
+      ]
+    },
+    {
+      "id": "lost-travelers",
+      "seasonTag": "Winter",
+      "speaker": "Snowbound Surveyors",
+      "title": "Stranded Mapmakers",
+      "prompt": "Three railway surveyors are trapped by a blizzard. Sheltering them uses food and firewood, though they offer a generous payment in coin.",
+      "choices": [
+        {
+          "id": "shelter-surveyors",
+          "label": "Welcome them with warm stew and accept their payment",
+          "outcomeNote": "Their stories lifted spirits and their coin helped, though our pantry and woodpile felt the strain.",
+          "effects": { "treasury": 14, "morale": 8, "food": -12, "timber": -8 }
+        },
+        {
+          "id": "guide-to-fort",
+          "label": "Pack them a small trail ration and escort them to the fort",
+          "outcomeNote": "We protected our winter stores, though we passed up their silver and felt the cold march.",
+          "effects": { "food": 8, "timber": 8, "treasury": -8, "morale": -6 }
+        }
+      ]
+    },
+    {
+      "id": "maple-thaw",
+      "seasonTag": "Late Winter",
+      "speaker": "Sugar Bush Crew",
+      "title": "Early Maple Sap Run",
+      "prompt": "Warm afternoons started the maple sap flowing early. Boiling syrup takes heavy firewood, or we can tap lightly and sell carved wooden buckets.",
+      "choices": [
+        {
+          "id": "boil-syrup",
+          "label": "Run the sugarhouse nonstop for rich maple syrup",
+          "outcomeNote": "Sweet syrup boosted both food stores and spirits, burning through a stack of split maple.",
+          "effects": { "food": 12, "morale": 10, "timber": -14 }
+        },
+        {
+          "id": "craft-buckets",
+          "label": "Sell surplus cedar buckets to the spring riverboats",
+          "outcomeNote": "Coin rolled in ahead of planting season, though everyone missed the taste of fresh syrup.",
+          "effects": { "treasury": 12, "timber": 6, "food": -8, "morale": -6 }
+        }
+      ]
+    }
+  ],
+  "winMessage": "Spring thaw arrives and the 1846 homestead stands strong! Every pantry, woodlot, cabin, and ledger survived in healthy balance.",
+  "completionBadge": "Homestead Steward",
+  "pedagogy": {
+    "cognitiveSkill": "Systems Thinking & Multi-Resource Trade-offs",
+    "learningGoal": "Teaches learners to evaluate second-order consequences when four interdependent resources (Food, Timber, Morale, Treasury) must remain balanced rather than maximized.",
+    "discussionPrompts": [
+      "Which decision surprised you most because a seemingly helpful choice created a shortage elsewhere?",
+      "Why can having too much of one resource (like hoarding coin or over-cutting timber) also destabilize a community?"
+    ]
+  }
+}

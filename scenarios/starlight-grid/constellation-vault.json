@@ -1,0 +1,23 @@
+{
+  "id": "constellation-vault",
+  "engine": "starlight-grid",
+  "title": "Constellation Vault",
+  "ageRange": "10-14",
+  "skillTag": "Parity & Inverse Logic",
+  "description": "Restore all 16 stars in the 4×4 vault. Each tap flips the star and its diagonal (×) neighbors.",
+  "defaultSeed": 404,
+  "rows": 4,
+  "cols": 4,
+  "togglePattern": "x",
+  "scrambleSteps": 4,
+  "hintText": "Look at the dark stars forming an × shape — tapping the center of an × flips all five at once.",
+  "completionBadge": "Vault Navigator",
+  "pedagogy": {
+    "cognitiveSkill": "Parity Reasoning & Modular (Mod 2) Inverses",
+    "learningGoal": "Introduces binary state parity and inverse transformations on a 2D grid without requiring formal algebra notation.",
+    "discussionPrompts": [
+      "Why do diagonal moves separate the grid into two independent checkerboard patterns?",
+      "Can you predict which stars will change before you click?"
+    ]
+  }
+}
