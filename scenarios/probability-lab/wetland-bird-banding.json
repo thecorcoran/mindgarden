@@ -1,0 +1,152 @@
+{
+  "id": "wetland-bird-banding",
+  "engine": "probability-lab",
+  "title": "Wetland Bird Banding",
+  "ageRange": "8-12",
+  "skillTag": "Probability & Data",
+  "accentColor": "#0369a1",
+  "description": "Draw observation batches across 4 marsh blinds to estimate migratory flock proportions and choose the most effective nesting-box placement.",
+  "defaultSeed": 2209,
+  "labTitle": "Skagit Marsh Bird Banding Station",
+  "briefing": "Observe migratory waterfowl from four quiet marsh blinds. Draw binocular sighting batches to estimate species shares and pick the best nesting-box plan for each wetland zone.",
+  "passingScore": 3,
+  "learningGoal": "Build practical statistical literacy by comparing observed frequencies across repeated sample batches before making habitat decisions.",
+  "winMessage": "Marsh survey complete! Every wetland blind now has nesting boxes matched to its true migratory flock.",
+  "loseMessage": "A few nesting-box choices didn't match the marsh flock proportions. Draw more sighting batches and try again!",
+  "hintText": "Draw 2–4 sighting batches at each blind before deciding so random early fluctuations smooth out into clear percentages.",
+  "completionBadge": "Marsh Ornithologist",
+  "rounds": [
+    {
+      "id": "cattail-slough",
+      "title": "Blind 1: Cattail Slough",
+      "prompt": "Sample sightings to see if Tree Swallows make up more than half of the flock at Cattail Slough.",
+      "distribution": [
+        { "label": "Tree Swallows", "weight": 60, "color": "#0369a1" },
+        { "label": "Red-Winged Blackbirds", "weight": 26, "color": "#dc2626" },
+        { "label": "Marsh Wrens", "weight": 14, "color": "#d97706" }
+      ],
+      "sampleBatchSize": 15,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "swallow-boxes",
+          "label": "Mount Open-Meadow Tree Swallow Boxes",
+          "detail": "Best when Tree Swallows exceed 50% of sightings."
+        },
+        {
+          "id": "blackbird-reeds",
+          "label": "Expand Tall Cattail Perches for Blackbirds",
+          "detail": "Best when Red-Winged Blackbirds are the majority."
+        },
+        {
+          "id": "wren-brush",
+          "label": "Add Low Willow Brush Piles for Marsh Wrens",
+          "detail": "Best when Marsh Wrens outnumber both other species."
+        }
+      ],
+      "correctOptionId": "swallow-boxes",
+      "explanation": "True flock share: 60% Tree Swallows, 26% Red-Winged Blackbirds, 14% Marsh Wrens — making open-meadow swallow boxes the clear priority."
+    },
+    {
+      "id": "willow-lagoon",
+      "title": "Blind 2: Willow Lagoon",
+      "prompt": "We install floating Wood Duck boxes whenever Wood Ducks drop below 20% of lagoon sightings. Sample to decide!",
+      "distribution": [
+        { "label": "Wood Ducks", "weight": 13, "color": "#15803d" },
+        { "label": "Mallards", "weight": 57, "color": "#0369a1" },
+        { "label": "Pied-Billed Grebes", "weight": 30, "color": "#7c3aed" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "wood-duck-boxes",
+          "label": "Install Sheltered Wood Duck Nesting Boxes",
+          "detail": "Triggered when Wood Ducks make up under 20% of sightings."
+        },
+        {
+          "id": "no-boxes-needed",
+          "label": "Leave Lagoon Unchanged",
+          "detail": "Best when Wood Ducks already exceed 35%."
+        },
+        {
+          "id": "grebe-rafts",
+          "label": "Focus Only on Grebe Floating Rafts",
+          "detail": "Used only if Grebes exceed 60% of sightings."
+        }
+      ],
+      "correctOptionId": "wood-duck-boxes",
+      "explanation": "True share: 13% Wood Ducks, 57% Mallards, 30% Grebes. With Wood Ducks well below 20%, installing sheltered nesting boxes directly helps them rebound."
+    },
+    {
+      "id": "driftwood-point",
+      "title": "Blind 3: Driftwood Point",
+      "prompt": "An early 5-bird glance spotted 4 Herons. Draw full sighting batches to discover which bird truly leads at Driftwood Point.",
+      "priorChartData": [
+        { "label": "Great Blue Herons", "count": 4 },
+        { "label": "Ospreys", "count": 1 },
+        { "label": "Sandpipers", "count": 0 }
+      ],
+      "distribution": [
+        { "label": "Great Blue Herons", "weight": 18, "color": "#0369a1" },
+        { "label": "Ospreys", "weight": 20, "color": "#d97706" },
+        { "label": "Sandpipers", "weight": 62, "color": "#0d9488" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "sandpiper-mudflats",
+          "label": "Protect Quiet Mudflat Feeding Zones for Sandpipers",
+          "detail": "Best when Sandpipers are the dominant shorebird."
+        },
+        {
+          "id": "heron-rookery",
+          "label": "Manage Exclusively for Great Blue Herons",
+          "detail": "Best when Herons remain above 50%."
+        },
+        {
+          "id": "osprey-platforms",
+          "label": "Build Only High Osprey Pole Platforms",
+          "detail": "Best when Ospreys exceed 50%."
+        }
+      ],
+      "correctOptionId": "sandpiper-mudflats",
+      "explanation": "True share: 62% Sandpipers, 20% Ospreys, 18% Herons. Larger batches quickly overturn the misleading 5-bird early count."
+    },
+    {
+      "id": "delta-reeds",
+      "title": "Blind 4: Delta Reeds",
+      "prompt": "Determine if the three waterfowl groups are evenly balanced (~33% each) or if one species has crowded out the others.",
+      "distribution": [
+        { "label": "Cinnamon Teal", "weight": 34, "color": "#d97706" },
+        { "label": "Northern Pintail", "weight": 33, "color": "#0369a1" },
+        { "label": "American Wigeon", "weight": 33, "color": "#15803d" }
+      ],
+      "sampleBatchSize": 25,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "mixed-waterfowl",
+          "label": "Maintain Mixed-Depth Marsh Pools for All Three",
+          "detail": "Best when all three duck species share nearly equal proportions (~33% each)."
+        },
+        {
+          "id": "single-teal",
+          "label": "Manage Strictly for Cinnamon Teal",
+          "detail": "Best when Cinnamon Teal exceed 65%."
+        }
+      ],
+      "correctOptionId": "mixed-waterfowl",
+      "explanation": "True share: 34% Cinnamon Teal, 33% Northern Pintail, 33% American Wigeon — a balanced mixed flock that thrives in mixed-depth marsh pools."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Wildlife Sampling, Empirical Frequencies & Overcoming Small-Sample Noise",
+    "learningGoal": "Build practical statistical literacy by comparing observed frequencies across repeated sample batches before making habitat decisions.",
+    "discussionPrompts": [
+      "Why did Driftwood Point look like a Heron zone at first, and how many batches did it take to see the true Sandpiper majority?",
+      "How do real bird-banding stations use repeated counts to track migration?"
+    ]
+  }
+}

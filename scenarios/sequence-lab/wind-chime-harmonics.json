@@ -1,0 +1,110 @@
+{
+  "id": "wind-chime-harmonics",
+  "engine": "sequence-lab",
+  "title": "Wind Chime Harmonics",
+  "ageRange": "9-14",
+  "skillTag": "Pattern & Number",
+  "accentColor": "#0284c7",
+  "description": "Discover 4 acoustic tuning rules (linear offset, quadratic spacing, modular octave wrap, and Fibonacci-offset lengths) using probe inputs and output predictions.",
+  "defaultSeed": 2208,
+  "labTitle": "Acoustic Wind Chime Studio",
+  "briefing": "Four bronze chime sets are tuned using hidden mathematical formulas. Probe each tuning box with test pipe numbers to uncover the law and predict the missing chime measurements.",
+  "learningGoal": "Connect linear, quadratic, modular octave, and Fibonacci sequences to musical intervals and physical chime acoustics.",
+  "winMessage": "All 4 chime sets tuned in harmony! Every bronze tube resonates with mathematical precision.",
+  "hintText": "Compare consecutive outputs: steady +1 steps mean a linear shift, accelerating steps point to squares, repeating cycles mean modulo (octave wrap), and summing previous terms reveals Fibonacci!",
+  "completionBadge": "Acoustic Tuner",
+  "stages": [
+    {
+      "id": "base-offset",
+      "title": "Porch Chime Offset",
+      "prompt": "Each chime tube starts with a 9-centimeter base length plus its pipe number.",
+      "ruleType": "linear",
+      "ruleParams": { "a": 1, "b": 9 },
+      "examples": [
+        { "input": 1, "output": 10 },
+        { "input": 4, "output": 13 },
+        { "input": 8, "output": 17 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 25,
+      "challenges": [
+        { "input": 5, "expectedOutput": 14 },
+        { "input": 11, "expectedOutput": 20 }
+      ],
+      "ruleExplanation": "Output = Input + 9. Every chime length is simply the pipe index plus 9."
+    },
+    {
+      "id": "quadratic-resonance",
+      "title": "Quadratic Bell Spacing",
+      "prompt": "Resonance spacing grows with the square of the pipe index plus a 4 mm mount.",
+      "ruleType": "quadratic",
+      "ruleParams": { "a": 1, "b": 0, "c": 4 },
+      "examples": [
+        { "input": 1, "output": 5 },
+        { "input": 2, "output": 8 },
+        { "input": 3, "output": 13 },
+        { "input": 4, "output": 20 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 15,
+      "challenges": [
+        { "input": 5, "expectedOutput": 29 },
+        { "input": 6, "expectedOutput": 40 }
+      ],
+      "ruleExplanation": "Quadratic tuning: Output = n² + 4 (5² + 4 = 29 and 6² + 4 = 40)."
+    },
+    {
+      "id": "octave-wrap",
+      "title": "8-Note Octave Wrap",
+      "prompt": "Each harmonic step jumps by +3 notes around an 8-note musical scale (starting at +1).",
+      "ruleType": "modulo",
+      "ruleParams": { "a": 3, "b": 1, "m": 8, "offset": 0 },
+      "examples": [
+        { "input": 1, "output": 4 },
+        { "input": 2, "output": 7 },
+        { "input": 3, "output": 2 },
+        { "input": 4, "output": 5 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 20,
+      "challenges": [
+        { "input": 5, "expectedOutput": 0 },
+        { "input": 6, "expectedOutput": 3 }
+      ],
+      "ruleExplanation": "Modular octave wrap: Output = (3 × n + 1) mod 8 (for n=5: 16 mod 8 = 0; for n=6: 19 mod 8 = 3)."
+    },
+    {
+      "id": "fibonacci-chimes",
+      "title": "Golden Ratio Bronze Tubes",
+      "prompt": "Tube lengths follow the Fibonacci sequence lifted by a 5 cm suspension hanger.",
+      "ruleType": "fibonacci_offset",
+      "ruleParams": { "f1": 1, "f2": 1, "offset": 5 },
+      "examples": [
+        { "input": 1, "output": 6 },
+        { "input": 3, "output": 7 },
+        { "input": 4, "output": 8 },
+        { "input": 5, "output": 10 },
+        { "input": 6, "output": 13 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 1,
+      "probeMax": 12,
+      "challenges": [
+        { "input": 7, "expectedOutput": 18 },
+        { "input": 8, "expectedOutput": 26 }
+      ],
+      "ruleExplanation": "Shifted Fibonacci: Output = F(n) + 5, where F(7) = 13 → 18 and F(8) = 21 → 26."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Harmonic Sequences, Modular Arithmetic & Recursive Pattern Discovery",
+    "learningGoal": "Connect linear, quadratic, modular octave, and Fibonacci sequences to musical intervals and physical chime acoustics.",
+    "discussionPrompts": [
+      "How is an 8-note musical octave similar to modular arithmetic on a clock face?",
+      "Why did subtracting 4 from each Quadratic Bell output immediately reveal the square numbers 1, 4, 9, 16?"
+    ]
+  }
+}

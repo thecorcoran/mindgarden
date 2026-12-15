@@ -1,0 +1,24 @@
+{
+  "id": "lantern-courtyard",
+  "engine": "starlight-grid",
+  "title": "Lantern Festival Courtyard",
+  "ageRange": "7-10",
+  "skillTag": "Spatial Logic",
+  "accentColor": "#ea580c",
+  "description": "Illuminate every paper lantern in the 3×3 evening courtyard. Each tap toggles the lantern and its orthogonal (+) neighbors.",
+  "defaultSeed": 2202,
+  "rows": 3,
+  "cols": 3,
+  "togglePattern": "cross",
+  "scrambleSteps": 4,
+  "hintText": "Watch for dark lanterns forming a T or + shape along an edge or center — a single tap lights the whole cluster at once!",
+  "completionBadge": "Festival Lighter",
+  "pedagogy": {
+    "cognitiveSkill": "Spatial Neighborhoods, Symmetry & Inverse Moves",
+    "learningGoal": "Reinforces calm visual planning on a 3×3 orthogonal grid where every move is its own inverse.",
+    "discussionPrompts": [
+      "What happens when you tap all four corners of the 3×3 courtyard?",
+      "How can you undo a single tap without clicking Restart?"
+    ]
+  }
+}

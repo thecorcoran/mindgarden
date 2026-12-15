@@ -1,0 +1,93 @@
+{
+  "id": "deep-sea-submersible",
+  "engine": "grid-tactics",
+  "mode": "route",
+  "title": "Deep-Sea Trench Survey",
+  "ageRange": "9-13",
+  "skillTag": "Spatial Logic",
+  "accentColor": "#1d4ed8",
+  "description": "Pilot a research submersible past basalt walls and heavy currents (cost 2) to collect 3 core specimens and reach the recovery tether within battery limits.",
+  "defaultSeed": 2206,
+  "width": 7,
+  "height": 7,
+  "startPos": { "x": 0, "y": 0 },
+  "energyBudget": 17,
+  "learningGoal": "Apply shortest-path navigation and energy-cost planning across a 2D underwater trench map.",
+  "winMessage": "Recovery tether reached! All 3 deep-sea core specimens are sealed safely in the lab chamber.",
+  "loseMessage": "Submersible thrusters ran low on battery before reaching the tether. Use Undo to glide around the heavy currents!",
+  "hintText": "Glide through calm water (cost 1): head east to Core 1 (2,1), continue east to Core 2 (5,2), drop down and west along row 3 to Core 3 (3,5), then cruise east to the Recovery Tether (6,6).",
+  "completionBadge": "Trench Pilot",
+  "tiles": [
+    [
+      { "terrain": "plain", "label": "Drop" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "wall" },
+      { "terrain": "plain" },
+      { "terrain": "wall" }
+    ],
+    [
+      { "terrain": "rough" },
+      { "terrain": "wall" },
+      { "terrain": "sample", "label": "Core 1" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "rough" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "wall" },
+      { "terrain": "rough" },
+      { "terrain": "wall" },
+      { "terrain": "sample", "label": "Core 2" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "wall" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "wall" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "wall" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "sample", "label": "Core 3" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "wall" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "goal", "label": "Tether" }
+    ]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Weighted Route Planning, Spatial Foresight & Energy Budgeting",
+    "learningGoal": "Apply shortest-path navigation and energy-cost planning across a 2D underwater trench map.",
+    "discussionPrompts": [
+      "How many battery units did you save by avoiding every heavy-current tile?",
+      "Why do real autonomous underwater vehicles plan routes using ocean current maps?"
+    ]
+  }
+}

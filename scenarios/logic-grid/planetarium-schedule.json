@@ -1,0 +1,71 @@
+{
+  "id": "planetarium-schedule",
+  "engine": "logic-grid",
+  "title": "Planetarium Show Schedule",
+  "ageRange": "10-14",
+  "skillTag": "Deduction & Logic",
+  "accentColor": "#3730a3",
+  "description": "Use six astronomical clues to match 4 guest astronomers with their dome lecture and evening showtime on the 4×4 logic matrix.",
+  "defaultSeed": 2205,
+  "learningGoal": "Practice multi-step 4×4 deductive chaining and time-slot elimination on an L-shaped logic matrix.",
+  "winMessage": "Dome schedule finalized! Every astronomer, lecture topic, and evening showtime is locked in.",
+  "hintText": "Start with Dr. Okafor (Saturn's Rings at 7:00 PM) and Dr. Patel (6:00 PM → Exoplanets). Then use Clue 4 to place Dr. Reyes and Pulsars at 9:00 PM!",
+  "completionBadge": "Dome Director",
+  "categories": [
+    {
+      "id": "astronomer",
+      "name": "Astronomer",
+      "items": ["Dr. Patel", "Dr. Okafor", "Dr. Lind", "Dr. Reyes"]
+    },
+    {
+      "id": "lecture",
+      "name": "Lecture",
+      "items": ["Saturn's Rings", "Pulsars", "Comets", "Exoplanets"]
+    },
+    {
+      "id": "slot",
+      "name": "Showtime",
+      "items": ["6:00 PM", "7:00 PM", "8:00 PM", "9:00 PM"]
+    }
+  ],
+  "clues": [
+    {
+      "id": "c1",
+      "text": "Dr. Okafor presents Saturn's Rings at 7:00 PM."
+    },
+    {
+      "id": "c2",
+      "text": "The Exoplanets lecture is scheduled for 6:00 PM."
+    },
+    {
+      "id": "c3",
+      "text": "Dr. Patel gives the 6:00 PM lecture."
+    },
+    {
+      "id": "c4",
+      "text": "Dr. Reyes presents Pulsars, and it is not at 8:00 PM."
+    },
+    {
+      "id": "c5",
+      "text": "Dr. Lind's lecture begins at 8:00 PM."
+    },
+    {
+      "id": "c6",
+      "text": "Comets is presented at 8:00 PM."
+    }
+  ],
+  "solution": [
+    ["Dr. Patel", "Exoplanets", "6:00 PM"],
+    ["Dr. Okafor", "Saturn's Rings", "7:00 PM"],
+    ["Dr. Lind", "Comets", "8:00 PM"],
+    ["Dr. Reyes", "Pulsars", "9:00 PM"]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "4×4 Transitive Deduction & Schedule Constraint Solving",
+    "learningGoal": "Practice multi-step 4×4 deductive chaining and time-slot elimination on an L-shaped logic matrix.",
+    "discussionPrompts": [
+      "How did combining Clues 2 and 3 immediately match Dr. Patel to Exoplanets?",
+      "Why did knowing Pulsars is not at 8:00 PM force it into the 9:00 PM slot?"
+    ]
+  }
+}

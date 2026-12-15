@@ -1,5 +1,5 @@
 {
-  "version": "2.1.0",
+  "version": "2.2.0",
   "engines": [
     {
       "id": "number-balance",
@@ -40,6 +40,15 @@
           "accentColor": "#7c3aed",
           "description": "Place brass gram weights on both scale pans to solve counterweight equations for a 17-gram botanical tincture bottle.",
           "path": "scenarios/number-balance/apothecary-tinctures.json"
+        },
+        {
+          "id": "royal-mint-assay",
+          "title": "Royal Mint Coin Assay",
+          "ageRange": "8-12",
+          "skillTag": "Algebraic Thinking",
+          "accentColor": "#ca8a04",
+          "description": "Combine silver and brass mint weights across both scale pans to verify exact coin alloy balances against 14 + 9 gram ingots.",
+          "path": "scenarios/number-balance/royal-mint-assay.json"
         }
       ]
     },
@@ -82,6 +91,15 @@
           "accentColor": "#be185d",
           "description": "Illuminate all 16 stained-glass panes on the 4×4 rose lattice. Each tap flips the pane and its diagonal (×) neighbors.",
           "path": "scenarios/starlight-grid/cathedral-rose-window.json"
+        },
+        {
+          "id": "lantern-courtyard",
+          "title": "Lantern Festival Courtyard",
+          "ageRange": "7-10",
+          "skillTag": "Spatial Logic",
+          "accentColor": "#ea580c",
+          "description": "Illuminate every paper lantern in the 3×3 evening courtyard. Each tap toggles the lantern and its orthogonal (+) neighbors.",
+          "path": "scenarios/starlight-grid/lantern-courtyard.json"
         }
       ]
     },
@@ -124,6 +142,15 @@
           "accentColor": "#0284c7",
           "description": "Guide a peaceful coastal village through 12 harbor council decisions. Keep Fish Stocks, Dock Repair, Lantern Fuel, and Village Morale in steady balance.",
           "path": "scenarios/card-policy/island-harbor-council.json"
+        },
+        {
+          "id": "national-park-steward",
+          "title": "National Park Steward",
+          "ageRange": "9-14",
+          "skillTag": "Systems & Civics",
+          "accentColor": "#15803d",
+          "description": "Steward a beloved mountain national park through 12 seasonal decisions. Keep Wildlife Habitat, Trail Upkeep, Visitor Access, and Park Budget in healthy balance.",
+          "path": "scenarios/card-policy/national-park-steward.json"
         }
       ]
     },
@@ -168,6 +195,15 @@
           "accentColor": "#dc2626",
           "description": "Route geothermal steam through junction valves to warm the Library, Conservatory, and Workshop without exceeding pipe pressure limits.",
           "path": "scenarios/flow-network/district-steam-heating.json"
+        },
+        {
+          "id": "greenhouse-drip-lines",
+          "title": "Botanical Drip Irrigation",
+          "ageRange": "8-12",
+          "skillTag": "Physics & Engineering",
+          "accentColor": "#059669",
+          "description": "Route rainwater cistern flow through valve manifolds to hydrate the Fern House, Citrus Grove, and Seedlings without exceeding pipe capacity.",
+          "path": "scenarios/flow-network/greenhouse-drip-lines.json"
         }
       ]
     },
@@ -212,6 +248,15 @@
           "accentColor": "#9333ea",
           "description": "Use four crisp musical clues to match 3 young musicians with their instrument and stage row on the 3×3 logic matrix.",
           "path": "scenarios/logic-grid/orchestra-seating.json"
+        },
+        {
+          "id": "planetarium-schedule",
+          "title": "Planetarium Show Schedule",
+          "ageRange": "10-14",
+          "skillTag": "Deduction & Logic",
+          "accentColor": "#3730a3",
+          "description": "Use six astronomical clues to match 4 guest astronomers with their dome lecture and evening showtime on the 4×4 logic matrix.",
+          "path": "scenarios/logic-grid/planetarium-schedule.json"
         }
       ]
     },
@@ -256,6 +301,15 @@
           "accentColor": "#0f766e",
           "description": "Deploy floating containment booms each turn against a southward-drifting spill to protect the oyster beds and marsh sanctuary.",
           "path": "scenarios/grid-tactics/estuary-containment-boom.json"
+        },
+        {
+          "id": "deep-sea-submersible",
+          "title": "Deep-Sea Trench Survey",
+          "ageRange": "9-13",
+          "skillTag": "Spatial Logic",
+          "accentColor": "#1d4ed8",
+          "description": "Pilot a research submersible past basalt walls and heavy currents (cost 2) to collect 3 core specimens and reach the recovery tether within battery limits.",
+          "path": "scenarios/grid-tactics/deep-sea-submersible.json"
         }
       ]
     },
@@ -300,6 +354,15 @@
           "accentColor": "#15803d",
           "description": "Cross-reference 4 pressed-plant field cards against the Voyage Log and Climate Key to approve genuine entries or flag the exact contradiction.",
           "path": "scenarios/investigation-desk/botanical-ledger-1792.json"
+        },
+        {
+          "id": "overland-mail-1861",
+          "title": "Overland Mail Inspector (1861)",
+          "ageRange": "9-13",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#92400e",
+          "description": "Cross-reference 4 stagecoach mail manifests against the Route Ledger and Postage Rate Table to approve valid dispatches or flag the exact discrepancy.",
+          "path": "scenarios/investigation-desk/overland-mail-1861.json"
         }
       ]
     },
@@ -344,6 +407,15 @@
           "accentColor": "#9333ea",
           "description": "Discover 4 textile weaving rules (linear offset, doubling, triangular stripe counts, and alternating warp steps) using probe inputs and output predictions.",
           "path": "scenarios/sequence-lab/loom-thread-counter.json"
+        },
+        {
+          "id": "wind-chime-harmonics",
+          "title": "Wind Chime Harmonics",
+          "ageRange": "9-14",
+          "skillTag": "Pattern & Number",
+          "accentColor": "#0284c7",
+          "description": "Discover 4 acoustic tuning rules (linear offset, quadratic spacing, modular octave wrap, and Fibonacci-offset lengths) using probe inputs and output predictions.",
+          "path": "scenarios/sequence-lab/wind-chime-harmonics.json"
         }
       ]
     },
@@ -388,6 +460,15 @@
           "accentColor": "#16a34a",
           "description": "Draw germination sample trays across 4 heirloom seed lots to estimate sprout probabilities and select the most reliable winter planting mix.",
           "path": "scenarios/probability-lab/seed-vault-germination.json"
+        },
+        {
+          "id": "wetland-bird-banding",
+          "title": "Wetland Bird Banding",
+          "ageRange": "8-12",
+          "skillTag": "Probability & Data",
+          "accentColor": "#0369a1",
+          "description": "Draw observation batches across 4 marsh blinds to estimate migratory flock proportions and choose the most effective nesting-box placement.",
+          "path": "scenarios/probability-lab/wetland-bird-banding.json"
         }
       ]
     },
@@ -432,6 +513,15 @@
           "accentColor": "#d97706",
           "description": "Explore 9 sunlit canyon scenes, read rock-layer trail markers, and gather the Field Notebook, Hand Lens, and Creek Map to locate a hidden ammonite bed.",
           "path": "scenarios/story-quest/fossil-creek-trail.json"
+        },
+        {
+          "id": "old-windmill-gears",
+          "title": "The Old Windmill Gears",
+          "ageRange": "7-10",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#a16207",
+          "description": "Explore 9 timber mill rooms, read the miller's journal entries, and collect the Oak Wedge, Sail Rope, and Wind Vane Chart to restart the millstones safely.",
+          "path": "scenarios/story-quest/old-windmill-gears.json"
         }
       ]
     }

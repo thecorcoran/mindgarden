@@ -1,0 +1,139 @@
+{
+  "id": "overland-mail-1861",
+  "engine": "investigation-desk",
+  "title": "Overland Mail Inspector (1861)",
+  "ageRange": "9-13",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#92400e",
+  "description": "Cross-reference 4 stagecoach mail manifests against the Route Ledger and Postage Rate Table to approve valid dispatches or flag the exact discrepancy.",
+  "defaultSeed": 2207,
+  "deskTitle": "St. Joseph Overland Mail Station — 1861",
+  "roleBriefing": "Inspect four westbound stagecoach mail pouches before departure. Cross-check weight limits, postage rates, and station routes against the Route Ledger and Postage Rate Table.",
+  "passingScore": 4,
+  "learningGoal": "Practice cross-referencing quantitative weight and rate tables alongside route schedules to verify historical mail dispatches.",
+  "winMessage": "All 4 stagecoach dispatches verified! The Overland Mail leaves on schedule with accurate weight and postage.",
+  "loseMessage": "A mail pouch error slipped past the station desk. Check the Route Ledger and Postage Rate Table and try again!",
+  "hintText": "Verify three details on each manifest: (1) total pouch weight vs. coach limit, (2) destination station is open on the Route Ledger, and (3) postage paid matches the Rate Table.",
+  "completionBadge": "Mail Inspector",
+  "referenceDocs": [
+    {
+      "id": "route-ledger",
+      "title": "1861 Route Ledger",
+      "sections": [
+        {
+          "heading": "Active Westbound Stations",
+          "items": [
+            "Fort Kearny, Salt Lake City, Carson City, and Sacramento are open active relay stops.",
+            "Red Rock Pass Station is CLOSED for bridge repairs until November 1861."
+          ]
+        },
+        {
+          "heading": "Stagecoach Weight Limits",
+          "items": [
+            "Express Mail Pouch (Light Coach): maximum 40 lbs total weight.",
+            "Standard Freight Coach: maximum 180 lbs total mail & parcels."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "postage-table",
+      "title": "Postage Rate Table",
+      "sections": [
+        {
+          "heading": "1861 Official Rates",
+          "items": [
+            "Standard Letter Bundle (up to 1 lb): $2.00 postage required.",
+            "Express Telegram Packet: $5.00 flat postage required.",
+            "Underpaid pouches must be flagged for postage due before departure."
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "kearny-letters",
+      "title": "Pouch #104 — Fort Kearny Letters",
+      "subtitle": "Light Express Coach — Morning Departure",
+      "fields": [
+        { "label": "Destination", "value": "Fort Kearny" },
+        { "label": "Coach Type", "value": "Light Coach (Express)" },
+        { "label": "Total Pouch Weight", "value": "32 lbs" },
+        { "label": "Postage Class & Paid", "value": "Express Telegram Packet — $5.00 paid" }
+      ],
+      "correctVerdict": "approve",
+      "flagReasons": [
+        { "id": "overweight-pouch", "label": "Exceeds coach maximum pouch weight limit" },
+        { "id": "closed-station", "label": "Routed to a closed relay station" },
+        { "id": "postage-short", "label": "Postage paid is below the official rate table" }
+      ],
+      "explanation": "Approved: Fort Kearny is an active stop, 32 lbs is within the 40 lb Light Coach limit, and $5.00 matches the Express Telegram Packet rate."
+    },
+    {
+      "id": "carson-express",
+      "title": "Pouch #112 — Carson City Dispatches",
+      "subtitle": "Light Express Coach — Noon Departure",
+      "fields": [
+        { "label": "Destination", "value": "Carson City" },
+        { "label": "Coach Type", "value": "Light Coach (Express)" },
+        { "label": "Total Pouch Weight", "value": "58 lbs" },
+        { "label": "Postage Class & Paid", "value": "Express Telegram Packet — $5.00 paid" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "overweight-pouch",
+      "flagReasons": [
+        { "id": "overweight-pouch", "label": "Exceeds coach maximum pouch weight limit" },
+        { "id": "closed-station", "label": "Routed to a closed relay station" },
+        { "id": "postage-short", "label": "Postage paid is below the official rate table" }
+      ],
+      "explanation": "Flagged (Overweight Pouch): Light Express Coaches have a strict 40 lb pouch limit, so 58 lbs must be transferred to a Standard Freight Coach."
+    },
+    {
+      "id": "red-rock-parcels",
+      "title": "Pouch #119 — Mountain Relay Parcels",
+      "subtitle": "Standard Freight Coach — Afternoon Run",
+      "fields": [
+        { "label": "Destination", "value": "Red Rock Pass Station" },
+        { "label": "Coach Type", "value": "Standard Freight Coach" },
+        { "label": "Total Pouch Weight", "value": "120 lbs" },
+        { "label": "Postage Class & Paid", "value": "Standard Letter Bundle — $2.00 paid" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "closed-station",
+      "flagReasons": [
+        { "id": "overweight-pouch", "label": "Exceeds coach maximum pouch weight limit" },
+        { "id": "closed-station", "label": "Routed to a closed relay station" },
+        { "id": "postage-short", "label": "Postage paid is below the official rate table" }
+      ],
+      "explanation": "Flagged (Closed Station): The 1861 Route Ledger states Red Rock Pass Station is closed for bridge repairs until November."
+    },
+    {
+      "id": "sacramento-telegram",
+      "title": "Pouch #127 — Sacramento Express Packet",
+      "subtitle": "Light Express Coach — Evening Run",
+      "fields": [
+        { "label": "Destination", "value": "Sacramento" },
+        { "label": "Coach Type", "value": "Light Coach (Express)" },
+        { "label": "Total Pouch Weight", "value": "24 lbs" },
+        { "label": "Postage Class & Paid", "value": "Express Telegram Packet — $2.00 paid" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "postage-short",
+      "flagReasons": [
+        { "id": "overweight-pouch", "label": "Exceeds coach maximum pouch weight limit" },
+        { "id": "closed-station", "label": "Routed to a closed relay station" },
+        { "id": "postage-short", "label": "Postage paid is below the official rate table" }
+      ],
+      "explanation": "Flagged (Postage Short): Express Telegram Packets require $5.00 flat postage, so $2.00 paid is $3.00 short."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Multi-Table Cross-Referencing & Quantitative Fact Checking",
+    "learningGoal": "Practice cross-referencing quantitative weight and rate tables alongside route schedules to verify historical mail dispatches.",
+    "discussionPrompts": [
+      "Why did Pouch #127 pass the route and weight checks but still need to be flagged?",
+      "How did bookmarking key rules in the Reference Binder help you compare rates quickly?"
+    ]
+  }
+}

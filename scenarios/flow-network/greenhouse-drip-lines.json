@@ -1,0 +1,164 @@
+{
+  "id": "greenhouse-drip-lines",
+  "engine": "flow-network",
+  "title": "Botanical Drip Irrigation",
+  "ageRange": "8-12",
+  "skillTag": "Physics & Engineering",
+  "accentColor": "#059669",
+  "description": "Route rainwater cistern flow through valve manifolds to hydrate the Fern House, Citrus Grove, and Seedlings without exceeding pipe capacity.",
+  "defaultSeed": 2204,
+  "flowUnit": "L/min",
+  "maxMoves": 4,
+  "learningGoal": "Explore gravity-fed fluid splitting and manifold combining across a rainwater drip network.",
+  "winMessage": "Drip network balanced! The Fern House, Citrus Grove, and Seedlings are all hydrated with zero burst pipes.",
+  "hintText": "Each cistern sends 12 L/min — too much for an 8 L/min drip line! Open both lines into the Center Manifold so each cistern splits evenly into 6 + 6 L/min, sending 12 L/min to the Citrus Grove.",
+  "completionBadge": "Irrigation Designer",
+  "nodes": [
+    {
+      "id": "cistern_east",
+      "label": "East Cistern",
+      "type": "source",
+      "x": 90,
+      "y": 115,
+      "supply": 12
+    },
+    {
+      "id": "cistern_west",
+      "label": "West Cistern",
+      "type": "source",
+      "x": 90,
+      "y": 325,
+      "supply": 12
+    },
+    {
+      "id": "j_east",
+      "label": "East Manifold",
+      "type": "junction",
+      "x": 270,
+      "y": 115
+    },
+    {
+      "id": "j_center",
+      "label": "Center Mixer",
+      "type": "junction",
+      "x": 430,
+      "y": 220
+    },
+    {
+      "id": "j_west",
+      "label": "West Manifold",
+      "type": "junction",
+      "x": 270,
+      "y": 325
+    },
+    {
+      "id": "sink_ferns",
+      "label": "Fern House",
+      "type": "sink",
+      "x": 660,
+      "y": 85,
+      "demandMin": 5,
+      "demandMax": 7
+    },
+    {
+      "id": "sink_citrus",
+      "label": "Citrus Grove",
+      "type": "sink",
+      "x": 660,
+      "y": 220,
+      "demandMin": 10,
+      "demandMax": 12
+    },
+    {
+      "id": "sink_seedlings",
+      "label": "Seedlings",
+      "type": "sink",
+      "x": 660,
+      "y": 355,
+      "demandMin": 5,
+      "demandMax": 7
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_ce_je",
+      "from": "cistern_east",
+      "to": "j_east",
+      "capacity": 12,
+      "defaultOpen": true,
+      "toggleable": false
+    },
+    {
+      "id": "e_cw_jw",
+      "from": "cistern_west",
+      "to": "j_west",
+      "capacity": 12,
+      "defaultOpen": true,
+      "toggleable": false
+    },
+    {
+      "id": "e_je_ferns",
+      "from": "j_east",
+      "to": "sink_ferns",
+      "capacity": 8,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_je_mid",
+      "from": "j_east",
+      "to": "j_center",
+      "capacity": 8,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_jw_seed",
+      "from": "j_west",
+      "to": "sink_seedlings",
+      "capacity": 8,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_jw_mid",
+      "from": "j_west",
+      "to": "j_center",
+      "capacity": 8,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_mid_citrus",
+      "from": "j_center",
+      "to": "sink_citrus",
+      "capacity": 14,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_mid_ferns",
+      "from": "j_center",
+      "to": "sink_ferns",
+      "capacity": 6,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_mid_seed",
+      "from": "j_center",
+      "to": "sink_seedlings",
+      "capacity": 6,
+      "defaultOpen": false,
+      "toggleable": true
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Flow Splitting, Parallel Branches & Rainwater Conservation",
+    "learningGoal": "Explore gravity-fed fluid splitting and manifold combining across a rainwater drip network.",
+    "discussionPrompts": [
+      "Why did opening the Center Mixer branches protect both the Fern House and Seedlings pipes from overloading?",
+      "How does drip irrigation save water compared to overhead sprinklers?"
+    ]
+  }
+}

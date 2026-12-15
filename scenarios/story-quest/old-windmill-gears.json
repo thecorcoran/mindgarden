@@ -1,0 +1,185 @@
+{
+  "id": "old-windmill-gears",
+  "engine": "story-quest",
+  "title": "The Old Windmill Gears",
+  "ageRange": "7-10",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#a16207",
+  "description": "Explore 9 timber mill rooms, read the miller's journal entries, and collect the Oak Wedge, Sail Rope, and Wind Vane Chart to restart the millstones safely.",
+  "defaultSeed": 2210,
+  "storyTitle": "The Old Windmill Gears",
+  "startNodeId": "mill-courtyard",
+  "initialItems": ["Flour Sack"],
+  "initialFlags": [],
+  "learningGoal": "Practice reading procedural journal entries, connecting clues across rooms, and following mechanical safety steps in sequence.",
+  "winMessage": "Whoosh! The great canvas sails turn smoothly in the autumn breeze and fresh golden flour pours from the millstones!",
+  "hintText": "Find the Wind Vane Chart in the Miller's Office, pick up the Oak Wedge on the Stone Floor, and collect the Sail Rope in the Grain Loft before releasing the Brake Wheel in the Cap Room.",
+  "completionBadge": "Master Miller",
+  "nodes": {
+    "mill-courtyard": {
+      "title": "Breeze at Meadow Windmill",
+      "badge": "Courtyard",
+      "text": "A steady autumn breeze ripples across the wheat fields around old Meadow Windmill, yet its tall wooden sails stand completely still!\n\nA chalk note on the timber door says: \"Harvest grain is waiting! Check my Office Journal first so you know how to brace the gears and tie the sails safely before climbing to the Cap Room.\"",
+      "choices": [
+        {
+          "id": "enter-office",
+          "label": "Step into the Miller's Office",
+          "nextNodeId": "millers-office"
+        },
+        {
+          "id": "enter-stone-floor",
+          "label": "Walk onto the Millstone Floor",
+          "nextNodeId": "stone-floor"
+        },
+        {
+          "id": "climb-cap-room",
+          "label": "Climb the ladder straight up to the Cap Room",
+          "nextNodeId": "cap-room"
+        }
+      ]
+    },
+    "millers-office": {
+      "title": "The Miller's Journal Desk",
+      "badge": "Journal Clue",
+      "text": "On the pine desk lies a neat Wind Vane Chart showing how to angle the windmill cap into a WEST wind.\n\nA bold reminder in the miller's journal says: \"Always wedge the main crown gear with the Oak Wedge from the Stone Floor and lash the loose jib with Sail Rope from the Grain Loft before pulling the Brake Wheel!\"",
+      "choices": [
+        {
+          "id": "take-vane-chart",
+          "label": "Fold the Wind Vane Chart into your backpack and visit the Stone Floor",
+          "nextNodeId": "stone-floor",
+          "grantsItem": "Wind Vane Chart"
+        },
+        {
+          "id": "office-to-courtyard",
+          "label": "Step back outside to the Courtyard",
+          "nextNodeId": "mill-courtyard"
+        }
+      ]
+    },
+    "stone-floor": {
+      "title": "The Granary & Stone Floor",
+      "badge": "Millstones",
+      "text": "Two huge round granite millstones rest quietly beneath a wooden grain hopper. Sitting on the carpenter's bench is a smooth, hand-carved Oak Wedge labeled \"Crown Gear Brace\".\n\nA wooden stair climbs upward into the sunlit Grain Loft.",
+      "choices": [
+        {
+          "id": "take-wedge",
+          "label": "Take the Oak Wedge and climb up to the Grain Loft",
+          "nextNodeId": "grain-loft",
+          "grantsItem": "Oak Wedge"
+        },
+        {
+          "id": "stone-to-office",
+          "label": "Visit the Miller's Office first",
+          "nextNodeId": "millers-office"
+        },
+        {
+          "id": "stone-to-courtyard",
+          "label": "Return to the Courtyard",
+          "nextNodeId": "mill-courtyard"
+        }
+      ]
+    },
+    "grain-loft": {
+      "title": "The High Grain Loft",
+      "badge": "Upper Floor",
+      "text": "Golden sacks of harvested wheat line the beams, smelling warm and nutty. Hanging neatly on a wooden peg beside the shuttered window is a coil of braided hemp Sail Rope.\n\nA small ladder leads right up into the domed Cap Room at the top of the mill.",
+      "choices": [
+        {
+          "id": "take-rope",
+          "label": "Coil the Sail Rope over your shoulder and climb into the Cap Room",
+          "nextNodeId": "cap-room",
+          "grantsItem": "Sail Rope"
+        },
+        {
+          "id": "loft-to-stone",
+          "label": "Go back down to the Stone Floor",
+          "nextNodeId": "stone-floor"
+        }
+      ]
+    },
+    "cap-room": {
+      "title": "Inside the Windmill Cap Room",
+      "badge": "Gear Summit",
+      "text": "Massive wooden cogwheels fill the round timber cap right behind the giant sails. Through the round window, the weathervane points steadily WEST.\n\nThe heavy wooden Brake Wheel waits beside the main shaft.",
+      "choices": [
+        {
+          "id": "aim-cap-west",
+          "label": "Use the Wind Vane Chart to angle the windmill cap into the west breeze",
+          "nextNodeId": "cap-aligned",
+          "requiresItem": "Wind Vane Chart",
+          "lockedHint": "You need the Wind Vane Chart from the Miller's Office to angle the cap properly."
+        },
+        {
+          "id": "release-brake-early",
+          "label": "Pull the Brake Wheel right away without checking the gears",
+          "nextNodeId": "rattling-sails"
+        },
+        {
+          "id": "cap-to-courtyard",
+          "label": "Climb back down to gather missing tools",
+          "nextNodeId": "mill-courtyard"
+        }
+      ]
+    },
+    "rattling-sails": {
+      "title": "Rattling Timber Gears!",
+      "badge": "Safety Stop",
+      "text": "The wooden teeth clatter loudly and the loose sail flaps in the wind — good thing you pulled the brake right back on! Remember the miller's journal said to angle the cap, brace the crown gear, and tie the sails first.\n\nStep back and follow the checklist calmly.",
+      "isEnding": true,
+      "endingType": "retry"
+    },
+    "cap-aligned": {
+      "title": "Sails Facing the West Breeze",
+      "badge": "Step 1 Done",
+      "text": "With the Wind Vane Chart as your guide, the windmill cap turns smoothly until the sails face square into the autumn breeze. Now the wooden crown gear needs its brace tightened.",
+      "choices": [
+        {
+          "id": "fit-oak-wedge",
+          "label": "Tap the Oak Wedge snugly into the crown gear brace",
+          "nextNodeId": "gears-braced",
+          "requiresItem": "Oak Wedge",
+          "lockedHint": "You need the Oak Wedge from the Stone Floor to brace the crown gear."
+        },
+        {
+          "id": "back-for-wedge",
+          "label": "Climb down to the Stone Floor to fetch the Oak Wedge",
+          "nextNodeId": "stone-floor"
+        }
+      ]
+    },
+    "gears-braced": {
+      "title": "Crown Gear Locked Tight",
+      "badge": "Step 2 Done",
+      "text": "The Oak Wedge seats tightly with a solid thump — zero rattle in the cogwheels! Only the outer canvas sail needs to be lashed before releasing the brake.",
+      "choices": [
+        {
+          "id": "lash-sail-and-start",
+          "label": "Tie the canvas jib with the Sail Rope and gently release the Brake Wheel",
+          "nextNodeId": "mill-running",
+          "requiresItem": "Sail Rope",
+          "lockedHint": "You need the Sail Rope from the Grain Loft to lash the canvas sail safely."
+        },
+        {
+          "id": "back-for-rope",
+          "label": "Climb down to the Grain Loft for the Sail Rope",
+          "nextNodeId": "grain-loft"
+        }
+      ]
+    },
+    "mill-running": {
+      "title": "The Millstones Sing!",
+      "badge": "Harvest Victory",
+      "text": "The canvas sails catch the west wind and sweep in a graceful, steady circle! Below on the Stone Floor, the granite millstones hum warmly as soft golden flour fills the waiting sacks.\n\nThe village baker waves from the courtyard below — fresh autumn bread is on the way!",
+      "isEnding": true,
+      "endingType": "win"
+    }
+  },
+  "pedagogy": {
+    "cognitiveSkill": "Procedural Reading, Checklist Sequencing & Clue Integration",
+    "learningGoal": "Practice reading procedural journal entries, connecting clues across rooms, and following mechanical safety steps in sequence.",
+    "discussionPrompts": [
+      "What three steps from the miller's journal had to be completed before releasing the Brake Wheel?",
+      "Why is checking a safety checklist before starting big machinery so important?"
+    ]
+  }
+}

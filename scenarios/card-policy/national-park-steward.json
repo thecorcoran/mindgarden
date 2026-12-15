@@ -1,0 +1,327 @@
+{
+  "id": "national-park-steward",
+  "engine": "card-policy",
+  "title": "National Park Steward",
+  "ageRange": "9-14",
+  "skillTag": "Systems & Civics",
+  "accentColor": "#15803d",
+  "learningGoal": "Balance Wildlife Habitat, Trail Upkeep, Visitor Access, and Park Budget across 12 seasonal ranger decisions.",
+  "description": "Steward a beloved mountain national park through 12 seasonal decisions. Keep Wildlife Habitat, Trail Upkeep, Visitor Access, and Park Budget in healthy balance.",
+  "defaultSeed": 2203,
+  "totalTurns": 12,
+  "turnLabel": "Month",
+  "meters": [
+    {
+      "id": "wildlife",
+      "label": "Wildlife Habitat",
+      "icon": "🦌",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Crowded meadows and noisy roads drove elk and songbirds out of the central valley for the season.",
+      "highFailMessage": "Unchecked brush overgrowth choked out historic meadow clearings and blocked wildlife corridors."
+    },
+    {
+      "id": "trails",
+      "label": "Trail Upkeep",
+      "icon": "🥾",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Washed-out footbridges and muddy switchbacks forced rangers to close the main alpine loops.",
+      "highFailMessage": "Over-engineered paved walkways throughout the backcountry drew protests from wilderness hikers."
+    },
+    {
+      "id": "visitors",
+      "label": "Visitor Access",
+      "icon": "🏕️",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Strict closures left families unable to visit the waterfalls and nature center, eroding public support.",
+      "highFailMessage": "Overflowing parking lots and packed overlooks overwhelmed the park's quiet sanctuary atmosphere."
+    },
+    {
+      "id": "budget",
+      "label": "Park Budget",
+      "icon": "🪙",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "The park maintenance fund ran empty before autumn storm repairs could begin.",
+      "highFailMessage": "Hoarding entry fees without funding trails or rangers triggered a review by the Parks Board."
+    }
+  ],
+  "cards": [
+    {
+      "id": "spring-bridges",
+      "seasonTag": "Spring",
+      "speaker": "Trail Crew Lead",
+      "title": "Snowmelt Footbridge Repairs",
+      "prompt": "Spring snowmelt washed out two cedar footbridges. Rebuilding them quickly costs budget, or we can reroute hikers onto a longer ridge trail.",
+      "choices": [
+        {
+          "id": "rebuild-bridges",
+          "label": "Hire extra trail crew to rebuild both cedar bridges",
+          "outcomeNote": "Safe crossings delighted early hikers and kept boots off delicate stream banks, dipping into our budget.",
+          "effects": { "trails": 15, "visitors": 8, "budget": -12 }
+        },
+        {
+          "id": "reroute-hikers",
+          "label": "Reroute hikers onto the high ridge and save funds",
+          "outcomeNote": "Our budget stayed healthy, though the longer detour frustrated families and wore down the ridge path.",
+          "effects": { "budget": 12, "wildlife": 6, "visitors": -10, "trails": -6 }
+        }
+      ]
+    },
+    {
+      "id": "meadow-nesting",
+      "seasonTag": "Spring",
+      "speaker": "Park Biologist",
+      "title": "Sandhill Crane Nesting Meadow",
+      "prompt": "Migrating cranes nested right beside the south boardwalk. Temporarily closing that loop protects chicks while limiting access.",
+      "choices": [
+        {
+          "id": "close-south-loop",
+          "label": "Close the south boardwalk during crane nesting season",
+          "outcomeNote": "Every chick fledged safely and birdwatchers cheered from the overlook, though boardwalk access dipped.",
+          "effects": { "wildlife": 15, "trails": 6, "visitors": -12 }
+        },
+        {
+          "id": "keep-boardwalk-open",
+          "label": "Keep the boardwalk open with extra ranger signs",
+          "outcomeNote": "Families enjoyed the views and entry passes rose, though footsteps disturbed the meadow edge.",
+          "effects": { "visitors": 12, "budget": 8, "wildlife": -14 }
+        }
+      ]
+    },
+    {
+      "id": "shuttle-buses",
+      "seasonTag": "Late Spring",
+      "speaker": "Transit Coordinator",
+      "title": "Electric Park Shuttle Loop",
+      "prompt": "Launching a quiet electric shuttle reduces car noise for wildlife and improves access, at a clear operating cost.",
+      "choices": [
+        {
+          "id": "run-shuttles",
+          "label": "Fund the quiet electric shuttle loop for peak months",
+          "outcomeNote": "Deer grazed calmly near the meadows and visitors skipped parking headaches, straining the budget.",
+          "effects": { "wildlife": 10, "visitors": 12, "budget": -14 }
+        },
+        {
+          "id": "charge-parking",
+          "label": "Use standard parking lots and collect day-use fees",
+          "outcomeNote": "Day-use fees bolstered the park fund, though traffic noise nudged wildlife deeper into the woods.",
+          "effects": { "budget": 14, "trails": 4, "wildlife": -10 }
+        }
+      ]
+    },
+    {
+      "id": "junior-rangers",
+      "seasonTag": "Summer",
+      "speaker": "Nature Center Educator",
+      "title": "Junior Ranger Discovery Camp",
+      "prompt": "Local schools want to bring 200 kids for guided tide-and-forest walks. Hosting them builds lifelong stewards and requires ranger staffing.",
+      "choices": [
+        {
+          "id": "host-camp",
+          "label": "Welcome the Junior Ranger groups with free field guides",
+          "outcomeNote": "Curious young explorers filled the amphitheater with joy, costing printing funds and trail wear.",
+          "effects": { "visitors": 14, "wildlife": 6, "budget": -10, "trails": -6 }
+        },
+        {
+          "id": "small-tours",
+          "label": "Limit tours to small paid groups to protect the trails",
+          "outcomeNote": "Trails stayed crisp and fees helped the budget, though fewer families could join.",
+          "effects": { "trails": 10, "budget": 10, "visitors": -12 }
+        }
+      ]
+    },
+    {
+      "id": "invasive-thistle",
+      "seasonTag": "Summer",
+      "speaker": "Botany Team",
+      "title": "Meadow Thistle Pull",
+      "prompt": "Invasive scotch thistle is spreading across the wildflowers. Pulling it by hand saves native habitat and keeps crews busy.",
+      "choices": [
+        {
+          "id": "pull-thistle",
+          "label": "Dedicate crews to hand-pulling thistle across the meadows",
+          "outcomeNote": "Native lupine and wildflowers bounced back, delaying routine switchback grading.",
+          "effects": { "wildlife": 14, "budget": -6, "trails": -10 }
+        },
+        {
+          "id": "grade-trails",
+          "label": "Keep crews grading the main summit trails instead",
+          "outcomeNote": "Hikers praised the smooth footing, while invasive weeds crept further into the meadow.",
+          "effects": { "trails": 14, "visitors": 6, "wildlife": -12 }
+        }
+      ]
+    },
+    {
+      "id": "star-party",
+      "seasonTag": "Late Summer",
+      "speaker": "Astronomy Club",
+      "title": "Dark-Sky Telescope Night",
+      "prompt": "Amateur astronomers want to host a quiet dark-sky night at the visitor overlook with voluntary donations.",
+      "choices": [
+        {
+          "id": "host-star-party",
+          "label": "Host Dark-Sky Night with red flashlights and donation jars",
+          "outcomeNote": "Visitors marveled at the Milky Way and donated generously, with mild wear on overlook paths.",
+          "effects": { "visitors": 12, "budget": 10, "trails": -10 }
+        },
+        {
+          "id": "quiet-night",
+          "label": "Keep the overlook closed after dusk for nocturnal owls",
+          "outcomeNote": "Owls and bats hunted undisturbed, though skywatchers missed the event.",
+          "effects": { "wildlife": 14, "trails": 6, "visitors": -12 }
+        }
+      ]
+    },
+    {
+      "id": "stone-steps",
+      "seasonTag": "Autumn",
+      "speaker": "Backcountry Mason",
+      "title": "Granite Waterfall Steps",
+      "prompt": "Installing dry-laid granite steps near the falls will prevent erosion for decades if we invest this autumn.",
+      "choices": [
+        {
+          "id": "build-stone-steps",
+          "label": "Fund the granite stonework along the waterfall trail",
+          "outcomeNote": "The steps look timeless and stopped hillside erosion, taking a bite from our treasury.",
+          "effects": { "trails": 16, "wildlife": 6, "budget": -14 }
+        },
+        {
+          "id": "wood-waterbars",
+          "label": "Place quick log waterbars and conserve the park fund",
+          "outcomeNote": "Our budget stayed cushioned, though heavy autumn rains still washed silt across the path.",
+          "effects": { "budget": 12, "visitors": 4, "trails": -10 }
+        }
+      ]
+    },
+    {
+      "id": "elk-corridor",
+      "seasonTag": "Autumn",
+      "speaker": "Wildlife Ranger",
+      "title": "Autumn Elk Migration",
+      "prompt": "Elk herds are crossing the east meadow at sunset. Adding ranger-guided viewing stations keeps everyone safe.",
+      "choices": [
+        {
+          "id": "guided-viewing",
+          "label": "Staff quiet sunset viewing stations with spotting scopes",
+          "outcomeNote": "Both wildlife and visitors enjoyed peaceful evenings, using up ranger overtime funds.",
+          "effects": { "wildlife": 12, "visitors": 10, "budget": -12 }
+        },
+        {
+          "id": "close-east-road",
+          "label": "Close the east road early to save staffing costs",
+          "outcomeNote": "Elk crossed in complete peace and we saved funds, though autumn leaf-peepers turned back.",
+          "effects": { "wildlife": 10, "budget": 10, "visitors": -12 }
+        }
+      ]
+    },
+    {
+      "id": "annual-pass",
+      "seasonTag": "Late Autumn",
+      "speaker": "Parks Board",
+      "title": "Community Library Pass Program",
+      "prompt": "Public libraries want to lend free park day-passes to families. It boosts community access while lowering gate revenue.",
+      "choices": [
+        {
+          "id": "launch-library-passes",
+          "label": "Partner with libraries to lend free family park passes",
+          "outcomeNote": "First-time visitors fell in love with the trails, reducing gate fee income.",
+          "effects": { "visitors": 15, "trails": -6, "budget": -10 }
+        },
+        {
+          "id": "standard-passes",
+          "label": "Keep standard gate fees to fund winter trail maintenance",
+          "outcomeNote": "Solid revenue funded trail work, though fewer local families could visit.",
+          "effects": { "budget": 14, "trails": 8, "visitors": -12 }
+        }
+      ]
+    },
+    {
+      "id": "winter-culverts",
+      "seasonTag": "Winter",
+      "speaker": "Hydrologist",
+      "title": "Stream Culvert Clearing",
+      "prompt": "Fallen branches are blocking hillside culverts. Clearing them protects both trails and salmon streams before winter storms.",
+      "choices": [
+        {
+          "id": "clear-all-culverts",
+          "label": "Send full crews to clear every culvert before the storms",
+          "outcomeNote": "Clean streams and dry trails survived the downpour intact, costing crew hours.",
+          "effects": { "trails": 12, "wildlife": 10, "budget": -12 }
+        },
+        {
+          "id": "clear-main-road",
+          "label": "Clear only the main entrance road to stretch funds",
+          "outcomeNote": "The budget stayed comfortable and visitors drove in easily, though backcountry trails rutted.",
+          "effects": { "budget": 12, "visitors": 6, "trails": -12 }
+        }
+      ]
+    },
+    {
+      "id": "snowshoe-walks",
+      "seasonTag": "Winter",
+      "speaker": "Winter Ranger",
+      "title": "Guided Snowshoe Walks",
+      "prompt": "Fresh powder blankets the pine groves. Offering ranger-led snowshoe walks brings joyful winter visitors and small rental fees.",
+      "choices": [
+        {
+          "id": "offer-snowshoe",
+          "label": "Run weekend guided snowshoe walks from the lodge",
+          "outcomeNote": "Smiling hikers and rental fees boosted spirits and funds, gently compacting meadow snow.",
+          "effects": { "visitors": 12, "budget": 10, "wildlife": -10 }
+        },
+        {
+          "id": "winter-rest",
+          "label": "Keep upper groves quiet as a winter wildlife refuge",
+          "outcomeNote": "Snowshoe hares and owls thrived in deep silence, while lodge visits stayed quiet.",
+          "effects": { "wildlife": 14, "trails": 6, "visitors": -10 }
+        }
+      ]
+    },
+    {
+      "id": "volunteer-day",
+      "seasonTag": "Late Winter",
+      "speaker": "Friends of the Park",
+      "title": "Spring Thaw Volunteer Day",
+      "prompt": "Local hikers offer to clear windfall branches in exchange for hot cocoa and a spring wildlife talk.",
+      "choices": [
+        {
+          "id": "host-volunteers",
+          "label": "Welcome volunteers with warm cocoa and trail tools",
+          "outcomeNote": "Community hands cleared miles of trail and built deep pride across the valley.",
+          "effects": { "trails": 12, "visitors": 10, "budget": -8 }
+        },
+        {
+          "id": "ranger-only",
+          "label": "Have rangers handle delicate meadow areas solo",
+          "outcomeNote": "Sensitive wildflowers stayed completely untouched while our budget held steady.",
+          "effects": { "wildlife": 10, "budget": 8, "visitors": -8 }
+        }
+      ]
+    }
+  ],
+  "winMessage": "A full year of thriving meadows, sturdy trails, welcoming visitors, and sound stewardship — the National Park stands proud!",
+  "completionBadge": "Chief Park Steward",
+  "pedagogy": {
+    "cognitiveSkill": "Conservation Trade-offs & Public-Lands Systems Thinking",
+    "learningGoal": "Balance Wildlife Habitat, Trail Upkeep, Visitor Access, and Park Budget across 12 seasonal ranger decisions.",
+    "discussionPrompts": [
+      "Why do national parks have a dual mission of both protecting wildlife and welcoming visitors?",
+      "Which decision forced the toughest balance between short-term budget and long-term trail health?"
+    ]
+  }
+}

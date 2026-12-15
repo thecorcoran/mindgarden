@@ -1,0 +1,23 @@
+{
+  "id": "royal-mint-assay",
+  "engine": "number-balance",
+  "title": "Royal Mint Coin Assay",
+  "ageRange": "8-12",
+  "skillTag": "Algebraic Thinking",
+  "accentColor": "#ca8a04",
+  "description": "Combine silver and brass mint weights across both scale pans to verify exact coin alloy balances against 14 + 9 gram ingots.",
+  "defaultSeed": 2201,
+  "fixedLeftWeights": [14, 9],
+  "availableWeights": [5, 7, 16, 28, 30],
+  "allowLeftPan": true,
+  "hintText": "First total the left pan ingots (14 + 9 = 23). You can balance 23 directly on the right pan (16 + 7) OR place a counterweight on the left pan (23 + 5 = 28).",
+  "completionBadge": "Royal Assayer",
+  "pedagogy": {
+    "cognitiveSkill": "One-Sided & Two-Sided Algebraic Equivalence",
+    "learningGoal": "Shows how a single balance target (14 + 9 = 23) can be solved either by direct addition or by adding equal counterweights to both pans.",
+    "discussionPrompts": [
+      "How many different ways can you balance 14 + 9 using these five assay weights?",
+      "Why does adding 5 to the left pan and placing 28 on the right pan prove that the ingots weigh 23?"
+    ]
+  }
+}
