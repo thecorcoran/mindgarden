@@ -1,0 +1,85 @@
+{
+  "id": "estuary-containment-boom",
+  "engine": "grid-tactics",
+  "mode": "containment",
+  "title": "Estuary Containment Boom",
+  "ageRange": "10-14",
+  "skillTag": "Systems & Civics",
+  "accentColor": "#0f766e",
+  "description": "Deploy floating containment booms each turn against a southward-drifting spill to protect the oyster beds and marsh sanctuary.",
+  "defaultSeed": 2106,
+  "width": 7,
+  "height": 6,
+  "actionsPerTurn": 2,
+  "maxTurns": 6,
+  "windDirection": "S",
+  "learningGoal": "Apply turn-based barrier planning against a directional coastal current by linking natural sandbars with floating booms.",
+  "winMessage": "Estuary protected! Both the Oyster Beds and Marsh Sanctuary stayed completely clean while the spill was contained.",
+  "loseMessage": "The drifting spill reached a protected estuary habitat. Use Undo to anchor your floating booms between the sandbars!",
+  "hintText": "The current drifts South (spreading S, E, and W). Either build a horizontal boom line across row 2 linking the granite jetties at (0,2), (3,2), and (6,2), or shield the Oyster Beds and Marsh Sanctuary directly.",
+  "completionBadge": "Estuary Guardian",
+  "tiles": [
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "hazard" },
+      { "terrain": "plain" },
+      { "terrain": "hazard" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "forest" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "forest" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "wall", "label": "Jetty" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall", "label": "Sandbar" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall", "label": "Jetty" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "forest" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "forest" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "forest" },
+      { "terrain": "plain" },
+      { "terrain": "forest" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "wall", "label": "Jetty" },
+      { "terrain": "protected", "label": "Oysters" },
+      { "terrain": "plain" },
+      { "terrain": "wall", "label": "Sandbar" },
+      { "terrain": "plain" },
+      { "terrain": "protected", "label": "Marsh" },
+      { "terrain": "wall", "label": "Jetty" }
+    ]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Directional Current Forecasting & Barrier Geometry",
+    "learningGoal": "Apply turn-based barrier planning against a directional coastal current by linking natural sandbars with floating booms.",
+    "discussionPrompts": [
+      "Why is connecting the three natural rock jetties across row 2 so effective with only 4 booms?",
+      "How does knowing the current drifts South help you prioritize which gaps to close first?"
+    ]
+  }
+}

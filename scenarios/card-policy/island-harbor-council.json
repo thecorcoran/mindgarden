@@ -1,0 +1,327 @@
+{
+  "id": "island-harbor-council",
+  "engine": "card-policy",
+  "title": "Island Harbor Council",
+  "ageRange": "8-12",
+  "skillTag": "Systems & Civics",
+  "accentColor": "#0284c7",
+  "learningGoal": "Practice sustainable coastal stewardship by balancing Fish Stocks, Dock Repair, Lantern Fuel, and Village Morale across 12 harbor seasons.",
+  "description": "Guide a peaceful coastal village through 12 harbor council decisions. Keep Fish Stocks, Dock Repair, Lantern Fuel, and Village Morale in steady balance.",
+  "defaultSeed": 2103,
+  "totalTurns": 12,
+  "turnLabel": "Month",
+  "meters": [
+    {
+      "id": "fish",
+      "label": "Fish Stocks",
+      "icon": "🐟",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Overfishing emptied the bay coves, forcing fishing boats to sail far away for the rest of the season.",
+      "highFailMessage": "Dense kelp and unharvested shoals clogged the tidal inlet, slowing ferry boats and crowding the harbor nets."
+    },
+    {
+      "id": "docks",
+      "label": "Dock Repair",
+      "icon": "⚓",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Weathered pilings gave way during a king tide, closing the main village pier until spring.",
+      "highFailMessage": "Constant pier rebuilding blocked every boat slip with timber scaffolding right in the middle of trade week."
+    },
+    {
+      "id": "fuel",
+      "label": "Lantern Fuel",
+      "icon": "🏮",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "The harbor beacon tanks ran dry on a foggy night, leaving returning boats to anchor outside the cove.",
+      "highFailMessage": "Overstacked oil barrels crowded the jetty warehouse and forced an emergency safety pause."
+    },
+    {
+      "id": "morale",
+      "label": "Village Morale",
+      "icon": "⛵",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Exhausted from storms and long shifts, islanders grew discouraged and postponed the autumn regatta.",
+      "highFailMessage": "Weeklong beach festivals left harbor maintenance and net mending unattended before winter squalls."
+    }
+  ],
+  "cards": [
+    {
+      "id": "spring-nets",
+      "seasonTag": "Spring",
+      "speaker": "Harbor Skipper",
+      "title": "Wider-Mesh Fishing Nets",
+      "prompt": "Using wider-mesh nets lets young fish grow safely, though it takes longer to mend the frames on the dock.",
+      "choices": [
+        {
+          "id": "adopt-wide-mesh",
+          "label": "Switch the fleet to conservation-friendly wide mesh",
+          "outcomeNote": "Young fish thrived in the cove and neighbors praised our foresight, slowing dock upkeep briefly.",
+          "effects": { "fish": 14, "morale": 8, "docks": -10 }
+        },
+        {
+          "id": "keep-old-nets",
+          "label": "Keep the old nets and spend the week reinforcing pier pilings",
+          "outcomeNote": "Our piers look rock-solid, though the bay fish population dipped slightly.",
+          "effects": { "docks": 14, "fish": -12, "fuel": 4 }
+        }
+      ]
+    },
+    {
+      "id": "oil-schooner",
+      "seasonTag": "Spring",
+      "speaker": "Supply Captain",
+      "title": "Lantern Oil Delivery",
+      "prompt": "The mainland supply boat brought extra lamp oil. We can trade fresh catch for barrels or hire carpenters to patch the breakwater.",
+      "choices": [
+        {
+          "id": "stock-lantern-oil",
+          "label": "Trade surplus catch for extra barrels of lantern fuel",
+          "outcomeNote": "The beacon tanks are topped up for foggy weeks, dipping into our bay catch.",
+          "effects": { "fuel": 15, "fish": -10, "morale": 4 }
+        },
+        {
+          "id": "hire-carpenters",
+          "label": "Bring shipwrights ashore to strengthen the breakwater",
+          "outcomeNote": "The harbor wall stands firm against swells, though we used spare fuel running the crane.",
+          "effects": { "docks": 14, "fuel": -10, "morale": 6 }
+        }
+      ]
+    },
+    {
+      "id": "kelp-sanctuary",
+      "seasonTag": "Late Spring",
+      "speaker": "Marine Naturalist",
+      "title": "North Cove Kelp Sanctuary",
+      "prompt": "Closing North Cove for one month lets herring spawn safely, though fishing boats must burn extra fuel sailing around the point.",
+      "choices": [
+        {
+          "id": "protect-cove",
+          "label": "Mark North Cove as a quiet spawning sanctuary",
+          "outcomeNote": "Silver shoals rebounded beautifully, costing extra boat fuel on the outer route.",
+          "effects": { "fish": 15, "morale": 8, "fuel": -12 }
+        },
+        {
+          "id": "keep-cove-open",
+          "label": "Keep the short route open to conserve fuel reserves",
+          "outcomeNote": "Fuel tanks stayed comfortable, though fewer young herring sheltered in the kelp.",
+          "effects": { "fuel": 12, "docks": 6, "fish": -12 }
+        }
+      ]
+    },
+    {
+      "id": "summer-regatta",
+      "seasonTag": "Summer",
+      "speaker": "Youth Sailing Club",
+      "title": "Midsummer Sailboat Regatta",
+      "prompt": "Families from neighboring islands want to join a friendly sailboat race and lantern parade.",
+      "choices": [
+        {
+          "id": "host-regatta",
+          "label": "Host the regatta and light every pier lantern at dusk",
+          "outcomeNote": "Cheers echoed across the harbor and lifted everyone's spirits, using extra lamp fuel.",
+          "effects": { "morale": 15, "fuel": -12, "docks": -4 }
+        },
+        {
+          "id": "quiet-workweek",
+          "label": "Postpone the parade and resurface the ferry slip instead",
+          "outcomeNote": "Smooth new planks made loading effortless, though kids missed the lantern boats.",
+          "effects": { "docks": 14, "fuel": 8, "morale": -12 }
+        }
+      ]
+    },
+    {
+      "id": "driftwood-mill",
+      "seasonTag": "Summer",
+      "speaker": "Dock Carpenter",
+      "title": "Cedar Driftwood Salvage",
+      "prompt": "A summer swell washed prime cedar logs onto the outer beach — great for dock beams if crews haul them in.",
+      "choices": [
+        {
+          "id": "haul-driftwood",
+          "label": "Haul the cedar logs to repair the outer jetty",
+          "outcomeNote": "Sturdy new timbers strengthened the jetty, tiring the harbor crew.",
+          "effects": { "docks": 15, "morale": -10, "fuel": -6 }
+        },
+        {
+          "id": "rest-crews",
+          "label": "Give crews a sunny beach picnic and leave the heavy logs",
+          "outcomeNote": "Everyone returned refreshed and cheerful, though the jetty still awaits repairs.",
+          "effects": { "morale": 14, "fish": 6, "docks": -10 }
+        }
+      ]
+    },
+    {
+      "id": "fog-bell",
+      "seasonTag": "Late Summer",
+      "speaker": "Lighthouse Keeper",
+      "title": "High-Efficiency Beacon Wicks",
+      "prompt": "Upgrading the lighthouse wicks stretches our fuel supply, or we can run bright double-lamps every foggy evening.",
+      "choices": [
+        {
+          "id": "upgrade-wicks",
+          "label": "Install clean-burning efficiency wicks in the tower",
+          "outcomeNote": "Fuel consumption dropped right away, taking a day of carpenter help from the docks.",
+          "effects": { "fuel": 15, "docks": -10, "morale": 6 }
+        },
+        {
+          "id": "double-lamps",
+          "label": "Run bright double-lamps to guide late fishing boats home",
+          "outcomeNote": "Skippers felt safe and brought in a tidy catch, burning through extra fuel.",
+          "effects": { "morale": 10, "fish": 8, "fuel": -14 }
+        }
+      ]
+    },
+    {
+      "id": "oyster-reefs",
+      "seasonTag": "Autumn",
+      "speaker": "Bay Biologist",
+      "title": "Restoring Natural Oyster Beds",
+      "prompt": "Seeding clean oyster shells filters the harbor water and boosts fish stocks, using our work barge for a week.",
+      "choices": [
+        {
+          "id": "seed-oysters",
+          "label": "Launch the shell barge and restore the oyster reef",
+          "outcomeNote": "Crystal-clear bay water boosted fish life, using barge fuel and crew time.",
+          "effects": { "fish": 14, "morale": 8, "fuel": -10 }
+        },
+        {
+          "id": "fuel-run",
+          "label": "Send the barge to the mainland for winter fuel drums instead",
+          "outcomeNote": "Our fuel shed is stocked for autumn gales, leaving the bay reef for next year.",
+          "effects": { "fuel": 14, "docks": 6, "fish": -10 }
+        }
+      ]
+    },
+    {
+      "id": "autumn-squall",
+      "seasonTag": "Autumn",
+      "speaker": "Weather Watcher",
+      "title": "October Gale Warning",
+      "prompt": "A brisk autumn gale is approaching. Tying down every pier saves the docks, while keeping the fishing fleet sheltered protects the crew.",
+      "choices": [
+        {
+          "id": "fortify-piers",
+          "label": "Brace every pier piling and keep storm lanterns lit all night",
+          "outcomeNote": "The docks weathered the gale unscathed, using extra lantern oil.",
+          "effects": { "docks": 14, "morale": 6, "fuel": -12 }
+        },
+        {
+          "id": "conserve-lamps",
+          "label": "Shelter boats early and dim non-essential cove lights",
+          "outcomeNote": "Fuel reserves held steady and fish sheltered safely, though waves loosened some pier boards.",
+          "effects": { "fuel": 12, "fish": 10, "docks": -12 }
+        }
+      ]
+    },
+    {
+      "id": "chowder-night",
+      "seasonTag": "Late Autumn",
+      "speaker": "Village Baker",
+      "title": "Harbor Chowder Night",
+      "prompt": "Rainy November evenings feel long. Hosting a warm community chowder supper lifts spirits using part of our catch.",
+      "choices": [
+        {
+          "id": "host-chowder",
+          "label": "Host the warm harbor chowder supper for every family",
+          "outcomeNote": "Music and warm bowls brightened the whole island, trimming our stored catch.",
+          "effects": { "morale": 15, "fish": -10, "fuel": -4 }
+        },
+        {
+          "id": "repair-nets",
+          "label": "Keep the evening quiet and reinforce boat moorings",
+          "outcomeNote": "Moorings and fuel stores are tidy for winter, though folks missed gathering together.",
+          "effects": { "docks": 10, "fuel": 8, "morale": -12 }
+        }
+      ]
+    },
+    {
+      "id": "winter-ferry",
+      "seasonTag": "Winter",
+      "speaker": "Ferry Captain",
+      "title": "Winter Mail Ferry Schedule",
+      "prompt": "Heavy swells make the mainland ferry trip costly in fuel. We can run twice a week or cut back to once a week.",
+      "choices": [
+        {
+          "id": "twice-weekly",
+          "label": "Keep twice-weekly mail runs so letters arrive on time",
+          "outcomeNote": "Islanders loved getting timely mail and books, though fuel barrels dropped.",
+          "effects": { "morale": 12, "docks": 6, "fuel": -14 }
+        },
+        {
+          "id": "once-weekly",
+          "label": "Run once a week and bank extra fuel for midwinter fog",
+          "outcomeNote": "Our beacon tanks stayed comfortably full, though folks waited longer for mainland parcels.",
+          "effects": { "fuel": 14, "fish": 6, "morale": -10 }
+        }
+      ]
+    },
+    {
+      "id": "sea-otter-cove",
+      "seasonTag": "Winter",
+      "speaker": "Coast Guard Scout",
+      "title": "Tidal Channel Dredging",
+      "prompt": "Winter silt narrowed the harbor entrance. Clearing the channel protects docks and boats while stirring up fish habitat briefly.",
+      "choices": [
+        {
+          "id": "clear-channel",
+          "label": "Clear the sandbar so boats dock smoothly all winter",
+          "outcomeNote": "Smooth channel access protected every pier, though fish moved offshore for a few days.",
+          "effects": { "docks": 14, "morale": 6, "fish": -12 }
+        },
+        {
+          "id": "leave-sandbar",
+          "label": "Leave the natural sandbar untouched to shelter marine life",
+          "outcomeNote": "Bay wildlife flourished, though docking took extra care along the pilings.",
+          "effects": { "fish": 14, "fuel": 6, "docks": -12 }
+        }
+      ]
+    },
+    {
+      "id": "spring-lanterns",
+      "seasonTag": "Late Winter",
+      "speaker": "Harbor Council",
+      "title": "First-Thaw Harbor Blessing",
+      "prompt": "Spring sunlight is returning! We can celebrate with a bright lantern flotilla or inspect every dock cleat before fishing season.",
+      "choices": [
+        {
+          "id": "lantern-flotilla",
+          "label": "Launch the spring lantern flotilla across the calm cove",
+          "outcomeNote": "Glowing reflections crowned a peaceful year, using a final splash of lamp oil.",
+          "effects": { "morale": 12, "fish": 6, "fuel": -10 }
+        },
+        {
+          "id": "dock-inspection",
+          "label": "Inspect every pier cleat and top off the beacon tanks",
+          "outcomeNote": "The harbor enters spring in shipshape condition with full tanks and sturdy piers.",
+          "effects": { "docks": 10, "fuel": 10, "morale": -8 }
+        }
+      ]
+    }
+  ],
+  "winMessage": "Spring returns to a thriving island harbor! Fish stocks, docks, beacon fuel, and village spirits all weathered the year in harmony.",
+  "completionBadge": "Harbor Councilor",
+  "pedagogy": {
+    "cognitiveSkill": "Coastal Resource Stewardship & Interdependent Systems",
+    "learningGoal": "Practice sustainable coastal stewardship by balancing Fish Stocks, Dock Repair, Lantern Fuel, and Village Morale across 12 harbor seasons.",
+    "discussionPrompts": [
+      "How did protecting fish stocks early in the year help keep the village steady later?",
+      "Which trade-off between fuel, dock repair, and village morale felt hardest to balance?"
+    ]
+  }
+}

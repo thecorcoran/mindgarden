@@ -1,0 +1,23 @@
+{
+  "id": "apothecary-tinctures",
+  "engine": "number-balance",
+  "title": "Apothecary Counterweight",
+  "ageRange": "9-13",
+  "skillTag": "Algebraic Thinking",
+  "accentColor": "#7c3aed",
+  "description": "Place brass gram weights on both scale pans to solve counterweight equations for a 17-gram botanical tincture bottle.",
+  "defaultSeed": 2101,
+  "fixedLeftWeights": [17],
+  "availableWeights": [4, 8, 21, 25, 29],
+  "allowLeftPan": true,
+  "hintText": "None of the weights add up to 17 on the right pan alone! Try placing a small weight like 4 or 8 on the LEFT pan next to 17, then balance the new total on the right pan.",
+  "completionBadge": "Master Apothecary",
+  "pedagogy": {
+    "cognitiveSkill": "Two-Sided Equation Balancing (a + x = y)",
+    "learningGoal": "Introduces algebraic counterweight reasoning where adding a term to the left side unlocks an exact match on the right side.",
+    "discussionPrompts": [
+      "How does placing 4 on the left pan next to 17 turn this puzzle into the equation 17 + 4 = 21?",
+      "Can you find all three counterweight equations hidden in these five brass weights?"
+    ]
+  }
+}

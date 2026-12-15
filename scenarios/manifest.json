@@ -1,5 +1,5 @@
 {
-  "version": "2.0.0",
+  "version": "2.1.0",
   "engines": [
     {
       "id": "number-balance",
@@ -31,6 +31,15 @@
           "accentColor": "#0284c7",
           "description": "Balance cedar timber crates (12 + 9 units) on the harbor dock scale using iron ballast weights.",
           "path": "scenarios/number-balance/shipyard-cargo.json"
+        },
+        {
+          "id": "apothecary-tinctures",
+          "title": "Apothecary Counterweight",
+          "ageRange": "9-13",
+          "skillTag": "Algebraic Thinking",
+          "accentColor": "#7c3aed",
+          "description": "Place brass gram weights on both scale pans to solve counterweight equations for a 17-gram botanical tincture bottle.",
+          "path": "scenarios/number-balance/apothecary-tinctures.json"
         }
       ]
     },
@@ -64,6 +73,15 @@
           "accentColor": "#0891b2",
           "description": "Activate all 16 coastal harbor beacons on the 4×4 tidepool grid. Each tap flips the beacon and its orthogonal (+) neighbors.",
           "path": "scenarios/starlight-grid/tidepool-beacons.json"
+        },
+        {
+          "id": "cathedral-rose-window",
+          "title": "Cathedral Rose Window",
+          "ageRange": "9-14",
+          "skillTag": "Spatial Logic",
+          "accentColor": "#be185d",
+          "description": "Illuminate all 16 stained-glass panes on the 4×4 rose lattice. Each tap flips the pane and its diagonal (×) neighbors.",
+          "path": "scenarios/starlight-grid/cathedral-rose-window.json"
         }
       ]
     },
@@ -97,6 +115,15 @@
           "accentColor": "#7c2d12",
           "description": "Lead a medieval craft guild through 12 seasonal workshop decisions. Keep Craft Quality, Apprentices, Treasury, and Civic Trust in healthy balance.",
           "path": "scenarios/card-policy/medieval-guild-master.json"
+        },
+        {
+          "id": "island-harbor-council",
+          "title": "Island Harbor Council",
+          "ageRange": "8-12",
+          "skillTag": "Systems & Civics",
+          "accentColor": "#0284c7",
+          "description": "Guide a peaceful coastal village through 12 harbor council decisions. Keep Fish Stocks, Dock Repair, Lantern Fuel, and Village Morale in steady balance.",
+          "path": "scenarios/card-policy/island-harbor-council.json"
         }
       ]
     },
@@ -132,6 +159,15 @@
           "accentColor": "#0369a1",
           "description": "Route reservoir power through valley substations to supply the School, Mill, and Clinic without overloading any transmission line.",
           "path": "scenarios/flow-network/mountain-hydro-grid.json"
+        },
+        {
+          "id": "district-steam-heating",
+          "title": "Geothermal Steam Network",
+          "ageRange": "10-14",
+          "skillTag": "Physics & Engineering",
+          "accentColor": "#dc2626",
+          "description": "Route geothermal steam through junction valves to warm the Library, Conservatory, and Workshop without exceeding pipe pressure limits.",
+          "path": "scenarios/flow-network/district-steam-heating.json"
         }
       ]
     },
@@ -167,6 +203,15 @@
           "accentColor": "#16a34a",
           "description": "Use six crisp botanical clues to match 4 rare plants with their ideal soil blend and greenhouse shelf on the 4×4 logic matrix.",
           "path": "scenarios/logic-grid/greenhouse-benches.json"
+        },
+        {
+          "id": "orchestra-seating",
+          "title": "Youth Orchestra Seating",
+          "ageRange": "7-10",
+          "skillTag": "Deduction & Logic",
+          "accentColor": "#9333ea",
+          "description": "Use four crisp musical clues to match 3 young musicians with their instrument and stage row on the 3×3 logic matrix.",
+          "path": "scenarios/logic-grid/orchestra-seating.json"
         }
       ]
     },
@@ -202,6 +247,15 @@
           "accentColor": "#0284c7",
           "description": "Navigate a research sled across packed ice (cost 1) and deep snowdrifts (cost 2) to gather 3 weather logs and reach base camp within the supply budget.",
           "path": "scenarios/grid-tactics/arctic-sled-crossing.json"
+        },
+        {
+          "id": "estuary-containment-boom",
+          "title": "Estuary Containment Boom",
+          "ageRange": "10-14",
+          "skillTag": "Systems & Civics",
+          "accentColor": "#0f766e",
+          "description": "Deploy floating containment booms each turn against a southward-drifting spill to protect the oyster beds and marsh sanctuary.",
+          "path": "scenarios/grid-tactics/estuary-containment-boom.json"
         }
       ]
     },
@@ -237,6 +291,15 @@
           "accentColor": "#475569",
           "description": "Cross-reference 4 station dispatch manifests against the Track Rulebook and Freight Schedule to approve valid runs or flag exact conflicts.",
           "path": "scenarios/investigation-desk/railway-timetable-1889.json"
+        },
+        {
+          "id": "botanical-ledger-1792",
+          "title": "Botanical Specimen Ledger (1792)",
+          "ageRange": "9-13",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#15803d",
+          "description": "Cross-reference 4 pressed-plant field cards against the Voyage Log and Climate Key to approve genuine entries or flag the exact contradiction.",
+          "path": "scenarios/investigation-desk/botanical-ledger-1792.json"
         }
       ]
     },
@@ -272,6 +335,15 @@
           "accentColor": "#15803d",
           "description": "Discover 4 natural growth rules (linear step, cell doubling, triangular bud clusters, and Fibonacci-offset spirals) by testing probe inputs and predicting missing outputs.",
           "path": "scenarios/sequence-lab/botanical-leaf-spirals.json"
+        },
+        {
+          "id": "loom-thread-counter",
+          "title": "Weaving Loom Counter",
+          "ageRange": "7-11",
+          "skillTag": "Pattern & Number",
+          "accentColor": "#9333ea",
+          "description": "Discover 4 textile weaving rules (linear offset, doubling, triangular stripe counts, and alternating warp steps) using probe inputs and output predictions.",
+          "path": "scenarios/sequence-lab/loom-thread-counter.json"
         }
       ]
     },
@@ -307,6 +379,15 @@
           "accentColor": "#ca8a04",
           "description": "Sample blossom visits across 4 orchard blocks to estimate native bee ratios and choose the best wildflower planting plan.",
           "path": "scenarios/probability-lab/orchard-pollinator-census.json"
+        },
+        {
+          "id": "seed-vault-germination",
+          "title": "Heirloom Seed Vault",
+          "ageRange": "9-13",
+          "skillTag": "Probability & Data",
+          "accentColor": "#16a34a",
+          "description": "Draw germination sample trays across 4 heirloom seed lots to estimate sprout probabilities and select the most reliable winter planting mix.",
+          "path": "scenarios/probability-lab/seed-vault-germination.json"
         }
       ]
     },
@@ -342,6 +423,15 @@
           "accentColor": "#b45309",
           "description": "Explore 10 connected workshop rooms, read repair notes, and gather the Brass Spring, Pendulum Pin, and Gear Chart to restore the town clock chime.",
           "path": "scenarios/story-quest/clockmakers-workshop.json"
+        },
+        {
+          "id": "fossil-creek-trail",
+          "title": "Fossil Creek Discovery",
+          "ageRange": "6-9",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#d97706",
+          "description": "Explore 9 sunlit canyon scenes, read rock-layer trail markers, and gather the Field Notebook, Hand Lens, and Creek Map to locate a hidden ammonite bed.",
+          "path": "scenarios/story-quest/fossil-creek-trail.json"
         }
       ]
     }

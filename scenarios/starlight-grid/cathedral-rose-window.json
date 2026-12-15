@@ -1,0 +1,24 @@
+{
+  "id": "cathedral-rose-window",
+  "engine": "starlight-grid",
+  "title": "Cathedral Rose Window",
+  "ageRange": "9-14",
+  "skillTag": "Spatial Logic",
+  "accentColor": "#be185d",
+  "description": "Illuminate all 16 stained-glass panes on the 4×4 rose lattice. Each tap flips the pane and its diagonal (×) neighbors.",
+  "defaultSeed": 2102,
+  "rows": 4,
+  "cols": 4,
+  "togglePattern": "x",
+  "scrambleSteps": 5,
+  "hintText": "Notice how diagonal × toggles only affect panes of the same checkerboard color. Solve one color pattern first, then finish the other!",
+  "completionBadge": "Glass Artisan",
+  "pedagogy": {
+    "cognitiveSkill": "Diagonal Parity Decomposition & Spatial Symmetry",
+    "learningGoal": "Helps learners recognize invariant checkerboard sub-lattices under diagonal toggle transformations.",
+    "discussionPrompts": [
+      "Why can you never change a light-square pane by tapping a dark-square pane with diagonal × moves?",
+      "How does breaking the 4×4 window into two smaller patterns make the puzzle calmer to solve?"
+    ]
+  }
+}

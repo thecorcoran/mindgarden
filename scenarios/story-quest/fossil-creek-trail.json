@@ -1,0 +1,185 @@
+{
+  "id": "fossil-creek-trail",
+  "engine": "story-quest",
+  "title": "Fossil Creek Discovery",
+  "ageRange": "6-9",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#d97706",
+  "description": "Explore 9 sunlit canyon scenes, read rock-layer trail markers, and gather the Field Notebook, Hand Lens, and Creek Map to locate a hidden ammonite bed.",
+  "defaultSeed": 2110,
+  "storyTitle": "Fossil Creek Discovery",
+  "startNodeId": "canyon-gate",
+  "initialItems": ["Sun Hat"],
+  "initialFlags": [],
+  "learningGoal": "Practice reading informational nature signs, tracking field tools, and connecting geological clues to make a discovery.",
+  "winMessage": "Spiral ammonite fossils discovered! You sketched them neatly in your Field Notebook and left the rock bed untouched for future hikers.",
+  "hintText": "Pick up the Field Notebook at the Trail Shelter, find the Hand Lens by the Sandstone Arch, and borrow the Creek Map at the Pebble Bend before exploring the Shale Cliff.",
+  "completionBadge": "Junior Paleontologist",
+  "nodes": {
+    "canyon-gate": {
+      "title": "Morning at Fossil Creek",
+      "badge": "Trailhead",
+      "text": "Warm morning sun lights up the striped walls of Fossil Creek Canyon. Millions of years ago, this whole valley was the floor of an ancient shallow sea!\n\nA carved trail sign points to the Wooden Trail Shelter, the Sandstone Arch, and the steep path leading up to Gray Shale Cliff.",
+      "choices": [
+        {
+          "id": "visit-shelter",
+          "label": "Check the Wooden Trail Shelter",
+          "nextNodeId": "trail-shelter"
+        },
+        {
+          "id": "visit-arch",
+          "label": "Walk under the Sandstone Arch",
+          "nextNodeId": "sandstone-arch"
+        },
+        {
+          "id": "visit-shale",
+          "label": "Hike straight to Gray Shale Cliff",
+          "nextNodeId": "shale-cliff"
+        }
+      ]
+    },
+    "trail-shelter": {
+      "title": "The Junior Ranger Shelter",
+      "badge": "Field Station",
+      "text": "Inside the shady shelter sits a wooden box labeled \"Loaner Field Notebooks — Draw what you find, leave every fossil in the rock!\"\n\nA geology poster explains: \"Ammonites look like coiled snail shells. Look for them in the cool GRAY SHALE layer, never in loose red gravel.\"",
+      "choices": [
+        {
+          "id": "take-notebook",
+          "label": "Tuck a Field Notebook into your backpack and walk to Pebble Bend",
+          "nextNodeId": "pebble-bend",
+          "grantsItem": "Field Notebook"
+        },
+        {
+          "id": "shelter-to-gate",
+          "label": "Return to the Canyon Trailhead",
+          "nextNodeId": "canyon-gate"
+        }
+      ]
+    },
+    "sandstone-arch": {
+      "title": "Beneath the Sandstone Arch",
+      "badge": "Rock Layer",
+      "text": "Golden wind-carved sandstone curves overhead like a giant bridge. On a smooth ledge beside a painted rock lizard rests a magnifying Hand Lens on a bright orange lanyard.\n\nA little card says: \"Great for spotting tiny shell ridges in gray shale!\"",
+      "choices": [
+        {
+          "id": "take-lens",
+          "label": "Slip the Hand Lens over your shoulder and walk down to Pebble Bend",
+          "nextNodeId": "pebble-bend",
+          "grantsItem": "Hand Lens"
+        },
+        {
+          "id": "arch-to-gate",
+          "label": "Head back to the Canyon Trailhead",
+          "nextNodeId": "canyon-gate"
+        }
+      ]
+    },
+    "pebble-bend": {
+      "title": "The Sparkling Pebble Bend",
+      "badge": "Creek Bank",
+      "text": "Cool creek water gurgles past smooth skipping stones. Tucked inside a waterproof tube on the creek milepost is a laminated Creek Map showing where the ancient sea-floor shale meets the stream.",
+      "choices": [
+        {
+          "id": "take-creek-map",
+          "label": "Take the Creek Map and follow the bend to Gray Shale Cliff",
+          "nextNodeId": "shale-cliff",
+          "grantsItem": "Creek Map"
+        },
+        {
+          "id": "bend-to-shelter",
+          "label": "Visit the Junior Ranger Shelter",
+          "nextNodeId": "trail-shelter"
+        },
+        {
+          "id": "bend-to-arch",
+          "label": "Walk up to the Sandstone Arch",
+          "nextNodeId": "sandstone-arch"
+        }
+      ]
+    },
+    "shale-cliff": {
+      "title": "Gray Shale Cliff",
+      "badge": "Fossil Layer",
+      "text": "Smooth layers of cool gray shale rise beside the creek, while a wide bank of loose red gravel slopes off to the right.\n\nSomewhere along this cliffside lies the famous spiral ammonite bed!",
+      "choices": [
+        {
+          "id": "follow-creek-map",
+          "label": "Use the Creek Map to locate the sheltered gray shale ledge",
+          "nextNodeId": "shale-ledge",
+          "requiresItem": "Creek Map",
+          "lockedHint": "You need the Creek Map from Pebble Bend to find the right ledge safely."
+        },
+        {
+          "id": "dig-red-gravel",
+          "label": "Search through the loose red gravel bank instead",
+          "nextNodeId": "red-gravel-detour"
+        },
+        {
+          "id": "shale-to-gate",
+          "label": "Walk back to the Canyon Trailhead for more tools",
+          "nextNodeId": "canyon-gate"
+        }
+      ]
+    },
+    "red-gravel-detour": {
+      "title": "Just Rolling Pebbles!",
+      "badge": "Detour",
+      "text": "The loose red gravel only holds tumbled river pebbles — remember the shelter poster said ancient ammonites rest in the GRAY SHALE layer!\n\nStep back and follow the clues to the shale ledge.",
+      "isEnding": true,
+      "endingType": "retry"
+    },
+    "shale-ledge": {
+      "title": "The Hidden Shale Ledge",
+      "badge": "Close Look",
+      "text": "Following the Creek Map leads you right to a shaded, flat ledge of smooth gray stone. Faint curved lines peek out from the dusty rock surface — they could be ammonite spirals!",
+      "choices": [
+        {
+          "id": "inspect-with-lens",
+          "label": "Inspect the faint spirals up close with your Hand Lens",
+          "nextNodeId": "ammonite-bed",
+          "requiresItem": "Hand Lens",
+          "lockedHint": "You need the Hand Lens from the Sandstone Arch to see the tiny fossil ridges clearly."
+        },
+        {
+          "id": "back-for-lens",
+          "label": "Head back to the Sandstone Arch to look for a magnifying lens",
+          "nextNodeId": "sandstone-arch"
+        }
+      ]
+    },
+    "ammonite-bed": {
+      "title": "Spirals in the Stone!",
+      "badge": "Discovery",
+      "text": "Through your Hand Lens, the rock comes alive! Five crisp, coiled ammonite shells gleam inside the gray shale, complete with delicate ribbed chambers from an ocean 150 million years ago.\n\nJust one last step to record your discovery like a true scientist!",
+      "choices": [
+        {
+          "id": "sketch-in-notebook",
+          "label": "Sketch the spiral ammonites in your Field Notebook and leave them undisturbed",
+          "nextNodeId": "canyon-victory",
+          "requiresItem": "Field Notebook",
+          "lockedHint": "You need the Field Notebook from the Trail Shelter to record your scientific sketch."
+        },
+        {
+          "id": "back-for-notebook",
+          "label": "Walk back to the Trail Shelter to grab a Field Notebook",
+          "nextNodeId": "trail-shelter"
+        }
+      ]
+    },
+    "canyon-victory": {
+      "title": "Junior Paleontologist!",
+      "badge": "Discovery Logged",
+      "text": "You carefully sketch the five coiled ammonites, label the gray shale layer, and note the exact bend on your Creek Map. Leaving the fossils safely in the canyon wall means every explorer who visits tomorrow can marvel at them too!",
+      "isEnding": true,
+      "endingType": "win"
+    }
+  },
+  "pedagogy": {
+    "cognitiveSkill": "Informational Reading, Scientific Observation & Clue Integration",
+    "learningGoal": "Practice reading informational nature signs, tracking field tools, and connecting geological clues to make a discovery.",
+    "discussionPrompts": [
+      "Which sign in the canyon told you to look in gray shale instead of red gravel?",
+      "Why do paleontologists sketch and map fossils carefully before disturbing a site?"
+    ]
+  }
+}

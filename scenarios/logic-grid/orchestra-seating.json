@@ -1,0 +1,62 @@
+{
+  "id": "orchestra-seating",
+  "engine": "logic-grid",
+  "title": "Youth Orchestra Seating",
+  "ageRange": "7-10",
+  "skillTag": "Deduction & Logic",
+  "accentColor": "#9333ea",
+  "description": "Use four crisp musical clues to match 3 young musicians with their instrument and stage row on the 3×3 logic matrix.",
+  "defaultSeed": 2105,
+  "learningGoal": "Build foundational deductive reasoning and row/column elimination skills on an approachable 3×3 L-shaped matrix.",
+  "winMessage": "Stage set for the concert! Every musician, instrument, and row matches the conductor's notes.",
+  "hintText": "Mark ✓ for Clara with the Violin in the Front Row, and ✓ for Flute in the Back Row. Then use Clue 3 to see who plays the Flute!",
+  "completionBadge": "Concertmaster",
+  "categories": [
+    {
+      "id": "musician",
+      "name": "Musician",
+      "items": ["Clara", "Mateo", "Sora"]
+    },
+    {
+      "id": "instrument",
+      "name": "Instrument",
+      "items": ["Violin", "Cello", "Flute"]
+    },
+    {
+      "id": "row",
+      "name": "Stage Row",
+      "items": ["Front Row", "Middle Row", "Back Row"]
+    }
+  ],
+  "clues": [
+    {
+      "id": "c1",
+      "text": "Clara plays the Violin in the Front Row."
+    },
+    {
+      "id": "c2",
+      "text": "The Flute player sits in the Back Row."
+    },
+    {
+      "id": "c3",
+      "text": "Mateo does not play the Flute."
+    },
+    {
+      "id": "c4",
+      "text": "The Cello sits in the Middle Row."
+    }
+  ],
+  "solution": [
+    ["Clara", "Violin", "Front Row"],
+    ["Mateo", "Cello", "Middle Row"],
+    ["Sora", "Flute", "Back Row"]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "3×3 Elimination, Bijection & Transitive Matching",
+    "learningGoal": "Build foundational deductive reasoning and row/column elimination skills on an approachable 3×3 L-shaped matrix.",
+    "discussionPrompts": [
+      "How did knowing Mateo does not play the Flute prove that Sora plays the Flute?",
+      "Why did placing ✓ automatically cross out the rest of that row and column?"
+    ]
+  }
+}

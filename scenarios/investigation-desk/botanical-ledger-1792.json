@@ -1,0 +1,139 @@
+{
+  "id": "botanical-ledger-1792",
+  "engine": "investigation-desk",
+  "title": "Botanical Specimen Ledger (1792)",
+  "ageRange": "9-13",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#15803d",
+  "description": "Cross-reference 4 pressed-plant field cards against the Voyage Log and Climate Key to approve genuine entries or flag the exact contradiction.",
+  "defaultSeed": 2107,
+  "deskTitle": "Royal Botanical Archive — 1792 Survey",
+  "roleBriefing": "Four pressed-plant specimens arrived from the 1792 Pacific coastal expedition. Verify each field card against the Voyage Log and Climate Key before cataloging it.",
+  "passingScore": 4,
+  "learningGoal": "Practice cross-referencing ecological habitats, elevations, and historical voyage dates to spot field-record contradictions.",
+  "winMessage": "Botanical ledger verified! Every genuine specimen is archived and every mislabeled field card has been corrected.",
+  "loseMessage": "One or more mislabeled specimens slipped into the archive. Review the Voyage Log and Climate Key and try again!",
+  "hintText": "Check three facts on each specimen card: (1) was the ship actually at that port on the listed date, (2) does the elevation fit the species, and (3) does the biome match the Climate Key?",
+  "completionBadge": "Expedition Naturalist",
+  "referenceDocs": [
+    {
+      "id": "voyage-log",
+      "title": "1792 Voyage Log",
+      "sections": [
+        {
+          "heading": "Ship Anchorages (1792)",
+          "items": [
+            "May 1–June 15, 1792: Anchored in Puget Sound & Olympic Coast.",
+            "June 20–July 20, 1792: Anchored at Nootka Sound (departed July 20).",
+            "August 1–September 10, 1792: Anchored at Monterey Bay, California."
+          ]
+        },
+        {
+          "heading": "Collection Protocol",
+          "items": [
+            "All field cards must list the exact anchorage where the ship was moored on that date."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "climate-key",
+      "title": "Climate & Habitat Key",
+      "sections": [
+        {
+          "heading": "Species Habitat Rules",
+          "items": [
+            "Coastal Sword Fern: thrives in cool, misty lowland coastal forests (0–2,000 ft).",
+            "Alpine Snow Gentian: grows strictly in high rocky meadows above 6,000 ft elevation.",
+            "Desert Barrel Cactus: grows strictly in arid desert basins — never in coastal fog rainforests."
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "sword-fern",
+      "title": "Specimen #14: Coastal Sword Fern",
+      "subtitle": "Pressed Frond — Puget Sound Collection",
+      "fields": [
+        { "label": "Collection Date", "value": "May 18, 1792" },
+        { "label": "Anchorage", "value": "Puget Sound" },
+        { "label": "Elevation", "value": "150 ft above sea level" },
+        { "label": "Habitat Note", "value": "Shaded mossy cedar forest floor" }
+      ],
+      "correctVerdict": "approve",
+      "flagReasons": [
+        { "id": "wrong-elevation", "label": "Recorded elevation contradicts species habitat range" },
+        { "id": "date-mismatch", "label": "Ship was at a different port on the recorded date" },
+        { "id": "wrong-biome", "label": "Species cannot grow in the recorded coastal rainforest biome" }
+      ],
+      "explanation": "Approved: The ship was anchored in Puget Sound on May 18, 1792, and 150 ft in a mossy coastal forest matches the Coastal Sword Fern habitat perfectly."
+    },
+    {
+      "id": "snow-gentian",
+      "title": "Specimen #29: Alpine Snow Gentian",
+      "subtitle": "Pressed Blue Blossom — Coastline Entry",
+      "fields": [
+        { "label": "Collection Date", "value": "June 4, 1792" },
+        { "label": "Anchorage", "value": "Olympic Coast" },
+        { "label": "Elevation", "value": "Sea level tidal mudflat (0 ft)" },
+        { "label": "Habitat Note", "value": "Collected beside saltwater tidepools" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "wrong-elevation",
+      "flagReasons": [
+        { "id": "wrong-elevation", "label": "Recorded elevation contradicts species habitat range" },
+        { "id": "date-mismatch", "label": "Ship was at a different port on the recorded date" },
+        { "id": "wrong-biome", "label": "Species cannot grow in the recorded coastal rainforest biome" }
+      ],
+      "explanation": "Flagged (Wrong Elevation): The Climate Key states Alpine Snow Gentian grows strictly above 6,000 ft in high rocky meadows — never on a sea-level tidal mudflat."
+    },
+    {
+      "id": "sitka-cone",
+      "title": "Specimen #41: Sitka Spruce Cone",
+      "subtitle": "Dried Cone — Nootka Sound Entry",
+      "fields": [
+        { "label": "Collection Date", "value": "August 14, 1792" },
+        { "label": "Anchorage", "value": "Nootka Sound" },
+        { "label": "Elevation", "value": "300 ft coastal ridge" },
+        { "label": "Habitat Note", "value": "Tall evergreen bluff above the cove" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "date-mismatch",
+      "flagReasons": [
+        { "id": "wrong-elevation", "label": "Recorded elevation contradicts species habitat range" },
+        { "id": "date-mismatch", "label": "Ship was at a different port on the recorded date" },
+        { "id": "wrong-biome", "label": "Species cannot grow in the recorded coastal rainforest biome" }
+      ],
+      "explanation": "Flagged (Date Mismatch): According to the 1792 Voyage Log, the expedition departed Nootka Sound on July 20 and was anchored at Monterey Bay throughout August."
+    },
+    {
+      "id": "barrel-cactus",
+      "title": "Specimen #52: Desert Barrel Cactus",
+      "subtitle": "Pressed Spine Cluster — Rainforest Entry",
+      "fields": [
+        { "label": "Collection Date", "value": "May 29, 1792" },
+        { "label": "Anchorage", "value": "Olympic Coast" },
+        { "label": "Elevation", "value": "400 ft" },
+        { "label": "Habitat Note", "value": "Growing inside a rainy coastal fog rainforest" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "wrong-biome",
+      "flagReasons": [
+        { "id": "wrong-elevation", "label": "Recorded elevation contradicts species habitat range" },
+        { "id": "date-mismatch", "label": "Ship was at a different port on the recorded date" },
+        { "id": "wrong-biome", "label": "Species cannot grow in the recorded coastal rainforest biome" }
+      ],
+      "explanation": "Flagged (Wrong Biome): The Climate Key notes that Desert Barrel Cactus grows strictly in arid desert basins, never inside a rainy coastal fog rainforest."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Primary-Source Cross-Referencing & Ecological Fact Verification",
+    "learningGoal": "Practice cross-referencing ecological habitats, elevations, and historical voyage dates to spot field-record contradictions.",
+    "discussionPrompts": [
+      "How did checking the ship's exact dates in the Voyage Log catch the mislabeled Sitka Spruce card?",
+      "Why do museum botanists record elevation and habitat alongside every pressed plant?"
+    ]
+  }
+}

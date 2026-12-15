@@ -1,0 +1,147 @@
+{
+  "id": "seed-vault-germination",
+  "engine": "probability-lab",
+  "title": "Heirloom Seed Vault",
+  "ageRange": "9-13",
+  "skillTag": "Probability & Data",
+  "accentColor": "#16a34a",
+  "description": "Draw germination sample trays across 4 heirloom seed lots to estimate sprout probabilities and select the most reliable winter planting mix.",
+  "defaultSeed": 2109,
+  "labTitle": "Willamette Heirloom Seed Vault",
+  "briefing": "Before distributing heirloom seeds to community gardens, test four stored seed lots by drawing germination sample trays and choosing the right planting recommendation.",
+  "passingScore": 3,
+  "learningGoal": "Estimate germination probabilities from empirical trial trays and apply threshold & expected-yield reasoning.",
+  "winMessage": "Seed vault certified! Every community garden received reliable, tested heirloom seed packets.",
+  "loseMessage": "A few seed lots were misclassified. Draw more germination trays next time so the sprout rates settle cleanly!",
+  "hintText": "Draw 2–4 germination trays per seed lot so the Strong Sprout, Slow Sprout, and Dormant percentages stabilize before picking your recommendation.",
+  "completionBadge": "Vault Botanist",
+  "rounds": [
+    {
+      "id": "winter-kale",
+      "title": "Lot 1: Purple Winter Kale",
+      "prompt": "Community packets require at least 70% Strong Sprouts to pass premium certification. Test sample trays to decide.",
+      "distribution": [
+        { "label": "Strong Sprout", "weight": 78, "color": "#16a34a" },
+        { "label": "Slow Sprout", "weight": 15, "color": "#ca8a04" },
+        { "label": "Dormant", "weight": 7, "color": "#64748b" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "certify-premium",
+          "label": "Certify as Premium Garden Packet",
+          "detail": "Approved when Strong Sprouts reach 70% or higher."
+        },
+        {
+          "id": "double-seeding",
+          "label": "Label for Double-Density Seeding",
+          "detail": "Used when Strong Sprouts fall between 40% and 65%."
+        },
+        {
+          "id": "retire-lot",
+          "label": "Retire Lot to Compost",
+          "detail": "Used when Dormant seeds exceed 50%."
+        }
+      ],
+      "correctOptionId": "certify-premium",
+      "explanation": "True germination odds: 78% Strong Sprout, 15% Slow Sprout, 7% Dormant — comfortably above the 70% premium certification threshold."
+    },
+    {
+      "id": "heritage-peas",
+      "title": "Lot 2: 1998 Heritage Snow Peas",
+      "prompt": "Older seed lots lose viability. Retire any lot where Dormant seeds exceed 50%, or label for double-seeding if viability is moderate.",
+      "distribution": [
+        { "label": "Strong Sprout", "weight": 20, "color": "#16a34a" },
+        { "label": "Slow Sprout", "weight": 18, "color": "#ca8a04" },
+        { "label": "Dormant", "weight": 62, "color": "#64748b" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "retire-peas",
+          "label": "Retire Lot & Propagate Fresh Stock",
+          "detail": "Required whenever Dormant seeds exceed 50%."
+        },
+        {
+          "id": "certify-peas",
+          "label": "Approve Standard Packet Distribution",
+          "detail": "Appropriate only when Strong Sprouts exceed 65%."
+        },
+        {
+          "id": "slow-tray-only",
+          "label": "Market as Slow-Start Greenhouse Seed",
+          "detail": "Used when Slow Sprouts are the largest single group."
+        }
+      ],
+      "correctOptionId": "retire-peas",
+      "explanation": "True odds: 62% Dormant, 20% Strong Sprout, 18% Slow Sprout. Because more than half the lot is dormant, retiring and re-growing fresh stock is the right call."
+    },
+    {
+      "id": "scarlet-radish",
+      "title": "Lot 3: Scarlet Globe Radish",
+      "prompt": "An early 6-seed test showed 4 Dormant seeds. Draw larger trays to see whether this lot is actually healthy or struggling.",
+      "priorChartData": [
+        { "label": "Strong Sprout", "count": 1 },
+        { "label": "Slow Sprout", "count": 1 },
+        { "label": "Dormant", "count": 4 }
+      ],
+      "distribution": [
+        { "label": "Strong Sprout", "weight": 72, "color": "#16a34a" },
+        { "label": "Slow Sprout", "weight": 18, "color": "#ca8a04" },
+        { "label": "Dormant", "weight": 10, "color": "#64748b" }
+      ],
+      "sampleBatchSize": 25,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "approve-radish",
+          "label": "Approve for Spring Seed Packets",
+          "detail": "Best when larger trays confirm Strong Sprouts are near or above 70%."
+        },
+        {
+          "id": "discard-radish",
+          "label": "Discard Lot Based on Initial 6-Seed Test",
+          "detail": "Appropriate only if Dormant seeds remain above 50%."
+        }
+      ],
+      "correctOptionId": "approve-radish",
+      "explanation": "True odds: 72% Strong Sprout, 18% Slow Sprout, 10% Dormant. Drawing larger trays quickly corrects the misleading 6-seed pilot sample."
+    },
+    {
+      "id": "alpine-spinach",
+      "title": "Lot 4: Cold-Frame Spinach",
+      "prompt": "Strong + Slow sprouts both produce healthy leaves in a cold frame! Recommend Cold-Frame Planting if total sprouts (Strong + Slow) exceed 75%; otherwise blend with fresh seed.",
+      "distribution": [
+        { "label": "Strong Sprout", "weight": 44, "color": "#16a34a" },
+        { "label": "Slow Sprout", "weight": 42, "color": "#ca8a04" },
+        { "label": "Dormant", "weight": 14, "color": "#64748b" }
+      ],
+      "sampleBatchSize": 25,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "cold-frame-ready",
+          "label": "Approve for Cold-Frame Planting (Combined ~86%)",
+          "detail": "Best when Strong + Slow Sprouts together exceed 75%."
+        },
+        {
+          "id": "blend-spinach",
+          "label": "Blend 50/50 with Fresh Seed",
+          "detail": "Needed only when Dormant seeds exceed 25%."
+        }
+      ],
+      "correctOptionId": "cold-frame-ready",
+      "explanation": "True odds: 44% Strong + 42% Slow = 86% combined germination, with only 14% Dormant — well above the 75% cold-frame threshold."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Empirical Viability Testing, Combined Probabilities & Sample-Size Confidence",
+    "learningGoal": "Estimate germination probabilities from empirical trial trays and apply threshold & expected-yield reasoning.",
+    "discussionPrompts": [
+      "In Lot 4 (Cold-Frame Spinach), why did adding Strong Sprouts and Slow Sprouts together change your decision?",
+      "Why do real seed banks like Svalbard test germination trays every few years?"
+    ]
+  }
+}

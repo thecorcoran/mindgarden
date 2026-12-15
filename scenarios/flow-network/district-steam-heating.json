@@ -1,0 +1,164 @@
+{
+  "id": "district-steam-heating",
+  "engine": "flow-network",
+  "title": "Geothermal Steam Network",
+  "ageRange": "10-14",
+  "skillTag": "Physics & Engineering",
+  "accentColor": "#dc2626",
+  "description": "Route geothermal steam through junction valves to warm the Library, Conservatory, and Workshop without exceeding pipe pressure limits.",
+  "defaultSeed": 2104,
+  "flowUnit": "kPa",
+  "maxMoves": 4,
+  "learningGoal": "Model parallel thermal-fluid distribution and manifold merging while keeping every steam pipe below its pressure rating.",
+  "winMessage": "Geothermal heating balanced! The Town Library, Glass Conservatory, and Steam Workshop are all cozy with zero over-pressured pipes.",
+  "hintText": "Split the West Well's 24 kPa evenly (12 + 12) and the East Well's 12 kPa evenly (6 + 6) into the Central Manifold so the Glass Conservatory receives the full 18 kPa.",
+  "completionBadge": "Thermal Engineer",
+  "nodes": [
+    {
+      "id": "well_west",
+      "label": "West Borehole",
+      "type": "source",
+      "x": 90,
+      "y": 115,
+      "supply": 24
+    },
+    {
+      "id": "well_east",
+      "label": "East Borehole",
+      "type": "source",
+      "x": 90,
+      "y": 325,
+      "supply": 12
+    },
+    {
+      "id": "j_west",
+      "label": "West Valve",
+      "type": "junction",
+      "x": 270,
+      "y": 115
+    },
+    {
+      "id": "j_hub",
+      "label": "Central Manifold",
+      "type": "junction",
+      "x": 430,
+      "y": 220
+    },
+    {
+      "id": "j_east",
+      "label": "East Valve",
+      "type": "junction",
+      "x": 270,
+      "y": 325
+    },
+    {
+      "id": "sink_library",
+      "label": "Town Library",
+      "type": "sink",
+      "x": 660,
+      "y": 85,
+      "demandMin": 10,
+      "demandMax": 12
+    },
+    {
+      "id": "sink_conservatory",
+      "label": "Conservatory",
+      "type": "sink",
+      "x": 660,
+      "y": 220,
+      "demandMin": 16,
+      "demandMax": 18
+    },
+    {
+      "id": "sink_workshop",
+      "label": "Steam Workshop",
+      "type": "sink",
+      "x": 660,
+      "y": 355,
+      "demandMin": 6,
+      "demandMax": 8
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_ww_jw",
+      "from": "well_west",
+      "to": "j_west",
+      "capacity": 24,
+      "defaultOpen": true,
+      "toggleable": false
+    },
+    {
+      "id": "e_we_je",
+      "from": "well_east",
+      "to": "j_east",
+      "capacity": 12,
+      "defaultOpen": true,
+      "toggleable": false
+    },
+    {
+      "id": "e_w_lib",
+      "from": "j_west",
+      "to": "sink_library",
+      "capacity": 14,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_w_hub",
+      "from": "j_west",
+      "to": "j_hub",
+      "capacity": 14,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_e_work",
+      "from": "j_east",
+      "to": "sink_workshop",
+      "capacity": 8,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_e_hub",
+      "from": "j_east",
+      "to": "j_hub",
+      "capacity": 8,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_h_con",
+      "from": "j_hub",
+      "to": "sink_conservatory",
+      "capacity": 20,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_h_lib",
+      "from": "j_hub",
+      "to": "sink_library",
+      "capacity": 10,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_h_work",
+      "from": "j_hub",
+      "to": "sink_workshop",
+      "capacity": 10,
+      "defaultOpen": false,
+      "toggleable": true
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Fluid-Thermal Load Splitting & Pressure Limit Engineering",
+    "learningGoal": "Model parallel thermal-fluid distribution and manifold merging while keeping every steam pipe below its pressure rating.",
+    "discussionPrompts": [
+      "Why did opening the Central Manifold lines relieve pressure on both the Library and Workshop pipes?",
+      "How do real geothermal cities like Reykjavik distribute hot water safely across neighborhoods?"
+    ]
+  }
+}
