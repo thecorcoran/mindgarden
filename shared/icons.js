@@ -81,6 +81,12 @@ const ENGINE_ICONS = {
     <rect x="5" y="12" width="3.5" height="8" rx="0.8" fill="currentColor" fill-opacity="0.2" />
     <rect x="10.25" y="5.5" width="3.5" height="14.5" rx="0.8" fill="currentColor" fill-opacity="0.35" />
     <rect x="15.5" y="9.5" width="3.5" height="10.5" rx="0.8" fill="currentColor" fill-opacity="0.2" />
+  </svg>`,
+
+  'story-quest': `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 6.5c-2-1.8-5.5-2-8-1.5v13c2.5-.5 6-.3 8 1.5" fill="currentColor" fill-opacity="0.14" />
+    <path d="M12 6.5c2-1.8 5.5-2 8-1.5v13c-2.5-.5-6-.3-8 1.5" fill="currentColor" fill-opacity="0.24" />
+    <path d="M12 6.5v13" />
   </svg>`
 };
 
@@ -98,7 +104,8 @@ const DEFAULT_ENGINE_ACCENTS = {
   'grid-tactics': '#ea580c',
   'investigation-desk': '#b45309',
   'sequence-lab': '#0891b2',
-  'probability-lab': '#0d9488'
+  'probability-lab': '#0d9488',
+  'story-quest': '#15803d'
 };
 
 /**

@@ -1,0 +1,201 @@
+{
+  "id": "lighthouse-keepers-log",
+  "engine": "story-quest",
+  "title": "The Lighthouse Keeper's Log",
+  "ageRange": "8-12",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#0369a1",
+  "description": "Explore a foggy coastal lighthouse across 11 scenes, reading logbook entries and tide tables to find the Lens Key and set the Fuel Valve correctly to light the beacon.",
+  "defaultSeed": 1102,
+  "storyTitle": "The Lighthouse Keeper's Log",
+  "startNodeId": "entry-hall",
+  "initialItems": ["Pocket Notebook"],
+  "initialFlags": [],
+  "learningGoal": "Strengthen close reading of technical logs and multi-step procedural clues to unlock rooms and operate historical equipment accurately.",
+  "winMessage": "The Fresnel beacon blazes across the fog! Every ship off Point Reyes can see the harbor safely tonight.",
+  "hintText": "Read the Keeper's Log in the Desk Room, check the Tide Table in the Boathouse to learn where the Lens Key was stowed, and calibrate the Fuel Valve to Half-Open before climbing to the Lantern Room.",
+  "completionBadge": "Keeper of the Light",
+  "nodes": {
+    "entry-hall": {
+      "title": "The Foggy Lighthouse Entry",
+      "badge": "Ground Floor",
+      "text": "Thick ocean fog rolls against the whitewashed stone tower of Point Reyes Lighthouse. Dusk is arriving early, and the head keeper has been delayed in town by a washed-out road.\n\nBefore you stands a spiral iron staircase climbing up to the Service Room and Lantern Room, a wooden door to the Keeper's Desk, and a stone arch leading down to the Boathouse.",
+      "choices": [
+        {
+          "id": "enter-desk",
+          "label": "Open the door to the Keeper's Desk",
+          "nextNodeId": "keepers-desk"
+        },
+        {
+          "id": "enter-boathouse",
+          "label": "Walk down the stone steps to the Boathouse",
+          "nextNodeId": "boathouse"
+        },
+        {
+          "id": "climb-service",
+          "label": "Climb the iron stairs to the Service Room",
+          "nextNodeId": "service-room"
+        }
+      ]
+    },
+    "keepers-desk": {
+      "title": "The Keeper's Desk & Logbook",
+      "badge": "Logbook Entry",
+      "text": "An open leather logbook lies beside a brass inkwell. Today's entry reads:\n\n\"Oct 14 — High fog expected at 6 PM. I hid the Brass Lens Key inside the red Tide Box down in the Boathouse so salt spray wouldn't rust it. REMINDER: Before lighting the Fresnel lamp, always set the Fuel Valve in the Service Room to HALF-OPEN (never Full-Blast, or the wick smokes out!).\"",
+      "choices": [
+        {
+          "id": "note-logbook",
+          "label": "Copy the Fuel Valve rule into your Pocket Notebook and head to the Boathouse",
+          "nextNodeId": "boathouse",
+          "setsFlag": "read_logbook"
+        },
+        {
+          "id": "desk-to-hall",
+          "label": "Return to the Entry Hall",
+          "nextNodeId": "entry-hall",
+          "setsFlag": "read_logbook"
+        }
+      ]
+    },
+    "boathouse": {
+      "title": "The Timber Boathouse",
+      "badge": "Tide Chart",
+      "text": "Waves lap softly against the cedar pilings below. On the wall hangs a brass Tide Table showing tonight's high tide at 7:15 PM.\n\nRight underneath sits a latched red wooden Tide Box with a small note: \"Check the Keeper's Logbook first so you know how to operate the lamp safely.\"",
+      "choices": [
+        {
+          "id": "open-tide-box",
+          "label": "Unlatch the red Tide Box and retrieve the Brass Lens Key",
+          "nextNodeId": "tide-box-opened",
+          "requiresFlag": "read_logbook",
+          "grantsItem": "Brass Lens Key",
+          "lockedHint": "Read the Keeper's Logbook in the Desk Room first so you know what to look for."
+        },
+        {
+          "id": "inspect-tide-table",
+          "label": "Study the Tide Table carefully",
+          "nextNodeId": "tide-table-view"
+        },
+        {
+          "id": "boathouse-to-hall",
+          "label": "Climb back up to the Entry Hall",
+          "nextNodeId": "entry-hall"
+        }
+      ]
+    },
+    "tide-table-view": {
+      "title": "Reading the Coastal Tide Table",
+      "badge": "Harbor Data",
+      "text": "The tide chart lists three vessels expected past the headland before midnight: a timber schooner, a mail steamer, and a fishing sloop.\n\nA penciled margin note says: \"When visibility drops below half a mile, the Fresnel beacon must be lit by 6:00 PM sharp!\"",
+      "choices": [
+        {
+          "id": "back-to-boathouse",
+          "label": "Step back into the Boathouse",
+          "nextNodeId": "boathouse"
+        }
+      ]
+    },
+    "tide-box-opened": {
+      "title": "The Brass Lens Key",
+      "badge": "Item Found",
+      "text": "Inside the velvet-lined red Tide Box gleams the heavy Brass Lens Key, along with a spare striker flint for the main lamp.\n\nNow you have what you need to unlock the Lantern Room hatch — just remember to set the Fuel Valve in the Service Room along the way!",
+      "choices": [
+        {
+          "id": "go-service-from-boathouse",
+          "label": "Climb up to the Service Room",
+          "nextNodeId": "service-room"
+        }
+      ]
+    },
+    "service-room": {
+      "title": "The Oil & Fuel Service Room",
+      "badge": "Machinery Level",
+      "text": "Copper oil pipes run up through the ceiling toward the great lamp above. A brass Fuel Valve wheel has three labeled stops: CLOSED, HALF-OPEN, and FULL-BLAST.\n\nAbove your head, a locked steel hatch leads up into the glass Lantern Room.",
+      "choices": [
+        {
+          "id": "set-valve-half",
+          "label": "Turn the Fuel Valve carefully to HALF-OPEN",
+          "nextNodeId": "valve-calibrated",
+          "setsFlag": "valve_half_open"
+        },
+        {
+          "id": "set-valve-full",
+          "label": "Crank the Fuel Valve all the way to FULL-BLAST",
+          "nextNodeId": "smoky-wick"
+        },
+        {
+          "id": "unlock-lantern-hatch",
+          "label": "Unlock the steel hatch and climb into the Lantern Room",
+          "nextNodeId": "lantern-room",
+          "requiresItem": "Brass Lens Key",
+          "lockedHint": "The steel hatch is locked — find the Brass Lens Key in the Boathouse first."
+        },
+        {
+          "id": "service-to-hall",
+          "label": "Go back down to the Entry Hall",
+          "nextNodeId": "entry-hall"
+        }
+      ]
+    },
+    "valve-calibrated": {
+      "title": "Steady Oil Pressure",
+      "badge": "Valve Set",
+      "text": "The brass pointer clicks neatly onto HALF-OPEN. The pressure gauge settles right in the green zone with a quiet, steady hum — exactly as the Keeper's Logbook instructed!",
+      "choices": [
+        {
+          "id": "climb-to-lantern-ready",
+          "label": "Unlock the hatch and climb to the Lantern Room",
+          "nextNodeId": "lantern-room",
+          "requiresItem": "Brass Lens Key",
+          "lockedHint": "You still need the Brass Lens Key from the Boathouse to open the hatch."
+        },
+        {
+          "id": "back-to-hall-from-valve",
+          "label": "Head down to the Entry Hall to find the key",
+          "nextNodeId": "entry-hall"
+        }
+      ]
+    },
+    "smoky-wick": {
+      "title": "Too Much Pressure!",
+      "badge": "Caution",
+      "text": "Oil rushes up the pipe too fast and dark soot puffs out of the test vent — just like the Keeper's Logbook warned! You quickly shut the line before any harm is done.\n\nStep back and check the logbook's exact valve setting.",
+      "isEnding": true,
+      "endingType": "retry"
+    },
+    "lantern-room": {
+      "title": "Inside the Glass Lantern Room",
+      "badge": "Tower Summit",
+      "text": "You emerge into a dazzling circular room surrounded by curved glass prisms — the giant Fresnel lens! Fog presses right against the windows, and out on the dark sea a ship's foghorn sounds a low note.\n\nThe brass ignition lever waits beside the central wick.",
+      "choices": [
+        {
+          "id": "ignite-beacon",
+          "label": "Pull the ignition lever and light the Fresnel beacon",
+          "nextNodeId": "beacon-lit",
+          "requiresFlag": "valve_half_open",
+          "lockedHint": "The oil gauge reads zero — go back to the Service Room and set the Fuel Valve to HALF-OPEN first."
+        },
+        {
+          "id": "return-to-service",
+          "label": "Climb back down to the Service Room",
+          "nextNodeId": "service-room"
+        }
+      ]
+    },
+    "beacon-lit": {
+      "title": "The Beacon Blazes!",
+      "badge": "Mission Complete",
+      "text": "A clean golden flame catches instantly! The curved glass prisms focus the light into a brilliant sweeping beam that cuts straight through the coastal fog.\n\nFar below on the water, the mail steamer sounds two grateful blasts on its horn as it rounds the headland safely. You sign today's date in the Keeper's Logbook: \"Beacon lit on time — all ships safe.\"",
+      "isEnding": true,
+      "endingType": "win"
+    }
+  },
+  "pedagogy": {
+    "cognitiveSkill": "Procedural reading, cross-referencing logbook instructions, and cause-and-effect reasoning",
+    "learningGoal": "Strengthen close reading of technical logs and multi-step procedural clues to unlock rooms and operate historical equipment accurately.",
+    "discussionPrompts": [
+      "Which two specific facts from the Keeper's Logbook did you have to remember to light the beacon safely?",
+      "Why did turning the Fuel Valve to Full-Blast cause trouble even though it sounded faster?",
+      "How do checklists and logbooks help real lighthouse keepers, pilots, and scientists avoid mistakes?"
+    ]
+  }
+}

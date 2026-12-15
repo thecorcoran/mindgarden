@@ -1,5 +1,5 @@
 {
-  "version": "1.7.0",
+  "version": "1.8.0",
   "engines": [
     {
       "id": "number-balance",
@@ -226,6 +226,32 @@
           "accentColor": "#2563eb",
           "description": "Inspect barometric frequency charts and launch sample weather-balloon readings across 4 mountain passes to select the route with the highest expected safety.",
           "path": "scenarios/probability-lab/alpine-weather-dispatch.json"
+        }
+      ]
+    },
+    {
+      "id": "story-quest",
+      "name": "Story Quest",
+      "accentColor": "#15803d",
+      "description": "Cozy, branching reading adventures where careful clue gathering and comprehension unlock the path forward.",
+      "scenarios": [
+        {
+          "id": "cedar-woods-lantern",
+          "title": "Lantern in the Cedar Woods",
+          "ageRange": "6-9",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#15803d",
+          "description": "A cozy Pacific Northwest forest adventure where a young explorer reads trail signs and gathers 3 key clues (Cedar Map, Brass Compass, Owl Whistle) across 9 connected scenes to guide the camp lantern home.",
+          "path": "scenarios/story-quest/cedar-woods-lantern.json"
+        },
+        {
+          "id": "lighthouse-keepers-log",
+          "title": "The Lighthouse Keeper's Log",
+          "ageRange": "8-12",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#0369a1",
+          "description": "Explore a foggy coastal lighthouse across 10 scenes, reading logbook entries and tide tables to find the Lens Key and set the Fuel Valve correctly to light the beacon.",
+          "path": "scenarios/story-quest/lighthouse-keepers-log.json"
         }
       ]
     }

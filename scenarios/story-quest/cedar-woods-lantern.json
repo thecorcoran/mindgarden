@@ -1,0 +1,188 @@
+{
+  "id": "cedar-woods-lantern",
+  "engine": "story-quest",
+  "title": "Lantern in the Cedar Woods",
+  "ageRange": "6-9",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#15803d",
+  "description": "A cozy Pacific Northwest forest adventure where a young explorer reads trail signs and gathers 3 key clues (Cedar Map, Brass Compass, Owl Whistle) across 9 connected scenes to guide the camp lantern home.",
+  "defaultSeed": 1101,
+  "storyTitle": "Lantern in the Cedar Woods",
+  "startNodeId": "trailhead",
+  "initialItems": ["Warm Lantern"],
+  "initialFlags": [],
+  "learningGoal": "Practice reading comprehension, following written trail clues, and tracking collected items to solve a gentle branching adventure.",
+  "winMessage": "Welcome back to Cedar Camp! Your careful reading and forest clues lit the whole path home.",
+  "hintText": "Visit the Ranger Kiosk for the Cedar Map, check the Mossy Bridge for the Brass Compass, and look inside the Hollow Stump for the Owl Whistle before crossing Whispering Ridge.",
+  "completionBadge": "Cedar Pathfinder",
+  "nodes": {
+    "trailhead": {
+      "title": "Twilight at the Trailhead",
+      "badge": "Chapter 1",
+      "text": "Golden twilight settles over the tall Pacific cedars. You hold your Warm Lantern as cool mist drifts through the ferns.\n\nA carved wooden signpost points three ways: North to the Ranger Kiosk, East toward the Mossy Creek Bridge, and straight up the misty path to Whispering Ridge where Cedar Camp waits.",
+      "choices": [
+        {
+          "id": "go-kiosk",
+          "label": "Walk north to the Ranger Kiosk",
+          "nextNodeId": "ranger-kiosk"
+        },
+        {
+          "id": "go-bridge",
+          "label": "Follow the creek east to the Mossy Bridge",
+          "nextNodeId": "mossy-bridge"
+        },
+        {
+          "id": "go-ridge",
+          "label": "Climb straight toward Whispering Ridge",
+          "nextNodeId": "whispering-ridge"
+        }
+      ]
+    },
+    "ranger-kiosk": {
+      "title": "The Timber Ranger Kiosk",
+      "badge": "Clue Stop",
+      "text": "Under a dry cedar roof, a tidy notice board holds a folded trail map pinned beneath a glass jar.\n\nA friendly note reads: \"Evening explorers! The camp lantern hook sits past Whispering Ridge. Always check which direction is NORTH before taking the ridge fork, and listen for the Great Horned Owl near the hollow stump.\"",
+      "choices": [
+        {
+          "id": "take-map",
+          "label": "Fold the Cedar Map into your backpack",
+          "nextNodeId": "hollow-stump",
+          "grantsItem": "Cedar Map"
+        },
+        {
+          "id": "back-trailhead-from-kiosk",
+          "label": "Return to the Trailhead signpost",
+          "nextNodeId": "trailhead"
+        }
+      ]
+    },
+    "mossy-bridge": {
+      "title": "The Mossy Creek Bridge",
+      "badge": "Creek Crossing",
+      "text": "Clear water tumbles over smooth river stones beneath a sturdy log footbridge. Resting on the wooden railing is a gleaming Brass Compass tied with a blue ribbon.\n\nA tag on the ribbon says: \"Found near the east fork — keeps walkers heading true north through the fog!\"",
+      "choices": [
+        {
+          "id": "take-compass",
+          "label": "Slip the Brass Compass into your backpack and follow the fern trail",
+          "nextNodeId": "hollow-stump",
+          "grantsItem": "Brass Compass"
+        },
+        {
+          "id": "back-trailhead-from-bridge",
+          "label": "Head back west to the Trailhead",
+          "nextNodeId": "trailhead"
+        }
+      ]
+    },
+    "hollow-stump": {
+      "title": "The Old Hollow Cedar Stump",
+      "badge": "Forest Clearing",
+      "text": "A wide mossy stump sits in a quiet clearing ringed with sword ferns. Inside a dry cubbyhole rests a small wooden Owl Whistle carved like a feather.\n\nPainted inside the cubby are two musical notes and the words: \"One soft hoot calls Barnaby the camp owl to guide you across the foggy ridge.\"",
+      "choices": [
+        {
+          "id": "take-whistle",
+          "label": "Take the Owl Whistle and hike up toward Whispering Ridge",
+          "nextNodeId": "whispering-ridge",
+          "grantsItem": "Owl Whistle"
+        },
+        {
+          "id": "visit-kiosk-from-stump",
+          "label": "Check the Ranger Kiosk first",
+          "nextNodeId": "ranger-kiosk"
+        },
+        {
+          "id": "visit-bridge-from-stump",
+          "label": "Walk down to the Mossy Creek Bridge",
+          "nextNodeId": "mossy-bridge"
+        }
+      ]
+    },
+    "whispering-ridge": {
+      "title": "Fog on Whispering Ridge",
+      "badge": "The Fork",
+      "text": "Soft silver fog curls between the branches on Whispering Ridge. Two narrow footpaths split apart into the mist — one curves north toward the camp bell, and the other loops down into Blackberry Hollow.\n\nYour lantern lights only a few steps ahead. Careful clues will tell you which path leads safely home.",
+      "choices": [
+        {
+          "id": "use-map-and-compass",
+          "label": "Check your Cedar Map and Brass Compass to line up the North path",
+          "nextNodeId": "owl-overlook",
+          "requiresItem": "Brass Compass",
+          "setsFlag": "aligned_north",
+          "lockedHint": "You need the Brass Compass from the Mossy Bridge to tell which fork points north."
+        },
+        {
+          "id": "guess-blackberry",
+          "label": "Guess and walk down the lower path without checking",
+          "nextNodeId": "blackberry-loop"
+        },
+        {
+          "id": "return-from-ridge",
+          "label": "Head back down to the Trailhead to gather more clues",
+          "nextNodeId": "trailhead"
+        }
+      ]
+    },
+    "blackberry-loop": {
+      "title": "Tangled in Blackberry Hollow",
+      "badge": "Detour",
+      "text": "The lower path winds into a sleepy patch of thorny blackberry brambles and dead-ends at a mossy boulder. No campfires twinkle here — just crickets singing in the grass!\n\nGood thing you have plenty of lantern light to step back and check your clues.",
+      "isEnding": true,
+      "endingType": "retry"
+    },
+    "owl-overlook": {
+      "title": "The Owl's Pine Overlook",
+      "badge": "Almost Home",
+      "text": "Heading true north brings you out onto a quiet pine overlook. Across a shallow foggy gully, you hear the distant crackle of Cedar Camp's hearth — but the final stepping-stone crossing is hidden in swirling mist.\n\nHigh in a Douglas fir, a pair of bright golden owl eyes blinks down at you.",
+      "choices": [
+        {
+          "id": "read-map-crossing",
+          "label": "Trace the stepping-stone path on your Cedar Map",
+          "nextNodeId": "lantern-gate",
+          "requiresItem": "Cedar Map",
+          "setsFlag": "mapped_stones",
+          "lockedHint": "You need the Cedar Map from the Ranger Kiosk to see where the stepping stones cross."
+        },
+        {
+          "id": "back-to-ridge",
+          "label": "Walk back down to gather missing clues",
+          "nextNodeId": "trailhead"
+        }
+      ]
+    },
+    "lantern-gate": {
+      "title": "The Mist-Covered Stepping Stones",
+      "badge": "Final Step",
+      "text": "With the Cedar Map in hand, you spot the flat river stones leading toward camp. Only one last drift of fog hides the wooden gatepost.\n\nBarnaby the camp owl tilts his head, waiting for a familiar signal to swoop ahead and perch right above the camp lantern hook.",
+      "choices": [
+        {
+          "id": "blow-whistle",
+          "label": "Give one gentle hoot on the Owl Whistle",
+          "nextNodeId": "camp-home",
+          "requiresItem": "Owl Whistle",
+          "lockedHint": "You need the Owl Whistle from the Hollow Stump to signal Barnaby the camp owl."
+        },
+        {
+          "id": "search-woods-again",
+          "label": "Return to the Hollow Stump to look for a signal",
+          "nextNodeId": "hollow-stump"
+        }
+      ]
+    },
+    "camp-home": {
+      "title": "Home at Cedar Camp",
+      "badge": "Adventure Complete",
+      "text": "Your gentle whistle echoes softly through the pines. Barnaby glides silently across the mist and lands right atop the wooden camp gatepost, hooting a cheerful welcome.\n\nYou cross the stepping stones, hang your Warm Lantern on its iron hook, and step into the cozy glow of Cedar Camp with mugs of warm cider waiting!",
+      "isEnding": true,
+      "endingType": "win"
+    }
+  },
+  "pedagogy": {
+    "cognitiveSkill": "Reading comprehension, clue tracking, and sequential goal planning",
+    "learningGoal": "Practice reading comprehension, following written trail clues, and tracking collected items to solve a gentle branching adventure.",
+    "discussionPrompts": [
+      "Which written clue in the woods told you what you would need at Whispering Ridge?",
+      "How did using Step Back help when you explored Blackberry Hollow?",
+      "In what order did you collect the Cedar Map, Brass Compass, and Owl Whistle?"
+    ]
+  }
+}
