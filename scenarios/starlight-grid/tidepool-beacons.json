@@ -1,0 +1,24 @@
+{
+  "id": "tidepool-beacons",
+  "engine": "starlight-grid",
+  "title": "Tidepool Beacon Array",
+  "ageRange": "8-12",
+  "skillTag": "Spatial Logic",
+  "accentColor": "#0891b2",
+  "description": "Activate all 16 coastal harbor beacons on the 4×4 tidepool grid. Each tap flips the beacon and its orthogonal (+) neighbors.",
+  "defaultSeed": 202,
+  "rows": 4,
+  "cols": 4,
+  "togglePattern": "cross",
+  "scrambleSteps": 4,
+  "hintText": "Look for dark beacons arranged in a + shape — tapping the center beacon flips all five at once. Remember that tapping any beacon twice cancels itself out!",
+  "completionBadge": "Harbor Signalist",
+  "pedagogy": {
+    "cognitiveSkill": "Spatial Symmetry, Commutative Operations & Parity Logic",
+    "learningGoal": "Builds intuition for 2D orthogonal neighborhoods and why order of moves does not change the final parity state.",
+    "discussionPrompts": [
+      "Does it matter which beacon you tap first if you plan to tap two different spots?",
+      "How do corner beacons behave differently from center beacons when tapped?"
+    ]
+  }
+}

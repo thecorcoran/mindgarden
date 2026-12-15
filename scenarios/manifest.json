@@ -1,5 +1,5 @@
 {
-  "version": "1.8.0",
+  "version": "2.0.0",
   "engines": [
     {
       "id": "number-balance",
@@ -22,6 +22,15 @@
           "skillTag": "Algebraic Thinking",
           "description": "Place weights on both pans to discover a counterweight equation.",
           "path": "scenarios/number-balance/alchemist-weights.json"
+        },
+        {
+          "id": "shipyard-cargo",
+          "title": "Shipyard Cargo Balance",
+          "ageRange": "7-10",
+          "skillTag": "Algebraic Thinking",
+          "accentColor": "#0284c7",
+          "description": "Balance cedar timber crates (12 + 9 units) on the harbor dock scale using iron ballast weights.",
+          "path": "scenarios/number-balance/shipyard-cargo.json"
         }
       ]
     },
@@ -46,6 +55,15 @@
           "skillTag": "Spatial Logic",
           "description": "Restore all 16 stars in the 4×4 vault using diagonal × toggle patterns.",
           "path": "scenarios/starlight-grid/constellation-vault.json"
+        },
+        {
+          "id": "tidepool-beacons",
+          "title": "Tidepool Beacon Array",
+          "ageRange": "8-12",
+          "skillTag": "Spatial Logic",
+          "accentColor": "#0891b2",
+          "description": "Activate all 16 coastal harbor beacons on the 4×4 tidepool grid. Each tap flips the beacon and its orthogonal (+) neighbors.",
+          "path": "scenarios/starlight-grid/tidepool-beacons.json"
         }
       ]
     },
@@ -70,6 +88,15 @@
           "skillTag": "Systems & Civics",
           "description": "Balance Water Flow, Treasury, Civic Trust, and Stonework across 12 Roman civic decrees.",
           "path": "scenarios/card-policy/roman-aqueduct-100ad.json"
+        },
+        {
+          "id": "medieval-guild-master",
+          "title": "Medieval Guild Master",
+          "ageRange": "10-14",
+          "skillTag": "Systems & Civics",
+          "accentColor": "#7c2d12",
+          "description": "Lead a medieval craft guild through 12 seasonal workshop decisions. Keep Craft Quality, Apprentices, Treasury, and Civic Trust in healthy balance.",
+          "path": "scenarios/card-policy/medieval-guild-master.json"
         }
       ]
     },
@@ -96,6 +123,15 @@
           "accentColor": "#0f766e",
           "description": "Adjust sluice gates across a branched canal network so three downstream farms each meet their minimum water quota without flooding the low-lying orchard.",
           "path": "scenarios/flow-network/valley-irrigation.json"
+        },
+        {
+          "id": "mountain-hydro-grid",
+          "title": "Mountain Hydroelectric Grid",
+          "ageRange": "9-13",
+          "skillTag": "Physics & Engineering",
+          "accentColor": "#0369a1",
+          "description": "Route reservoir power through valley substations to supply the School, Mill, and Clinic without overloading any transmission line.",
+          "path": "scenarios/flow-network/mountain-hydro-grid.json"
         }
       ]
     },
@@ -122,6 +158,15 @@
           "accentColor": "#4f46e5",
           "description": "Cross-reference six field clues to match four explorers with their precision instrument and camp role before departure.",
           "path": "scenarios/logic-grid/expedition-manifest.json"
+        },
+        {
+          "id": "greenhouse-benches",
+          "title": "Botanical Greenhouse Benches",
+          "ageRange": "8-12",
+          "skillTag": "Deduction & Logic",
+          "accentColor": "#16a34a",
+          "description": "Use six crisp botanical clues to match 4 rare plants with their ideal soil blend and greenhouse shelf on the 4×4 logic matrix.",
+          "path": "scenarios/logic-grid/greenhouse-benches.json"
         }
       ]
     },
@@ -148,6 +193,15 @@
           "accentColor": "#15803d",
           "description": "Place limited firebreaks each turn against an eastward-blowing wildfire to shield the ranger station and watershed cabins until the fire runs out of fuel.",
           "path": "scenarios/grid-tactics/timberline-firebreak.json"
+        },
+        {
+          "id": "arctic-sled-crossing",
+          "title": "Arctic Sled Crossing",
+          "ageRange": "9-13",
+          "skillTag": "Spatial Logic",
+          "accentColor": "#0284c7",
+          "description": "Navigate a research sled across packed ice (cost 1) and deep snowdrifts (cost 2) to gather 3 weather logs and reach base camp within the supply budget.",
+          "path": "scenarios/grid-tactics/arctic-sled-crossing.json"
         }
       ]
     },
@@ -174,6 +228,15 @@
           "accentColor": "#be123c",
           "description": "Cross-reference 4 artifact provenance records against the Historical Timeline and Lab Material Notes to certify authentic pieces or pinpoint the specific anachronism.",
           "path": "scenarios/investigation-desk/museum-forgery-audit.json"
+        },
+        {
+          "id": "railway-timetable-1889",
+          "title": "Railway Timetable Audit (1889)",
+          "ageRange": "10-14",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#475569",
+          "description": "Cross-reference 4 station dispatch manifests against the Track Rulebook and Freight Schedule to approve valid runs or flag exact conflicts.",
+          "path": "scenarios/investigation-desk/railway-timetable-1889.json"
         }
       ]
     },
@@ -200,6 +263,15 @@
           "accentColor": "#0891b2",
           "description": "Decode 4 deep-space numeric transmissions (two-step linear, quadratic growth, modular clock wrap, and Fibonacci-offset sequence) by probing the receiver and predicting the missing signal values.",
           "path": "scenarios/sequence-lab/observatory-signal-decoder.json"
+        },
+        {
+          "id": "botanical-leaf-spirals",
+          "title": "Botanical Leaf Spirals",
+          "ageRange": "8-12",
+          "skillTag": "Pattern & Number",
+          "accentColor": "#15803d",
+          "description": "Discover 4 natural growth rules (linear step, cell doubling, triangular bud clusters, and Fibonacci-offset spirals) by testing probe inputs and predicting missing outputs.",
+          "path": "scenarios/sequence-lab/botanical-leaf-spirals.json"
         }
       ]
     },
@@ -226,6 +298,15 @@
           "accentColor": "#2563eb",
           "description": "Inspect barometric frequency charts and launch sample weather-balloon readings across 4 mountain passes to select the route with the highest expected safety.",
           "path": "scenarios/probability-lab/alpine-weather-dispatch.json"
+        },
+        {
+          "id": "orchard-pollinator-census",
+          "title": "Orchard Pollinator Census",
+          "ageRange": "8-12",
+          "skillTag": "Probability & Data",
+          "accentColor": "#ca8a04",
+          "description": "Sample blossom visits across 4 orchard blocks to estimate native bee ratios and choose the best wildflower planting plan.",
+          "path": "scenarios/probability-lab/orchard-pollinator-census.json"
         }
       ]
     },
@@ -252,6 +333,15 @@
           "accentColor": "#0369a1",
           "description": "Explore a foggy coastal lighthouse across 10 scenes, reading logbook entries and tide tables to find the Lens Key and set the Fuel Valve correctly to light the beacon.",
           "path": "scenarios/story-quest/lighthouse-keepers-log.json"
+        },
+        {
+          "id": "clockmakers-workshop",
+          "title": "The Clockmaker's Workshop",
+          "ageRange": "7-10",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#b45309",
+          "description": "Explore 10 connected workshop rooms, read repair notes, and gather the Brass Spring, Pendulum Pin, and Gear Chart to restore the town clock chime.",
+          "path": "scenarios/story-quest/clockmakers-workshop.json"
         }
       ]
     }

@@ -1,0 +1,164 @@
+{
+  "id": "mountain-hydro-grid",
+  "engine": "flow-network",
+  "title": "Mountain Hydroelectric Grid",
+  "ageRange": "9-13",
+  "skillTag": "Physics & Engineering",
+  "accentColor": "#0369a1",
+  "description": "Route reservoir power through valley substations to supply the School, Mill, and Clinic without overloading any transmission line.",
+  "defaultSeed": 2204,
+  "flowUnit": "MW",
+  "maxMoves": 4,
+  "learningGoal": "Apply parallel power distribution and substation load merging to satisfy three community targets within strict wire ratings.",
+  "winMessage": "Hydroelectric grid stabilized! The Valley School, Timber Mill, and Mountain Clinic all have clean, steady power.",
+  "hintText": "Split the North Dam's 18 MW into two branches (9 MW + 9 MW) and the South Dam's 12 MW into two branches (6 MW + 6 MW). Their combined 15 MW at the Valley Substation powers the Timber Mill cleanly.",
+  "completionBadge": "Hydro Engineer",
+  "nodes": [
+    {
+      "id": "dam_north",
+      "label": "North Dam",
+      "type": "source",
+      "x": 90,
+      "y": 115,
+      "supply": 18
+    },
+    {
+      "id": "dam_south",
+      "label": "South Dam",
+      "type": "source",
+      "x": 90,
+      "y": 325,
+      "supply": 12
+    },
+    {
+      "id": "sub_north",
+      "label": "North Sub",
+      "type": "junction",
+      "x": 270,
+      "y": 115
+    },
+    {
+      "id": "sub_valley",
+      "label": "Valley Sub",
+      "type": "junction",
+      "x": 430,
+      "y": 220
+    },
+    {
+      "id": "sub_south",
+      "label": "South Sub",
+      "type": "junction",
+      "x": 270,
+      "y": 325
+    },
+    {
+      "id": "sink_school",
+      "label": "Valley School",
+      "type": "sink",
+      "x": 660,
+      "y": 85,
+      "demandMin": 8,
+      "demandMax": 10
+    },
+    {
+      "id": "sink_mill",
+      "label": "Timber Mill",
+      "type": "sink",
+      "x": 660,
+      "y": 220,
+      "demandMin": 14,
+      "demandMax": 16
+    },
+    {
+      "id": "sink_clinic",
+      "label": "Mountain Clinic",
+      "type": "sink",
+      "x": 660,
+      "y": 355,
+      "demandMin": 6,
+      "demandMax": 8
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_dn_sn",
+      "from": "dam_north",
+      "to": "sub_north",
+      "capacity": 18,
+      "defaultOpen": true,
+      "toggleable": false
+    },
+    {
+      "id": "e_ds_ss",
+      "from": "dam_south",
+      "to": "sub_south",
+      "capacity": 12,
+      "defaultOpen": true,
+      "toggleable": false
+    },
+    {
+      "id": "e_sn_school",
+      "from": "sub_north",
+      "to": "sink_school",
+      "capacity": 12,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_sn_val",
+      "from": "sub_north",
+      "to": "sub_valley",
+      "capacity": 12,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_ss_clinic",
+      "from": "sub_south",
+      "to": "sink_clinic",
+      "capacity": 8,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_ss_val",
+      "from": "sub_south",
+      "to": "sub_valley",
+      "capacity": 8,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_val_mill",
+      "from": "sub_valley",
+      "to": "sink_mill",
+      "capacity": 16,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_val_school",
+      "from": "sub_valley",
+      "to": "sink_school",
+      "capacity": 8,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_val_clinic",
+      "from": "sub_valley",
+      "to": "sink_clinic",
+      "capacity": 8,
+      "defaultOpen": false,
+      "toggleable": true
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Electrical Load Sharing, Parallel Routing & Capacity Budgeting",
+    "learningGoal": "Apply parallel power distribution and substation load merging to satisfy three community targets within strict wire ratings.",
+    "discussionPrompts": [
+      "Why did combining power from two different dams at the Valley Substation solve the Timber Mill's high demand?",
+      "What happens if you send power from the Valley Substation to both the Mill and the Clinic at once?"
+    ]
+  }
+}

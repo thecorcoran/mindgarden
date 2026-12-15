@@ -1,0 +1,93 @@
+{
+  "id": "arctic-sled-crossing",
+  "engine": "grid-tactics",
+  "mode": "route",
+  "title": "Arctic Sled Crossing",
+  "ageRange": "9-13",
+  "skillTag": "Spatial Logic",
+  "accentColor": "#0284c7",
+  "description": "Navigate a research sled across packed ice (cost 1) and deep snowdrifts (cost 2) to gather 3 weather logs and reach base camp within the supply budget.",
+  "defaultSeed": 2206,
+  "width": 7,
+  "height": 7,
+  "startPos": { "x": 0, "y": 6 },
+  "energyBudget": 19,
+  "learningGoal": "Practice multi-stop route optimization across weighted terrain while avoiding costly snowdrifts and impassable ice ridges.",
+  "winMessage": "Base camp reached! All 3 arctic weather logs are safely delivered with rations to spare.",
+  "loseMessage": "The sled team ran low on supplies before reaching base camp. Use Undo to steer around the deep snowdrifts!",
+  "hintText": "Stick to packed ice (cost 1) whenever possible: head north along column 0 to Log 1 (1,3), cut north-east along row 1 to Log 2 (4,1), drop south to Log 3 (5,4), then sprint north along column 6 to Base Camp.",
+  "completionBadge": "Polar Navigator",
+  "tiles": [
+    [
+      { "terrain": "wall" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "goal", "label": "Camp" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "sample", "label": "Log 2" },
+      { "terrain": "wall" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "wall" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "wall" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "sample", "label": "Log 1" },
+      { "terrain": "rough" },
+      { "terrain": "wall" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "sample", "label": "Log 3" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "wall" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "rough" }
+    ],
+    [
+      { "terrain": "plain", "label": "Start" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall" }
+    ]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Weighted Pathfinding, Spatial Planning & Resource Budgeting",
+    "learningGoal": "Practice multi-stop route optimization across weighted terrain while avoiding costly snowdrifts and impassable ice ridges.",
+    "discussionPrompts": [
+      "Why is staying on packed ice along the edges often cheaper than cutting diagonally through deep snowdrifts?",
+      "Could you visit Log 3 before Log 2 and still make it to Base Camp within 19 energy?"
+    ]
+  }
+}

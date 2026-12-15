@@ -1,0 +1,187 @@
+{
+  "id": "clockmakers-workshop",
+  "engine": "story-quest",
+  "title": "The Clockmaker's Workshop",
+  "ageRange": "7-10",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#b45309",
+  "description": "Explore 10 connected workshop rooms, read repair notes, and gather the Brass Spring, Pendulum Pin, and Gear Chart to restore the town clock chime.",
+  "defaultSeed": 2210,
+  "storyTitle": "The Clockmaker's Workshop",
+  "startNodeId": "front-shop",
+  "initialItems": ["Clockmaker's Apron"],
+  "initialFlags": [],
+  "learningGoal": "Practice reading repair notes carefully, connecting written clues across rooms, and assembling a three-part solution in order.",
+  "winMessage": "Bong! Bong! Bong! The town clock chime rings cleanly across the square thanks to your careful detective work.",
+  "hintText": "Find the Gear Chart on the Drafting Bench, pick up the Brass Spring from the Foundry Drawer, and collect the Pendulum Pin in the Bell Loft before winding the Town Clock.",
+  "completionBadge": "Apprentice Horologist",
+  "nodes": {
+    "front-shop": {
+      "title": "The Quiet Clock Shop",
+      "badge": "Main Shop",
+      "text": "Usually the clockmaker's shop ticks with a hundred cheerful rhythms, but today the great town clock upstairs has stopped right at 5:55!\n\nA warm note from Master Otto rests on the counter: \"Off to fetch brass oil! If you'd like to restore the 6:00 chime, check my Drafting Bench first, then visit the Foundry Alcove and Bell Loft.\"",
+      "choices": [
+        {
+          "id": "go-drafting",
+          "label": "Walk to the sunlit Drafting Bench",
+          "nextNodeId": "drafting-bench"
+        },
+        {
+          "id": "go-foundry",
+          "label": "Step into the warm Foundry Alcove",
+          "nextNodeId": "foundry-alcove"
+        },
+        {
+          "id": "go-stairs",
+          "label": "Climb the narrow wooden stairs to the Clock Room",
+          "nextNodeId": "clock-room"
+        }
+      ]
+    },
+    "drafting-bench": {
+      "title": "Master Otto's Drafting Bench",
+      "badge": "Blueprint Clue",
+      "text": "Rolls of neat ink drawings cover the oak table. Right in the center lies the official Gear Chart showing how the 12-tooth chime wheel locks into the main barrel.\n\nA margin note says: \"Keep the Brass Spring tucked in Drawer #3 of the Foundry Alcove, and never force the winding crank without the Gear Chart!\"",
+      "choices": [
+        {
+          "id": "take-chart",
+          "label": "Roll up the Gear Chart and head to the Foundry Alcove",
+          "nextNodeId": "foundry-alcove",
+          "grantsItem": "Gear Chart"
+        },
+        {
+          "id": "back-shop-from-drafting",
+          "label": "Return to the Main Shop",
+          "nextNodeId": "front-shop"
+        }
+      ]
+    },
+    "foundry-alcove": {
+      "title": "The Brass Foundry Alcove",
+      "badge": "Parts Drawer",
+      "text": "Rows of tiny labeled brass drawers line the stone wall. Drawer #3 is marked \"Mainsprings — Tested & Oiled\" and holds a gleaming coiled Brass Spring.\n\nBeside the drawers sits a wooden ladder leading straight up to the dusty Bell Loft.",
+      "choices": [
+        {
+          "id": "take-spring",
+          "label": "Take the Brass Spring and climb up to the Bell Loft",
+          "nextNodeId": "bell-loft",
+          "grantsItem": "Brass Spring"
+        },
+        {
+          "id": "foundry-to-drafting",
+          "label": "Check the Drafting Bench first",
+          "nextNodeId": "drafting-bench"
+        },
+        {
+          "id": "foundry-to-shop",
+          "label": "Step back into the Main Shop",
+          "nextNodeId": "front-shop"
+        }
+      ]
+    },
+    "bell-loft": {
+      "title": "The Timber Bell Loft",
+      "badge": "High Rafters",
+      "text": "Sunlight streams through round louver windows onto the big bronze town bell. Resting on a velvet cushion beside the bell hammer is a small silver Pendulum Pin.\n\nA carved tag tied to it reads: \"Locks the swinging pendulum rod smoothly into the chime cradle.\"",
+      "choices": [
+        {
+          "id": "take-pin",
+          "label": "Pocket the Pendulum Pin and cross the walkway to the Clock Room",
+          "nextNodeId": "clock-room",
+          "grantsItem": "Pendulum Pin"
+        },
+        {
+          "id": "loft-to-foundry",
+          "label": "Climb back down to the Foundry Alcove",
+          "nextNodeId": "foundry-alcove"
+        }
+      ]
+    },
+    "clock-room": {
+      "title": "Inside the Town Clock Room",
+      "badge": "Heart of the Tower",
+      "text": "Huge gleaming brass gears stand tall beside the translucent clock face. The main barrel is empty, the pendulum rests motionless, and the big iron winding crank waits on its hook.",
+      "choices": [
+        {
+          "id": "align-gears",
+          "label": "Align the chime wheel using the Gear Chart",
+          "nextNodeId": "gears-aligned",
+          "requiresItem": "Gear Chart",
+          "setsFlag": "gears_aligned",
+          "lockedHint": "You need the Gear Chart from the Drafting Bench to line up the chime teeth properly."
+        },
+        {
+          "id": "crank-early",
+          "label": "Try turning the winding crank right away without checking the gears",
+          "nextNodeId": "jammed-crank"
+        },
+        {
+          "id": "clock-to-shop",
+          "label": "Head back down to the Main Shop to look for parts",
+          "nextNodeId": "front-shop"
+        }
+      ]
+    },
+    "jammed-crank": {
+      "title": "A Gentle Clunk!",
+      "badge": "Oops",
+      "text": "The iron crank stops with a soft clunk — without the Gear Chart and Brass Spring in place, the safety catch keeps the gears from turning.\n\nGood thing Master Otto built a safety latch! Step back and check his repair notes.",
+      "isEnding": true,
+      "endingType": "retry"
+    },
+    "gears-aligned": {
+      "title": "Chime Teeth Aligned",
+      "badge": "Step 1 Done",
+      "text": "Following the Gear Chart, you click the 12-tooth chime wheel neatly into place. Now the open mainspring barrel is ready for its new coiled spring.",
+      "choices": [
+        {
+          "id": "install-spring",
+          "label": "Seat the Brass Spring into the main barrel",
+          "nextNodeId": "spring-installed",
+          "requiresItem": "Brass Spring",
+          "setsFlag": "spring_installed",
+          "lockedHint": "You need the Brass Spring from Drawer #3 in the Foundry Alcove."
+        },
+        {
+          "id": "back-to-foundry-for-spring",
+          "label": "Go down to the Foundry Alcove to fetch the Brass Spring",
+          "nextNodeId": "foundry-alcove"
+        }
+      ]
+    },
+    "spring-installed": {
+      "title": "Mainspring Seated",
+      "badge": "Step 2 Done",
+      "text": "The Brass Spring settles smoothly into the barrel with a satisfying click! Only the tall brass pendulum needs to be secured in its cradle before the chime can ring.",
+      "choices": [
+        {
+          "id": "insert-pin",
+          "label": "Lock the pendulum with the Pendulum Pin and start the swing",
+          "nextNodeId": "chime-restored",
+          "requiresItem": "Pendulum Pin",
+          "lockedHint": "You need the Pendulum Pin from the Bell Loft to secure the pendulum."
+        },
+        {
+          "id": "back-to-loft-for-pin",
+          "label": "Step across to the Bell Loft to find the Pendulum Pin",
+          "nextNodeId": "bell-loft"
+        }
+      ]
+    },
+    "chime-restored": {
+      "title": "Six O'Clock Rings Out!",
+      "badge": "Workshop Victory",
+      "text": "Tick... tock... tick... tock! The brass pendulum swings in a steady golden arc, the gears turn smoothly, and at 6:00 sharp the bronze bell sends six warm chimes floating across the town square.\n\nMaster Otto walks through the front door with a big smile and hands you the Apprentice Horologist badge!",
+      "isEnding": true,
+      "endingType": "win"
+    }
+  },
+  "pedagogy": {
+    "cognitiveSkill": "Sequential Reading Comprehension & Procedural Problem Solving",
+    "learningGoal": "Practice reading repair notes carefully, connecting written clues across rooms, and assembling a three-part solution in order.",
+    "discussionPrompts": [
+      "Which clue told you which drawer held the Brass Spring?",
+      "Why did Master Otto's safety latch stop the crank from turning before the gears were aligned?"
+    ]
+  }
+}

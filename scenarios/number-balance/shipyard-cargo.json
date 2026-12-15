@@ -1,0 +1,23 @@
+{
+  "id": "shipyard-cargo",
+  "engine": "number-balance",
+  "title": "Shipyard Cargo Balance",
+  "ageRange": "7-10",
+  "skillTag": "Algebraic Thinking",
+  "accentColor": "#0284c7",
+  "description": "Balance cedar timber crates (12 + 9 units) on the harbor dock scale using iron ballast weights.",
+  "defaultSeed": 212,
+  "fixedLeftWeights": [12, 9],
+  "availableWeights": [3, 5, 6, 7, 8, 10, 11],
+  "allowLeftPan": false,
+  "hintText": "First add the two cedar crates on the left pan (12 + 9 = 21). Then look for a pair or trio of ballast weights that sum to 21.",
+  "completionBadge": "Dock Master",
+  "pedagogy": {
+    "cognitiveSkill": "Multi-Term Additive Equivalence & Mental Decomposition",
+    "learningGoal": "Helps learners total multiple fixed loads (12 + 9) and discover several equivalent sums of ballast weights that achieve equilibrium.",
+    "discussionPrompts": [
+      "How many different combinations of ballast weights can balance 12 + 9?",
+      "If you start with the 8-unit ballast weight, what remaining total do you need?"
+    ]
+  }
+}

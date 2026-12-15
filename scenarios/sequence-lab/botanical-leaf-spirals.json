@@ -1,0 +1,109 @@
+{
+  "id": "botanical-leaf-spirals",
+  "engine": "sequence-lab",
+  "title": "Botanical Leaf Spirals",
+  "ageRange": "8-12",
+  "skillTag": "Pattern & Number",
+  "accentColor": "#15803d",
+  "description": "Discover 4 natural growth rules (linear step, cell doubling, triangular bud clusters, and Fibonacci-offset spirals) by testing probe inputs and predicting missing outputs.",
+  "defaultSeed": 2208,
+  "labTitle": "Greenhouse Growth Pattern Lab",
+  "briefing": "Plants follow remarkable mathematical laws as stems, buds, and spirals grow. Probe four botanical growth models to discover each rule and predict the next counts.",
+  "learningGoal": "Connect abstract mathematical functions (linear, doubling, triangular, and shifted Fibonacci) to real botanical growth patterns.",
+  "winMessage": "All 4 botanical growth laws decoded! You uncovered the hidden math inside leaves, stems, and pine spirals.",
+  "hintText": "Test small consecutive probe numbers (like 1, 2, 3, 4) and compare how much the output jumps each step to tell linear, triangular, and Fibonacci growth apart.",
+  "completionBadge": "Pattern Botanist",
+  "stages": [
+    {
+      "id": "stem-nodes",
+      "title": "Paired Stem Leaves",
+      "prompt": "Each new stem segment sprouts a pair of side leaves plus one tip bud.",
+      "ruleType": "linear",
+      "ruleParams": { "a": 2, "b": 1 },
+      "examples": [
+        { "input": 1, "output": 3 },
+        { "input": 3, "output": 7 },
+        { "input": 6, "output": 13 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 25,
+      "challenges": [
+        { "input": 4, "expectedOutput": 9 },
+        { "input": 9, "expectedOutput": 19 }
+      ],
+      "ruleExplanation": "Output = 2 × Input + 1. Two side leaves per segment plus 1 tip bud."
+    },
+    {
+      "id": "twin-petals",
+      "title": "Symmetrical Petal Pairs",
+      "prompt": "Every whorl adds matching opposite petals with no extra offset.",
+      "ruleType": "linear",
+      "ruleParams": { "a": 2, "b": 0 },
+      "examples": [
+        { "input": 2, "output": 4 },
+        { "input": 5, "output": 10 },
+        { "input": 7, "output": 14 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 25,
+      "challenges": [
+        { "input": 6, "expectedOutput": 12 },
+        { "input": 11, "expectedOutput": 22 }
+      ],
+      "ruleExplanation": "Output = 2 × Input. Pure doubling with zero offset."
+    },
+    {
+      "id": "bud-clusters",
+      "title": "Triangular Bud Clusters",
+      "prompt": "Each ring adds 1 more bud than the last, surrounding a single central flower.",
+      "ruleType": "triangular",
+      "ruleParams": { "scale": 1, "offset": 1 },
+      "examples": [
+        { "input": 1, "output": 2 },
+        { "input": 2, "output": 4 },
+        { "input": 3, "output": 7 },
+        { "input": 4, "output": 11 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 1,
+      "probeMax": 15,
+      "challenges": [
+        { "input": 5, "expectedOutput": 16 },
+        { "input": 6, "expectedOutput": 22 }
+      ],
+      "ruleExplanation": "Shifted triangular numbers: Output = n × (n + 1) / 2 + 1 (differences grow by +2, +3, +4, +5, +6)."
+    },
+    {
+      "id": "pinecone-spiral",
+      "title": "Pinecone Fibonacci Spirals",
+      "prompt": "Spiral scale counts follow the classic Fibonacci sequence plus 2 base bracts.",
+      "ruleType": "fibonacci_offset",
+      "ruleParams": { "f1": 1, "f2": 1, "offset": 2 },
+      "examples": [
+        { "input": 1, "output": 3 },
+        { "input": 3, "output": 4 },
+        { "input": 4, "output": 5 },
+        { "input": 5, "output": 7 },
+        { "input": 6, "output": 10 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 1,
+      "probeMax": 12,
+      "challenges": [
+        { "input": 7, "expectedOutput": 15 },
+        { "input": 8, "expectedOutput": 23 }
+      ],
+      "ruleExplanation": "Shifted Fibonacci: Output = F(n) + 2, where F(7) = 13 → 15 and F(8) = 21 → 23."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Inductive Pattern Discovery, Triangular Growth & Fibonacci Modeling",
+    "learningGoal": "Connect abstract mathematical functions (linear, doubling, triangular, and shifted Fibonacci) to real botanical growth patterns.",
+    "discussionPrompts": [
+      "Where in real nature have you seen Fibonacci numbers (like sunflower seeds, pinecones, or daisy petals)?",
+      "How did subtracting 1 from the Bud Cluster outputs reveal the triangular numbers 1, 3, 6, 10, 15?"
+    ]
+  }
+}

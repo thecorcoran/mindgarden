@@ -1,0 +1,327 @@
+{
+  "id": "medieval-guild-master",
+  "engine": "card-policy",
+  "title": "Medieval Guild Master",
+  "ageRange": "10-14",
+  "skillTag": "Systems & Civics",
+  "accentColor": "#7c2d12",
+  "learningGoal": "Explore economic and civic stewardship by balancing Craft Quality, Apprentices, Treasury, and Civic Trust across a full guild year.",
+  "description": "Lead a medieval craft guild through 12 seasonal workshop decisions. Keep Craft Quality, Apprentices, Treasury, and Civic Trust in healthy balance.",
+  "defaultSeed": 1348,
+  "totalTurns": 12,
+  "turnLabel": "Month",
+  "meters": [
+    {
+      "id": "craft",
+      "label": "Craft Quality",
+      "icon": "⚒️",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Shoddy metalwork ruined the guild's hallmark stamp, and neighboring towns stopped commissioning our workshops.",
+      "highFailMessage": "Perfectionist delays stalled every order for months, driving buyers to rival market towns."
+    },
+    {
+      "id": "apprentices",
+      "label": "Apprentices",
+      "icon": "📜",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Overworked apprentices left for other trades, leaving the guild halls too short-handed to finish seasonal orders.",
+      "highFailMessage": "Overcrowded benches left novices unsupervised, causing wasted iron and cramped living quarters."
+    },
+    {
+      "id": "treasury",
+      "label": "Treasury",
+      "icon": "🪙",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "The guild strongbox ran dry before the autumn charcoal shipment arrived, halting every forge.",
+      "highFailMessage": "Hoarding gold instead of paying fair stipends and town dues sparked a charter audit by the city council."
+    },
+    {
+      "id": "trust",
+      "label": "Civic Trust",
+      "icon": "🏛️",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Townspeople lost faith in the guild's fairness and petitioned the mayor to revoke our market charter.",
+      "highFailMessage": "Constant ceremonial favors and free repairs drained the workshops until guild masters could no longer focus on their craft."
+    }
+  ],
+  "cards": [
+    {
+      "id": "charter-bell",
+      "seasonTag": "Spring",
+      "speaker": "Town Bailiff",
+      "title": "Market Bell Commission",
+      "prompt": "The town council asks our guild to cast a new bronze market bell at cost to build goodwill.",
+      "choices": [
+        {
+          "id": "cast-at-cost",
+          "label": "Cast the bell with our finest bronze at cost",
+          "outcomeNote": "The clear chime won loud praise in the square, though our strongbox felt the bronze expense.",
+          "effects": { "trust": 14, "craft": 8, "treasury": -12 }
+        },
+        {
+          "id": "charge-full-fee",
+          "label": "Charge the full commercial rate for guild work",
+          "outcomeNote": "Our ledger grew healthier, though townsfolk grumbled at the steep price.",
+          "effects": { "treasury": 14, "trust": -10, "apprentices": 4 }
+        }
+      ]
+    },
+    {
+      "id": "new-novices",
+      "seasonTag": "Spring",
+      "speaker": "Senior Journeyman",
+      "title": "Spring Apprentice Intake",
+      "prompt": "Twelve eager youths arrived at the guildhall gate asking to learn fine smithing and clockwork.",
+      "choices": [
+        {
+          "id": "admit-many",
+          "label": "Open extra benches and welcome a large class",
+          "outcomeNote": "Fresh hands energized the workshops, though master smiths had less time to inspect every joint.",
+          "effects": { "apprentices": 15, "trust": 6, "craft": -10 }
+        },
+        {
+          "id": "selective-intake",
+          "label": "Admit only four promising students for close mentoring",
+          "outcomeNote": "Every piece stayed crisp and exact, though the benches remain busy and tight.",
+          "effects": { "craft": 12, "apprentices": -10, "treasury": 6 }
+        }
+      ]
+    },
+    {
+      "id": "imported-steel",
+      "seasonTag": "Late Spring",
+      "speaker": "River Merchant",
+      "title": "Highland Steel Ingots",
+      "prompt": "A barge captain offers high-carbon steel bars at a premium price, or cheaper bog iron for everyday tools.",
+      "choices": [
+        {
+          "id": "buy-steel",
+          "label": "Purchase the fine highland steel bars",
+          "outcomeNote": "Blades and springs held an unmatched edge, draining a pouch of silver.",
+          "effects": { "craft": 14, "treasury": -14, "trust": 6 }
+        },
+        {
+          "id": "buy-bog-iron",
+          "label": "Stock affordable local iron to protect our reserves",
+          "outcomeNote": "Our strongbox stayed full, though smiths had to hammer twice as hard to keep quality steady.",
+          "effects": { "treasury": 12, "craft": -8, "apprentices": -4 }
+        }
+      ]
+    },
+    {
+      "id": "fair-stalls",
+      "seasonTag": "Summer",
+      "speaker": "Market Warden",
+      "title": "Midsummer Trade Fair",
+      "prompt": "Merchants from three duchies are visiting next week. We can showcase intricate masterworks or sell practical farm tools in bulk.",
+      "choices": [
+        {
+          "id": "bulk-tools",
+          "label": "Sell sturdy scythes and hinges in bulk for coin",
+          "outcomeNote": "Farmers bought out every crate, filling the treasury while testing apprentice stamina.",
+          "effects": { "treasury": 14, "trust": 6, "apprentices": -10 }
+        },
+        {
+          "id": "masterwork-showcase",
+          "label": "Host a free demonstration of guild masterworks",
+          "outcomeNote": "Crowds marveled at the craftsmanship and apprentices beamed with pride, earning modest coin.",
+          "effects": { "craft": 10, "apprentices": 10, "treasury": -10 }
+        }
+      ]
+    },
+    {
+      "id": "hall-study",
+      "seasonTag": "Summer",
+      "speaker": "Guild Scribe",
+      "title": "Evening Geometry Lessons",
+      "prompt": "The scribe offers to teach apprentices drafting and proportion after supper if we shorten afternoon forge hours.",
+      "choices": [
+        {
+          "id": "fund-lessons",
+          "label": "Shorten forge hours and fund geometry drafting lessons",
+          "outcomeNote": "Apprentices thrived and drew cleaner blueprints, slowing paid orders slightly.",
+          "effects": { "apprentices": 14, "craft": 8, "treasury": -10 }
+        },
+        {
+          "id": "full-forge-hours",
+          "label": "Keep the forges running through dusk to fill backorders",
+          "outcomeNote": "Backorders cleared for good coin, leaving tired apprentices grumbling.",
+          "effects": { "treasury": 12, "apprentices": -12, "trust": 4 }
+        }
+      ]
+    },
+    {
+      "id": "bridge-chains",
+      "seasonTag": "Late Summer",
+      "speaker": "Harbor Master",
+      "title": "Drawbridge Chain Inspection",
+      "prompt": "The river gate chains show rust. Replacing every link takes heavy effort, or we can patch the weakest section.",
+      "choices": [
+        {
+          "id": "replace-all-links",
+          "label": "Forge brand-new tested links for the entire bridge",
+          "outcomeNote": "The town applauded our reliability, though the project consumed time and coin.",
+          "effects": { "trust": 14, "craft": 10, "treasury": -10, "apprentices": -6 }
+        },
+        {
+          "id": "patch-weak-links",
+          "label": "Patch only the worn links and bill the standard fee",
+          "outcomeNote": "We saved effort and earned quick coin, though cautious merchants questioned the quick fix.",
+          "effects": { "treasury": 12, "apprentices": 8, "trust": -12 }
+        }
+      ]
+    },
+    {
+      "id": "charcoal-contract",
+      "seasonTag": "Autumn",
+      "speaker": "Forester's Guild",
+      "title": "Winter Charcoal Reserve",
+      "prompt": "The foresters offer clean-burning oak charcoal at a fair price if we share a percentage of our autumn sales.",
+      "choices": [
+        {
+          "id": "sign-oak-deal",
+          "label": "Contract for clean oak charcoal and honor the foresters' rate",
+          "outcomeNote": "Steady, clean heat improved every weld and strengthened inter-guild respect.",
+          "effects": { "craft": 12, "trust": 10, "treasury": -12 }
+        },
+        {
+          "id": "haggle-hard",
+          "label": "Drive a hard bargain and buy cheaper pine charcoal",
+          "outcomeNote": "Coin stayed in the strongbox, though smoky fires irritated both smiths and neighbors.",
+          "effects": { "treasury": 14, "craft": -10, "trust": -8 }
+        }
+      ]
+    },
+    {
+      "id": "masterpiece-trial",
+      "seasonTag": "Autumn",
+      "speaker": "Examination Council",
+      "title": "Journeyman Masterpiece Trials",
+      "prompt": "Three senior apprentices are ready to present their masterpiece locks for promotion.",
+      "choices": [
+        {
+          "id": "strict-trial",
+          "label": "Hold strict inspections and reward only flawless work",
+          "outcomeNote": "Our guild hallmark gained prestige across the region, though anxious apprentices felt the pressure.",
+          "effects": { "craft": 14, "trust": 8, "apprentices": -10 }
+        },
+        {
+          "id": "supportive-trial",
+          "label": "Allow guided revisions so all three pass cleanly",
+          "outcomeNote": "Apprentice morale soared and our workshops gained three loyal journeymen, easing strictness slightly.",
+          "effects": { "apprentices": 14, "craft": -8, "treasury": 6 }
+        }
+      ]
+    },
+    {
+      "id": "grain-relief",
+      "seasonTag": "Late Autumn",
+      "speaker": "Mayor's Envoy",
+      "title": "Winter Grain Chest",
+      "prompt": "An early frost shrank the valley rye harvest. The mayor asks every guild to contribute coin or repair mill gears for free.",
+      "choices": [
+        {
+          "id": "contribute-coin",
+          "label": "Donate silver from the guild chest to buy grain",
+          "outcomeNote": "Citizens remembered our generosity all winter, lightening our strongbox.",
+          "effects": { "trust": 15, "treasury": -14, "apprentices": 6 }
+        },
+        {
+          "id": "repair-mills",
+          "label": "Send crews to repair the watermill gears instead of paying coin",
+          "outcomeNote": "The mills ground flour smoothly and our strongbox stayed intact, though apprentices worked long hours.",
+          "effects": { "trust": 10, "craft": 6, "apprentices": -10 }
+        }
+      ]
+    },
+    {
+      "id": "clocktower-gears",
+      "seasonTag": "Winter",
+      "speaker": "Cathedral Dean",
+      "title": "Tower Clock Overhaul",
+      "prompt": "Ice jammed the town clocktower escapement. Repairing it pays generously if we pull apprentices off routine orders.",
+      "choices": [
+        {
+          "id": "accept-clock-job",
+          "label": "Take the clocktower contract for top pay and prestige",
+          "outcomeNote": "The chiming tower filled our coffers and sharpened precision skills, though the winter chill tired the crew.",
+          "effects": { "treasury": 14, "craft": 8, "apprentices": -10 }
+        },
+        {
+          "id": "decline-clock-job",
+          "label": "Let crews rest by warm hearths and focus on light repairs",
+          "outcomeNote": "Apprentices recovered their strength, though we missed a handsome fee and disappointed the dean.",
+          "effects": { "apprentices": 14, "treasury": -10, "trust": -6 }
+        }
+      ]
+    },
+    {
+      "id": "winter-feast",
+      "seasonTag": "Winter",
+      "speaker": "Guild Steward",
+      "title": "Midwinter Lantern Supper",
+      "prompt": "The guildhall has hosted a warm lantern supper for fifty years. Hosting townsfolk and families costs coin.",
+      "choices": [
+        {
+          "id": "host-supper",
+          "label": "Open the hall for a warm lantern supper for all",
+          "outcomeNote": "Music and roasted chestnuts lifted both apprentices and neighbors, costing a tidy sum.",
+          "effects": { "apprentices": 12, "trust": 12, "treasury": -14 }
+        },
+        {
+          "id": "modest-gathering",
+          "label": "Hold a quiet workshop supper and save coin for spring iron",
+          "outcomeNote": "The strongbox is ready for spring shipments, though the quiet evening felt less festive.",
+          "effects": { "treasury": 12, "craft": 6, "trust": -10 }
+        }
+      ]
+    },
+    {
+      "id": "spring-charter",
+      "seasonTag": "Late Winter",
+      "speaker": "Charter Clerk",
+      "title": "Annual Hallmark Inspection",
+      "prompt": "Before spring trade opens, we can publish open pricing standards or reserve exclusive rights for master smiths.",
+      "choices": [
+        {
+          "id": "open-standards",
+          "label": "Publish transparent pricing and open quality stamps",
+          "outcomeNote": "Fair, open standards earned deep civic trust and steady orders for the new year.",
+          "effects": { "trust": 12, "craft": 8, "treasury": -8 }
+        },
+        {
+          "id": "exclusive-dues",
+          "label": "Raise stall fees for visiting merchants to pad the chest",
+          "outcomeNote": "Extra tolls padded the guild chest, though merchants grumbled at the gate.",
+          "effects": { "treasury": 12, "apprentices": 6, "trust": -10 }
+        }
+      ]
+    }
+  ],
+  "winMessage": "Spring bells ring out! Under your steady stewardship, the guild thrived in craft, training, finances, and civic respect.",
+  "completionBadge": "Master of the Guild",
+  "pedagogy": {
+    "cognitiveSkill": "Multi-Factor Systems Balancing & Civic Economics",
+    "learningGoal": "Explore economic and civic stewardship by balancing Craft Quality, Apprentices, Treasury, and Civic Trust across a full guild year.",
+    "discussionPrompts": [
+      "How did investing in apprentices affect craft quality and treasury later in the year?",
+      "Why does a real community guild need both financial health and public trust to last?"
+    ]
+  }
+}

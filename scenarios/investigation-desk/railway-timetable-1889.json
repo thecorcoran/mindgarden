@@ -1,0 +1,146 @@
+{
+  "id": "railway-timetable-1889",
+  "engine": "investigation-desk",
+  "title": "Railway Timetable Audit (1889)",
+  "ageRange": "10-14",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#475569",
+  "description": "Cross-reference 4 station dispatch manifests against the Track Rulebook and Freight Schedule to approve valid runs or flag exact conflicts.",
+  "defaultSeed": 2207,
+  "deskTitle": "Cascade Junction Dispatch Office — 1889",
+  "roleBriefing": "You are the Chief Timetable Auditor for the 1889 autumn schedule. Compare each train's dispatch sheet against the Track Rulebook and Freight Schedule before clearing it for departure.",
+  "passingScore": 4,
+  "learningGoal": "Practice precision cross-referencing of schedules, safety limits, and maintenance records to spot operational conflicts before they happen.",
+  "winMessage": "All 4 dispatches audited with 100% accuracy! Every train on the Cascade Line is running safely and on time.",
+  "loseMessage": "A dispatch conflict slipped past the desk. Review the rulebook notes and run the timetable audit again!",
+  "hintText": "Check three things on every dispatch sheet: (1) train car count vs. grade limit, (2) tunnel time window vs. reserved Express slots, and (3) boiler inspection year.",
+  "completionBadge": "Chief Dispatcher",
+  "referenceDocs": [
+    {
+      "id": "track-rules",
+      "title": "Track Rulebook",
+      "sections": [
+        {
+          "heading": "Train Length Limits",
+          "items": [
+            "Valley Flat Line: maximum 28 coupled cars.",
+            "Steep Mountain Grade: maximum 16 coupled cars for safe braking."
+          ]
+        },
+        {
+          "heading": "Boiler Safety Certificates",
+          "items": [
+            "Every locomotive must carry a boiler inspection dated 1888 or 1889.",
+            "Any locomotive last inspected in 1887 or earlier must be flagged for shop overhaul."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "freight-schedule",
+      "title": "Freight & Tunnel Schedule",
+      "sections": [
+        {
+          "heading": "Single-Track Tunnel B Reservations",
+          "items": [
+            "09:00–09:15: Reserved for Eastbound Mail #04.",
+            "14:15–14:30: Reserved exclusively for Express Passenger #19.",
+            "All other 15-minute windows are open for single-train clearance."
+          ]
+        },
+        {
+          "heading": "Approved Cargo Speeds",
+          "items": [
+            "Mail & Passenger Express: up to 45 mph on Valley Flat Line.",
+            "Timber & Ore Freight: up to 25 mph on all grades."
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "mail-express-12",
+      "title": "Morning Mail Express #12",
+      "subtitle": "Platform 1 — Valley Flat Line Run",
+      "fields": [
+        { "label": "Route Grade", "value": "Valley Flat Line" },
+        { "label": "Coupled Cars", "value": "8 passenger & mail cars" },
+        { "label": "Tunnel B Window", "value": "10:10–10:25" },
+        { "label": "Boiler Inspection", "value": "Certified March 1889" }
+      ],
+      "correctVerdict": "approve",
+      "flagReasons": [
+        { "id": "train-length", "label": "Exceeds maximum coupled cars for route grade" },
+        { "id": "track-conflict", "label": "Conflicts with a reserved Single-Track Tunnel B slot" },
+        { "id": "expired-inspection", "label": "Boiler safety inspection certificate is expired" }
+      ],
+      "explanation": "Approved: 8 cars is well below the 28-car Valley Flat limit, 10:10–10:25 is clear in Tunnel B, and the March 1889 boiler certificate is current."
+    },
+    {
+      "id": "timber-freight-44",
+      "title": "Timber Freight #44",
+      "subtitle": "Siding 3 — Steep Mountain Grade Climb",
+      "fields": [
+        { "label": "Route Grade", "value": "Steep Mountain Grade" },
+        { "label": "Coupled Cars", "value": "22 flatcars of cedar logs" },
+        { "label": "Tunnel B Window", "value": "11:30–11:45" },
+        { "label": "Boiler Inspection", "value": "Certified January 1889" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "train-length",
+      "flagReasons": [
+        { "id": "train-length", "label": "Exceeds maximum coupled cars for route grade" },
+        { "id": "track-conflict", "label": "Conflicts with a reserved Single-Track Tunnel B slot" },
+        { "id": "expired-inspection", "label": "Boiler safety inspection certificate is expired" }
+      ],
+      "explanation": "Flagged (Train Length): The Steep Mountain Grade allows a maximum of 16 coupled cars for safe braking, so 22 cedar flatcars must be split into two runs."
+    },
+    {
+      "id": "valley-local-08",
+      "title": "Valley Local #08",
+      "subtitle": "Platform 2 — Afternoon Commuter Run",
+      "fields": [
+        { "label": "Route Grade", "value": "Valley Flat Line" },
+        { "label": "Coupled Cars", "value": "6 coaches" },
+        { "label": "Tunnel B Window", "value": "14:20–14:35" },
+        { "label": "Boiler Inspection", "value": "Certified November 1888" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "track-conflict",
+      "flagReasons": [
+        { "id": "train-length", "label": "Exceeds maximum coupled cars for route grade" },
+        { "id": "track-conflict", "label": "Conflicts with a reserved Single-Track Tunnel B slot" },
+        { "id": "expired-inspection", "label": "Boiler safety inspection certificate is expired" }
+      ],
+      "explanation": "Flagged (Track Conflict): Single-Track Tunnel B is reserved exclusively for Express Passenger #19 from 14:15 to 14:30, overlapping Valley Local #08's 14:20 entry."
+    },
+    {
+      "id": "ore-hauler-71",
+      "title": "Ore Hauler #71",
+      "subtitle": "Yard Track 5 — Iron Ore Consignment",
+      "fields": [
+        { "label": "Route Grade", "value": "Steep Mountain Grade" },
+        { "label": "Coupled Cars", "value": "14 ore hoppers" },
+        { "label": "Tunnel B Window", "value": "16:00–16:15" },
+        { "label": "Boiler Inspection", "value": "Certified September 1887" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "expired-inspection",
+      "flagReasons": [
+        { "id": "train-length", "label": "Exceeds maximum coupled cars for route grade" },
+        { "id": "track-conflict", "label": "Conflicts with a reserved Single-Track Tunnel B slot" },
+        { "id": "expired-inspection", "label": "Boiler safety inspection certificate is expired" }
+      ],
+      "explanation": "Flagged (Expired Inspection): Although the 14 cars and 16:00 tunnel slot are clear, the boiler certificate from September 1887 is expired under 1889 rules."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Schedule Cross-Referencing, Rule Compliance & Conflict Detection",
+    "learningGoal": "Practice precision cross-referencing of schedules, safety limits, and maintenance records to spot operational conflicts before they happen.",
+    "discussionPrompts": [
+      "Why was single-track scheduling one of the most important safety innovations in 19th-century railroading?",
+      "Which conflict required checking two separate numbers (a time range) rather than a single value?"
+    ]
+  }
+}

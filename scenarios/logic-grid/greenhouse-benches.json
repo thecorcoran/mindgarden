@@ -1,0 +1,71 @@
+{
+  "id": "greenhouse-benches",
+  "engine": "logic-grid",
+  "title": "Botanical Greenhouse Benches",
+  "ageRange": "8-12",
+  "skillTag": "Deduction & Logic",
+  "accentColor": "#16a34a",
+  "description": "Use six crisp botanical clues to match 4 rare plants with their ideal soil blend and greenhouse shelf on the 4×4 logic matrix.",
+  "defaultSeed": 2205,
+  "learningGoal": "Practice systematic elimination and transitive deduction across a 4×4 L-shaped matrix.",
+  "winMessage": "Greenhouse organized! Every rare plant is thriving in its ideal soil blend and light shelf.",
+  "hintText": "Start with the Cactus on the Sun Shelf in Sandy Loam. Then link the two Moss Bark clues to place the Orchid on the Mist Shelf.",
+  "completionBadge": "Head Botanist",
+  "categories": [
+    {
+      "id": "plant",
+      "name": "Plant",
+      "items": ["Orchid", "Fern", "Cactus", "Bonsai"]
+    },
+    {
+      "id": "soil",
+      "name": "Soil Blend",
+      "items": ["Moss Bark", "Sandy Loam", "Peat Mix", "Volcanic Grit"]
+    },
+    {
+      "id": "shelf",
+      "name": "Shelf",
+      "items": ["Sun Shelf", "Mist Shelf", "Shade Shelf", "Corner Shelf"]
+    }
+  ],
+  "clues": [
+    {
+      "id": "c1",
+      "text": "The Cactus sits on the Sun Shelf in Sandy Loam."
+    },
+    {
+      "id": "c2",
+      "text": "The Orchid grows in Moss Bark, and it is not on the Shade Shelf."
+    },
+    {
+      "id": "c3",
+      "text": "The plant on the Mist Shelf grows in Moss Bark."
+    },
+    {
+      "id": "c4",
+      "text": "The Fern is placed on the Shade Shelf."
+    },
+    {
+      "id": "c5",
+      "text": "The Bonsai does not grow in Peat Mix."
+    },
+    {
+      "id": "c6",
+      "text": "The plant in Peat Mix sits on the Shade Shelf."
+    }
+  ],
+  "solution": [
+    ["Orchid", "Moss Bark", "Mist Shelf"],
+    ["Fern", "Peat Mix", "Shade Shelf"],
+    ["Cactus", "Sandy Loam", "Sun Shelf"],
+    ["Bonsai", "Volcanic Grit", "Corner Shelf"]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "4×4 Deductive Chaining & Cross-Category Matching",
+    "learningGoal": "Practice systematic elimination and transitive deduction across a 4×4 L-shaped matrix.",
+    "discussionPrompts": [
+      "How did combining Clues 2 and 3 prove which shelf holds the Orchid?",
+      "Once three plants were placed on shelves, how did elimination tell you where the Bonsai belongs?"
+    ]
+  }
+}

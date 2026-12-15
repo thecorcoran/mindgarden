@@ -1,0 +1,152 @@
+{
+  "id": "orchard-pollinator-census",
+  "engine": "probability-lab",
+  "title": "Orchard Pollinator Census",
+  "ageRange": "8-12",
+  "skillTag": "Probability & Data",
+  "accentColor": "#ca8a04",
+  "description": "Sample blossom visits across 4 orchard blocks to estimate native bee ratios and choose the best wildflower planting plan.",
+  "defaultSeed": 2209,
+  "labTitle": "Meadowview Orchard Pollinator Survey",
+  "briefing": "Observe insect visits on apple and pear blossoms across four orchard blocks. Draw sample observation batches to estimate native pollinator shares and choose the best wildflower strip for each block.",
+  "passingScore": 3,
+  "learningGoal": "Use empirical sampling and frequency charts to estimate ecological proportions and avoid jumping to conclusions from tiny samples.",
+  "winMessage": "Orchard census complete! Your wildflower planting plan will support native bees all season long.",
+  "loseMessage": "A few planting choices didn't match the true pollinator mix. Draw a few more sample batches and try the census again!",
+  "hintText": "Draw 2–4 observation batches per orchard block so the bar percentages settle down before choosing your wildflower plan.",
+  "completionBadge": "Pollinator Steward",
+  "rounds": [
+    {
+      "id": "north-apples",
+      "title": "Block 1: North Apple Trees",
+      "prompt": "Sample blossom visits to see whether native Mason Bees make up more than half of the pollinators here.",
+      "distribution": [
+        { "label": "Mason Bees", "weight": 64, "color": "#ca8a04" },
+        { "label": "Honeybees", "weight": 24, "color": "#2563eb" },
+        { "label": "Hoverflies", "weight": 12, "color": "#15803d" }
+      ],
+      "sampleBatchSize": 15,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "mason-nesting",
+          "label": "Add Reed Nesting Tubes & Early Clover",
+          "detail": "Best when native Mason Bees exceed 50% of blossom visits."
+        },
+        {
+          "id": "honeybee-hives",
+          "label": "Expand Managed Honeybee Hives",
+          "detail": "Best when Honeybees are the dominant visitor."
+        },
+        {
+          "id": "hoverfly-herbs",
+          "label": "Plant Dill & Fennel Strips for Hoverflies",
+          "detail": "Best when Hoverflies outnumber both bee groups."
+        }
+      ],
+      "correctOptionId": "mason-nesting",
+      "explanation": "True pollinator mix: 64% Mason Bees, 24% Honeybees, 12% Hoverflies. Reed nesting tubes and early clover directly support the dominant Mason Bee population."
+    },
+    {
+      "id": "south-pears",
+      "title": "Block 2: South Pear Slope",
+      "prompt": "We need to check whether cool-weather Bumblebees are scarce (under 20%) on the windy pear slope.",
+      "distribution": [
+        { "label": "Bumblebees", "weight": 14, "color": "#7c3aed" },
+        { "label": "Honeybees", "weight": 56, "color": "#2563eb" },
+        { "label": "Hoverflies", "weight": 30, "color": "#15803d" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "plant-lupine",
+          "label": "Plant Native Lupine & Bumblebee Hedgerows",
+          "detail": "Recommended whenever Bumblebees make up less than 20% of visits."
+        },
+        {
+          "id": "keep-current",
+          "label": "Keep Current Turf Grass",
+          "detail": "Appropriate only when Bumblebees already exceed 35%."
+        },
+        {
+          "id": "add-wind-screens",
+          "label": "Focus Solely on Hoverfly Shelters",
+          "detail": "Used only if Hoverflies exceed 65% of visits."
+        }
+      ],
+      "correctOptionId": "plant-lupine",
+      "explanation": "True mix: 14% Bumblebees, 56% Honeybees, 30% Hoverflies. Because Bumblebees sit well below 20%, planting native lupine hedgerows will help restore cool-weather pollination."
+    },
+    {
+      "id": "creek-plums",
+      "title": "Block 3: Creekside Plums",
+      "prompt": "A quick 5-minute check spotted 4 Hoverflies. Sample larger batches to see which pollinator actually leads in the plum grove.",
+      "priorChartData": [
+        { "label": "Hoverflies", "count": 4 },
+        { "label": "Bumblebees", "count": 1 },
+        { "label": "Mason Bees", "count": 0 }
+      ],
+      "distribution": [
+        { "label": "Hoverflies", "weight": 20, "color": "#15803d" },
+        { "label": "Bumblebees", "weight": 58, "color": "#7c3aed" },
+        { "label": "Mason Bees", "weight": 22, "color": "#ca8a04" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "bumblebee-clover",
+          "label": "Seed Red Clover Meadows for Bumblebees",
+          "detail": "Best when Bumblebees are clearly the most frequent visitor."
+        },
+        {
+          "id": "hoverfly-only",
+          "label": "Plant Exclusively for Hoverflies",
+          "detail": "Best when Hoverflies stay above 50%."
+        },
+        {
+          "id": "mason-only",
+          "label": "Install Only Mason Bee Blocks",
+          "detail": "Best when Mason Bees exceed 50%."
+        }
+      ],
+      "correctOptionId": "bumblebee-clover",
+      "explanation": "Don't trust a tiny 5-count sample! Once you draw larger batches, the true 58% Bumblebee majority clearly overtakes the initial 4 Hoverflies."
+    },
+    {
+      "id": "hilltop-cherries",
+      "title": "Block 4: Hilltop Cherry Grove",
+      "prompt": "Check whether all three native pollinator groups share the cherry blossoms evenly (~33% each) or if one dominates.",
+      "distribution": [
+        { "label": "Mason Bees", "weight": 34, "color": "#ca8a04" },
+        { "label": "Bumblebees", "weight": 33, "color": "#7c3aed" },
+        { "label": "Hoverflies", "weight": 33, "color": "#15803d" }
+      ],
+      "sampleBatchSize": 25,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "diverse-wildflowers",
+          "label": "Plant a Diverse 3-Season Wildflower Mix",
+          "detail": "Best when all three pollinator groups are balanced around one-third each."
+        },
+        {
+          "id": "single-species-plan",
+          "label": "Plant for One Dominant Species Only",
+          "detail": "Best when a single group exceeds 65% of all visits."
+        }
+      ],
+      "correctOptionId": "diverse-wildflowers",
+      "explanation": "True mix: 34% Mason Bees, 33% Bumblebees, 33% Hoverflies — a healthy three-way balance that thrives on a diverse 3-season wildflower mix."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Ecological Sampling, Relative Frequency & Sample-Size Reasoning",
+    "learningGoal": "Use empirical sampling and frequency charts to estimate ecological proportions and avoid jumping to conclusions from tiny samples.",
+    "discussionPrompts": [
+      "Why did the Creekside Plums block look misleading before you drew extra sample batches?",
+      "How does a diverse wildflower mix help an orchard when pollinator species are evenly balanced?"
+    ]
+  }
+}
