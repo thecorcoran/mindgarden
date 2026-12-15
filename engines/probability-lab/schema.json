@@ -1,0 +1,201 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Probability Lab Scenario Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "engine",
+    "title",
+    "ageRange",
+    "skillTag",
+    "accentColor",
+    "description",
+    "defaultSeed",
+    "labTitle",
+    "briefing",
+    "rounds",
+    "passingScore",
+    "learningGoal",
+    "winMessage",
+    "loseMessage",
+    "hintText",
+    "completionBadge",
+    "pedagogy"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "engine": {
+      "const": "probability-lab"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ageRange": {
+      "type": "string",
+      "pattern": "^[0-9]+-[0-9]+$"
+    },
+    "skillTag": {
+      "type": "string",
+      "enum": [
+        "Algebraic Thinking",
+        "Spatial Logic",
+        "Systems & Civics",
+        "Deduction & Logic",
+        "Physics & Engineering",
+        "Probability & Data",
+        "Pattern & Number",
+        "Reading & Evidence"
+      ]
+    },
+    "accentColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "defaultSeed": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "labTitle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "briefing": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rounds": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "prompt",
+          "distribution",
+          "sampleBatchSize",
+          "maxBatches",
+          "options",
+          "correctOptionId",
+          "explanation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "title": { "type": "string", "minLength": 1 },
+          "prompt": { "type": "string", "minLength": 1 },
+          "distribution": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "weight"],
+              "properties": {
+                "label": { "type": "string", "minLength": 1 },
+                "weight": { "type": "number", "exclusiveMinimum": 0 },
+                "color": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }
+              }
+            }
+          },
+          "priorChartData": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "count"],
+              "properties": {
+                "label": { "type": "string", "minLength": 1 },
+                "count": { "type": "integer", "minimum": 0 }
+              }
+            }
+          },
+          "sampleBatchSize": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "maxBatches": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 20
+          },
+          "options": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "label", "detail"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]*$"
+                },
+                "label": { "type": "string", "minLength": 1 },
+                "detail": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "correctOptionId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "explanation": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "passingScore": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "learningGoal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "winMessage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "loseMessage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hintText": {
+      "type": "string",
+      "minLength": 1
+    },
+    "completionBadge": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pedagogy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cognitiveSkill", "learningGoal", "discussionPrompts"],
+      "properties": {
+        "cognitiveSkill": { "type": "string", "minLength": 1 },
+        "learningGoal": { "type": "string", "minLength": 1 },
+        "discussionPrompts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "id": "observatory-signal-decoder",
+  "engine": "sequence-lab",
+  "title": "Observatory Signal Decoder",
+  "ageRange": "10-14",
+  "skillTag": "Pattern & Number",
+  "accentColor": "#0891b2",
+  "description": "Decode 4 deep-space numeric transmissions (two-step linear, quadratic growth, modular clock wrap, and Fibonacci-offset sequence) by probing the receiver and predicting the missing signal values.",
+  "defaultSeed": 902,
+  "labTitle": "High-Altitude Radio Observatory",
+  "briefing": "Four rhythmic numeric channels are arriving from deep space. Probe the signal decoder to uncover each channel's mathematical law and predict the missing pulse readings.",
+  "learningGoal": "Investigate linear, quadratic, modular, and recursive Fibonacci functions using finite differences and strategic numerical probing.",
+  "winMessage": "All 4 deep-space channels decoded! Every mathematical transmission law has been verified.",
+  "hintText": "Check the first differences (and second differences!) between consecutive outputs. If values suddenly drop back down, look for a clock-wrap (modulo) cycle.",
+  "completionBadge": "Signal Cryptanalyst",
+  "stages": [
+    {
+      "id": "two-step-linear",
+      "title": "Carrier Wave Drift",
+      "prompt": "A steady carrier signal scales each pulse index and subtracts a fixed baseline.",
+      "ruleType": "linear",
+      "ruleParams": { "a": 3, "b": -2 },
+      "examples": [
+        { "input": 2, "output": 4 },
+        { "input": 5, "output": 13 },
+        { "input": 8, "output": 22 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 30,
+      "challenges": [
+        { "input": 4, "expectedOutput": 10 },
+        { "input": 11, "expectedOutput": 31 }
+      ],
+      "ruleExplanation": "Output = 3 × Input − 2. Each +1 increase in input raises the signal by +3."
+    },
+    {
+      "id": "quadratic-pulse",
+      "title": "Parabolic Dish Echo",
+      "prompt": "The echo intensity accelerates rapidly — compare each output to square numbers.",
+      "ruleType": "quadratic",
+      "ruleParams": { "a": 1, "b": 0, "c": 2 },
+      "examples": [
+        { "input": 1, "output": 3 },
+        { "input": 2, "output": 6 },
+        { "input": 3, "output": 11 },
+        { "input": 4, "output": 18 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 20,
+      "challenges": [
+        { "input": 5, "expectedOutput": 27 },
+        { "input": 7, "expectedOutput": 51 }
+      ],
+      "ruleExplanation": "Quadratic law: Output = n² + 2 (each square number shifted up by 2)."
+    },
+    {
+      "id": "modular-clock",
+      "title": "12-Hour Pulsar Wrap",
+      "prompt": "This pulsar steps forward by 5 each beat, wrapping cleanly around a 12-position dial.",
+      "ruleType": "modulo",
+      "ruleParams": { "a": 5, "b": 0, "m": 12, "offset": 0 },
+      "examples": [
+        { "input": 1, "output": 5 },
+        { "input": 2, "output": 10 },
+        { "input": 3, "output": 3 },
+        { "input": 4, "output": 8 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 24,
+      "challenges": [
+        { "input": 5, "expectedOutput": 1 },
+        { "input": 6, "expectedOutput": 6 }
+      ],
+      "ruleExplanation": "Modular arithmetic: Output = (5 × n) mod 12 — the remainder when 5n is divided by 12."
+    },
+    {
+      "id": "fibonacci-beacon",
+      "title": "Deep-Space Fibonacci Beacon",
+      "prompt": "A classic recursive sequence is hidden beneath a constant background noise offset.",
+      "ruleType": "fibonacci_offset",
+      "ruleParams": { "f1": 1, "f2": 1, "offset": 3 },
+      "examples": [
+        { "input": 1, "output": 4 },
+        { "input": 3, "output": 5 },
+        { "input": 4, "output": 6 },
+        { "input": 5, "output": 8 },
+        { "input": 6, "output": 11 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 1,
+      "probeMax": 15,
+      "challenges": [
+        { "input": 7, "expectedOutput": 16 },
+        { "input": 8, "expectedOutput": 24 }
+      ],
+      "ruleExplanation": "Shifted Fibonacci: Output = F(n) + 3, where F(1)=1, F(2)=1, F(3)=2, F(4)=3, F(5)=5, F(6)=8, F(7)=13, F(8)=21."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Algebraic modeling, finite differences, modular arithmetic, and recursive sequences",
+    "learningGoal": "Investigate linear, quadratic, modular, and recursive Fibonacci functions using finite differences and strategic numerical probing.",
+    "discussionPrompts": [
+      "How do second differences prove that the Parabolic Dish Echo is quadratic rather than linear?",
+      "In the 12-Hour Pulsar Wrap, after how many beats does the sequence return to 0?",
+      "How did subtracting the constant background offset reveal the Fibonacci sequence inside Channel 4?"
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "id": "alpine-weather-dispatch",
+  "engine": "probability-lab",
+  "title": "Alpine Weather Dispatch",
+  "ageRange": "10-14",
+  "skillTag": "Probability & Data",
+  "accentColor": "#2563eb",
+  "description": "Inspect barometric frequency charts and launch sample weather-balloon readings across 4 mountain passes to select the route with the highest expected safety.",
+  "defaultSeed": 1002,
+  "labTitle": "Cascade Mountain Weather Dispatch",
+  "briefing": "Supply caravans must cross four high mountain passes today. Launch deterministic weather-balloon batches to estimate storm risk and pick the safest dispatch strategy.",
+  "passingScore": 3,
+  "learningGoal": "Apply empirical frequency analysis, risk thresholds, and expected-value thinking to make calm, evidence-backed decisions under uncertainty.",
+  "winMessage": "All four dispatches safely routed! Your probability estimates kept every mountain caravan out of severe storms.",
+  "loseMessage": "A few weather calls were too risky for the observed odds. Launch more balloon batches to tighten your estimates and try again!",
+  "hintText": "Watch how the Clear vs. Squall vs. Whiteout percentages settle as you launch more balloon batches. Compare the observed risk directly against each option's safety rule.",
+  "completionBadge": "Alpine Forecaster",
+  "rounds": [
+    {
+      "id": "pine-saddle",
+      "title": "Pass 1: Pine Saddle",
+      "prompt": "A supply wagon needs at least 70% Clear-sky probability to cross without snow chains. Launch balloon readings to decide.",
+      "priorChartData": [
+        { "label": "Clear Sky", "count": 6 },
+        { "label": "Light Flurry", "count": 3 },
+        { "label": "Whiteout Gale", "count": 1 }
+      ],
+      "distribution": [
+        { "label": "Clear Sky", "weight": 78, "color": "#15803d" },
+        { "label": "Light Flurry", "weight": 17, "color": "#2563eb" },
+        { "label": "Whiteout Gale", "weight": 5, "color": "#b91c1c" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "dispatch-standard",
+          "label": "Dispatch Standard Caravan (No Chains)",
+          "detail": "Safe and fast when Clear Sky probability is 70% or higher."
+        },
+        {
+          "id": "require-chains",
+          "label": "Delay 3 Hours to Fit Heavy Chains",
+          "detail": "Needed only when Clear Sky drops below 60%."
+        },
+        {
+          "id": "close-pass",
+          "label": "Close Pine Saddle Completely",
+          "detail": "Reserved for passes with 30%+ Whiteout Gale risk."
+        }
+      ],
+      "correctOptionId": "dispatch-standard",
+      "explanation": "True weather odds: 78% Clear Sky, 17% Light Flurry, 5% Whiteout Gale. Although the small 10-reading prior looked like 60% Clear, larger balloon batches confirm Clear Sky is well above 70%."
+    },
+    {
+      "id": "iron-notch",
+      "title": "Pass 2: Iron Notch",
+      "prompt": "Iron Notch is notorious for sudden whiteouts. Close the pass if Whiteout Gale risk exceeds 25%; otherwise send escorted sleds.",
+      "distribution": [
+        { "label": "Clear Sky", "weight": 30, "color": "#15803d" },
+        { "label": "Light Flurry", "weight": 32, "color": "#2563eb" },
+        { "label": "Whiteout Gale", "weight": 38, "color": "#b91c1c" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "close-iron-notch",
+          "label": "Close Pass & Reroute to Valley Road",
+          "detail": "Required whenever Whiteout Gale probability exceeds 25%."
+        },
+        {
+          "id": "escorted-sleds",
+          "label": "Send Escorted Sleds Across",
+          "detail": "Safe only when Whiteout Gale risk is under 20%."
+        },
+        {
+          "id": "solo-courier",
+          "label": "Send Unescorted Ski Courier",
+          "detail": "Safe only when Clear Sky exceeds 65%."
+        }
+      ],
+      "correctOptionId": "close-iron-notch",
+      "explanation": "True weather odds: 38% Whiteout Gale, 32% Light Flurry, 30% Clear Sky. With nearly 2-in-5 odds of a severe whiteout (well past the 25% limit), closing Iron Notch is the safest decision."
+    },
+    {
+      "id": "glacier-col",
+      "title": "Pass 3: Glacier Col",
+      "prompt": "Compare expected delivery value: Direct Crossing succeeds in Clear or Light Flurry (100 pts) but fails in Whiteout (0 pts). Valley Detour always delivers 80 pts.",
+      "distribution": [
+        { "label": "Clear Sky", "weight": 45, "color": "#15803d" },
+        { "label": "Light Flurry", "weight": 45, "color": "#2563eb" },
+        { "label": "Whiteout Gale", "weight": 10, "color": "#b91c1c" }
+      ],
+      "sampleBatchSize": 25,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "direct-crossing",
+          "label": "Take Direct Crossing (Expected Value ~90 pts)",
+          "detail": "Higher expected score when Clear + Light Flurry combined exceed 80%."
+        },
+        {
+          "id": "valley-detour",
+          "label": "Take Guaranteed Valley Detour (80 pts)",
+          "detail": "Higher expected score when Whiteout Gale exceeds 20%."
+        }
+      ],
+      "correctOptionId": "direct-crossing",
+      "explanation": "True odds: 45% Clear + 45% Light Flurry = 90% success probability, giving an expected value of 0.90 × 100 = 90 points — higher than the 80-point Valley Detour."
+    },
+    {
+      "id": "raven-ridge",
+      "title": "Pass 4: Raven Ridge",
+      "prompt": "Medical supplies must arrive intact. Direct Ridge gives 100 pts if Clear or Flurry, 0 pts if Whiteout. Tunnel Route guarantees 75 pts. Sample to compare expected value!",
+      "distribution": [
+        { "label": "Clear Sky", "weight": 22, "color": "#15803d" },
+        { "label": "Light Flurry", "weight": 33, "color": "#2563eb" },
+        { "label": "Whiteout Gale", "weight": 45, "color": "#b91c1c" }
+      ],
+      "sampleBatchSize": 25,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "tunnel-route",
+          "label": "Use Protected Tunnel Route (Guaranteed 75 pts)",
+          "detail": "Beats Direct Ridge whenever Whiteout Gale exceeds 25%."
+        },
+        {
+          "id": "direct-ridge",
+          "label": "Attempt Direct Ridge (100 pts if no Whiteout)",
+          "detail": "Beats Tunnel Route only when Clear + Flurry exceed 75%."
+        }
+      ],
+      "correctOptionId": "tunnel-route",
+      "explanation": "True odds: 22% Clear + 33% Light Flurry = 55% safe probability (expected value = 55 points), while the 45% Whiteout risk makes the guaranteed 75-point Tunnel Route clearly superior."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Probability estimation, risk thresholds, and expected-value comparison",
+    "learningGoal": "Apply empirical frequency analysis, risk thresholds, and expected-value thinking to make calm, evidence-backed decisions under uncertainty.",
+    "discussionPrompts": [
+      "In Glacier Col and Raven Ridge, how did you combine Clear Sky and Light Flurry percentages to calculate expected value?",
+      "Why is a guaranteed 75-point route better than a 100-point route with 45% failure risk?",
+      "How does sampling more weather balloons reduce the chance of making a bad call from a lucky or unlucky streak?"
+    ]
+  }
+}

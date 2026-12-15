@@ -1,5 +1,5 @@
 {
-  "version": "1.5.0",
+  "version": "1.7.0",
   "engines": [
     {
       "id": "number-balance",
@@ -174,6 +174,58 @@
           "accentColor": "#be123c",
           "description": "Cross-reference 4 artifact provenance records against the Historical Timeline and Lab Material Notes to certify authentic pieces or pinpoint the specific anachronism.",
           "path": "scenarios/investigation-desk/museum-forgery-audit.json"
+        }
+      ]
+    },
+    {
+      "id": "sequence-lab",
+      "name": "Sequence Lab",
+      "accentColor": "#0891b2",
+      "description": "Function-machine discovery puzzles where you probe hidden numeric laws and predict missing outputs.",
+      "scenarios": [
+        {
+          "id": "clockwork-number-mill",
+          "title": "Clockwork Number Mill",
+          "ageRange": "7-11",
+          "skillTag": "Pattern & Number",
+          "accentColor": "#d97706",
+          "description": "Crack 4 gear-machine rules (linear offset, doubling + constant, triangular stacks, and alternating odd/even step) using probe numbers and output predictions.",
+          "path": "scenarios/sequence-lab/clockwork-number-mill.json"
+        },
+        {
+          "id": "observatory-signal-decoder",
+          "title": "Observatory Signal Decoder",
+          "ageRange": "10-14",
+          "skillTag": "Pattern & Number",
+          "accentColor": "#0891b2",
+          "description": "Decode 4 deep-space numeric transmissions (two-step linear, quadratic growth, modular clock wrap, and Fibonacci-offset sequence) by probing the receiver and predicting the missing signal values.",
+          "path": "scenarios/sequence-lab/observatory-signal-decoder.json"
+        }
+      ]
+    },
+    {
+      "id": "probability-lab",
+      "name": "Probability Lab",
+      "accentColor": "#0d9488",
+      "description": "Scientific sampling and frequency-analysis labs where you gather evidence and make calm, data-backed decisions.",
+      "scenarios": [
+        {
+          "id": "salmon-stream-survey",
+          "title": "Salmon Stream Survey",
+          "ageRange": "8-12",
+          "skillTag": "Probability & Data",
+          "accentColor": "#0d9488",
+          "description": "Draw sample net counts across 4 Pacific Northwest river pools to estimate species proportions, compare likelihoods, and choose the best conservation action.",
+          "path": "scenarios/probability-lab/salmon-stream-survey.json"
+        },
+        {
+          "id": "alpine-weather-dispatch",
+          "title": "Alpine Weather Dispatch",
+          "ageRange": "10-14",
+          "skillTag": "Probability & Data",
+          "accentColor": "#2563eb",
+          "description": "Inspect barometric frequency charts and launch sample weather-balloon readings across 4 mountain passes to select the route with the highest expected safety.",
+          "path": "scenarios/probability-lab/alpine-weather-dispatch.json"
         }
       ]
     }

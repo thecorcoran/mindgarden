@@ -1,0 +1,158 @@
+{
+  "id": "salmon-stream-survey",
+  "engine": "probability-lab",
+  "title": "Salmon Stream Survey",
+  "ageRange": "8-12",
+  "skillTag": "Probability & Data",
+  "accentColor": "#0d9488",
+  "description": "Draw sample net counts across 4 Pacific Northwest river pools to estimate species proportions, compare likelihoods, and choose the best conservation action.",
+  "defaultSeed": 1001,
+  "labTitle": "Cedar River Biologist Station",
+  "briefing": "Survey four pools along the Cedar River by drawing safe catch-and-release net batches. Use the observed proportions to decide which conservation action fits each pool best.",
+  "passingScore": 3,
+  "learningGoal": "Build intuition for random sampling, relative frequency, and why larger sample sizes give more reliable estimates of an unknown population.",
+  "winMessage": "River survey certified! Your sampling estimates guided the conservation team to protect every spawning pool.",
+  "loseMessage": "Some pool estimates were off the mark — try drawing more sample batches before making your recommendation!",
+  "hintText": "A single small sample can look noisy! Draw 2 or 3 sample batches to see which species percentage stabilizes before choosing your conservation action.",
+  "completionBadge": "River Ecologist",
+  "rounds": [
+    {
+      "id": "alder-bend",
+      "title": "Pool 1: Alder Bend",
+      "prompt": "Draw sample net batches to estimate which salmon species makes up the majority of Alder Bend so we can set the right gravel bed depth.",
+      "distribution": [
+        { "label": "Coho Fry", "weight": 62, "color": "#0d9488" },
+        { "label": "Chinook Fry", "weight": 26, "color": "#2563eb" },
+        { "label": "Cutthroat Trout", "weight": 12, "color": "#d97706" }
+      ],
+      "sampleBatchSize": 15,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "coho-gravel",
+          "label": "Restore Side-Channel Coho Habitat",
+          "detail": "Best when Coho Fry make up more than half of the pool."
+        },
+        {
+          "id": "chinook-deep",
+          "label": "Deepen Mainstem Chinook Riffles",
+          "detail": "Best when Chinook Fry are the dominant species."
+        },
+        {
+          "id": "trout-shade",
+          "label": "Add Headwater Trout Shade Logs",
+          "detail": "Best when Cutthroat Trout outnumber both salmon species."
+        }
+      ],
+      "correctOptionId": "coho-gravel",
+      "explanation": "True population: 62% Coho Fry, 26% Chinook Fry, 12% Cutthroat Trout. Drawing 2–4 net batches reliably shows Coho well above 50%, making side-channel Coho restoration the best match."
+    },
+    {
+      "id": "mossy-weir",
+      "title": "Pool 2: Mossy Weir",
+      "prompt": "We need to know if native Chinook are scarce (under 20%) here. Sample the pool and decide whether an emergency fish ladder is warranted.",
+      "distribution": [
+        { "label": "Native Chinook", "weight": 12, "color": "#2563eb" },
+        { "label": "Pink Salmon", "weight": 54, "color": "#0d9488" },
+        { "label": "Resident Dace", "weight": 34, "color": "#d97706" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "install-ladder",
+          "label": "Install Emergency Chinook Fish Ladder",
+          "detail": "Triggered when Native Chinook make up less than 20% of observed fish."
+        },
+        {
+          "id": "monitor-only",
+          "label": "Standard Seasonal Monitoring Only",
+          "detail": "Appropriate when Native Chinook are healthy (30% or more)."
+        },
+        {
+          "id": "clear-pink-weir",
+          "label": "Restrict Pink Salmon Passage",
+          "detail": "Used only if Pink Salmon exceed 80% of the pool."
+        }
+      ],
+      "correctOptionId": "install-ladder",
+      "explanation": "True population: 12% Native Chinook, 54% Pink Salmon, 34% Resident Dace. Because Chinook sit well below the 20% threshold, installing the emergency fish ladder is the right call."
+    },
+    {
+      "id": "granite-chute",
+      "title": "Pool 3: Granite Chute",
+      "prompt": "Last week's tiny 5-fish check showed mostly Chum. Draw fresh batches to see whether Chum or Sockeye actually dominate Granite Chute.",
+      "priorChartData": [
+        { "label": "Chum Salmon", "count": 4 },
+        { "label": "Sockeye Salmon", "count": 1 },
+        { "label": "Steelhead", "count": 0 }
+      ],
+      "distribution": [
+        { "label": "Chum Salmon", "weight": 25, "color": "#d97706" },
+        { "label": "Sockeye Salmon", "weight": 60, "color": "#2563eb" },
+        { "label": "Steelhead", "weight": 15, "color": "#7c3aed" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "protect-sockeye",
+          "label": "Open Cool Lake-Access Channel for Sockeye",
+          "detail": "Best when Sockeye are clearly the most abundant species."
+        },
+        {
+          "id": "protect-chum",
+          "label": "Build Lower-Estuary Spawning Beds for Chum",
+          "detail": "Best when Chum remain the majority species."
+        },
+        {
+          "id": "protect-steelhead",
+          "label": "Prioritize High-Flow Steelhead Rapids",
+          "detail": "Best when Steelhead make up at least 40% of the count."
+        }
+      ],
+      "correctOptionId": "protect-sockeye",
+      "explanation": "Small samples can mislead! Even though the initial 5-fish check had 4 Chum, the true pool is 60% Sockeye, 25% Chum, and 15% Steelhead — revealed clearly once you add larger sample batches."
+    },
+    {
+      "id": "estuary-delta",
+      "title": "Pool 4: Estuary Delta",
+      "prompt": "Check whether the three species are roughly balanced (each around 30–35%) or whether one invasive species has taken over.",
+      "distribution": [
+        { "label": "Coho Smolts", "weight": 34, "color": "#0d9488" },
+        { "label": "Chinook Smolts", "weight": 33, "color": "#2563eb" },
+        { "label": "Chum Smolts", "weight": 33, "color": "#d97706" }
+      ],
+      "sampleBatchSize": 25,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "balanced-preserve",
+          "label": "Designate as Multi-Species Protected Reserve",
+          "detail": "Best when all three native smolt groups share roughly equal proportions (~33% each)."
+        },
+        {
+          "id": "single-coho",
+          "label": "Manage Exclusively for Coho Smolts",
+          "detail": "Best when Coho exceed 60% of the delta."
+        },
+        {
+          "id": "single-chum",
+          "label": "Manage Exclusively for Chum Smolts",
+          "detail": "Best when Chum exceed 60% of the delta."
+        }
+      ],
+      "correctOptionId": "balanced-preserve",
+      "explanation": "True population: 34% Coho, 33% Chinook, 33% Chum — a nearly uniform three-way balance. As sample size grows, all three bars converge toward one-third, confirming a Multi-Species Protected Reserve."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Empirical probability, sample-size reliability, and avoiding small-sample bias",
+    "learningGoal": "Build intuition for random sampling, relative frequency, and why larger sample sizes give more reliable estimates of an unknown population.",
+    "discussionPrompts": [
+      "In Pool 3 (Granite Chute), why did the first 5-fish count point to the wrong species?",
+      "How did the bar chart percentages change between your first batch and your fourth batch?",
+      "Why do real wildlife biologists take repeated random samples instead of relying on a single net?"
+    ]
+  }
+}

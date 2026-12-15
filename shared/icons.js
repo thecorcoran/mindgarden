@@ -67,6 +67,20 @@ const ENGINE_ICONS = {
     <path d="M7 12.5h3.5" />
     <circle cx="14.5" cy="14.5" r="3" fill="currentColor" fill-opacity="0.2" />
     <path d="M16.8 16.8L20 20" />
+  </svg>`,
+
+  'sequence-lab': `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 16c2.5 0 3.2-8 6-8s3.5 8 6 8 3.2-6 6-6" />
+    <circle cx="9" cy="8" r="2" fill="currentColor" fill-opacity="0.25" />
+    <circle cx="15" cy="16" r="2" fill="currentColor" fill-opacity="0.25" />
+    <circle cx="21" cy="10" r="1.8" fill="currentColor" />
+  </svg>`,
+
+  'probability-lab': `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M4 20h16" />
+    <rect x="5" y="12" width="3.5" height="8" rx="0.8" fill="currentColor" fill-opacity="0.2" />
+    <rect x="10.25" y="5.5" width="3.5" height="14.5" rx="0.8" fill="currentColor" fill-opacity="0.35" />
+    <rect x="15.5" y="9.5" width="3.5" height="10.5" rx="0.8" fill="currentColor" fill-opacity="0.2" />
   </svg>`
 };
 
@@ -82,7 +96,9 @@ const DEFAULT_ENGINE_ACCENTS = {
   'flow-network': '#0284c7',
   'logic-grid': '#7c3aed',
   'grid-tactics': '#ea580c',
-  'investigation-desk': '#b45309'
+  'investigation-desk': '#b45309',
+  'sequence-lab': '#0891b2',
+  'probability-lab': '#0d9488'
 };
 
 /**
