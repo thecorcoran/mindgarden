@@ -3,7 +3,7 @@
   "engine": "card-policy",
   "title": "1846 Homestead Steward",
   "ageRange": "9-14",
-  "skillTag": "Resource Trade-offs",
+  "skillTag": "Systems & Civics",
   "learningGoal": "Practice balancing four interdependent resources across a full frontier year without letting any single meter collapse or overheat.",
   "description": "Guide a frontier homestead through 12 seasonal decisions in 1846. Balance Food, Timber, Morale, and Treasury so the settlement thrives by next spring.",
   "defaultSeed": 1846,

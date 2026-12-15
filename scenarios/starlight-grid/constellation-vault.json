@@ -3,7 +3,7 @@
   "engine": "starlight-grid",
   "title": "Constellation Vault",
   "ageRange": "10-14",
-  "skillTag": "Parity & Inverse Logic",
+  "skillTag": "Spatial Logic",
   "description": "Restore all 16 stars in the 4×4 vault. Each tap flips the star and its diagonal (×) neighbors.",
   "defaultSeed": 404,
   "rows": 4,

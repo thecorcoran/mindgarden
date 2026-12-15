@@ -48,13 +48,36 @@
       <div class="filter-group" id="skill-filters" role="group" aria-label="Filter by cognitive skill">
         <button type="button" class="btn btn--primary btn--sm" data-skill="all">All Skills</button>
       </div>
-      <div class="filter-group">
-        <label for="age-filter" class="debug-label">Age</label>
-        <select id="age-filter" class="debug-input" aria-label="Filter by age range">
-          <option value="all">All Ages (7–14)</option>
-          <option value="7-10">Ages 7–10</option>
-          <option value="9-14">Ages 9–14</option>
-        </select>
+
+      <div class="filter-toolbar">
+        <div class="filter-controls">
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search games, skills, or themes..."
+            aria-label="Search games, skills, or themes"
+            autocomplete="off"
+          />
+
+          <label class="filter-field" for="engine-filter">
+            <span class="debug-label">Engine</span>
+            <select id="engine-filter" class="filter-select" aria-label="Filter by game engine">
+              <option value="all">All Engines</option>
+            </select>
+          </label>
+
+          <label class="filter-field" for="age-filter">
+            <span class="debug-label">Age</span>
+            <select id="age-filter" class="filter-select" aria-label="Filter by age range">
+              <option value="all">All Ages (7–14)</option>
+              <option value="7-10">Ages 7–10</option>
+              <option value="9-14">Ages 9–14</option>
+            </select>
+          </label>
+        </div>
+
+        <span class="catalog-count" id="catalog-count" aria-live="polite">Showing 0 of 0 games</span>
       </div>
     </section>
 
@@ -69,17 +92,25 @@
       getThemePreference,
       setThemePreference
     } from './shared/storage.js';
+    import { getEngineIcon, getEngineAccent } from './shared/icons.js';
+    import { CANONICAL_SKILL_TAGS } from './shared/skills.js';
 
     const gridEl = document.getElementById('catalog-grid');
     const statusEl = document.getElementById('catalog-status');
     const skillFiltersEl = document.getElementById('skill-filters');
+    const engineFilterEl = document.getElementById('engine-filter');
     const ageFilterEl = document.getElementById('age-filter');
+    const searchInputEl = document.getElementById('search-input');
+    const catalogCountEl = document.getElementById('catalog-count');
     const progressSummaryEl = document.getElementById('progress-summary');
     const themeToggleBtn = document.getElementById('theme-toggle');
 
     let allItems = [];
+    let allEngines = [];
     let selectedSkill = 'all';
+    let selectedEngine = 'all';
     let selectedAge = 'all';
+    let searchQuery = '';
 
     function initTheme() {
       const saved = getThemePreference();
@@ -118,8 +149,38 @@
       return sMin <= fMax && fMin <= sMax;
     }
 
-    function renderFilters(items) {
-      const skills = Array.from(new Set(items.map((item) => item.skillTag))).sort();
+    function matchesSearch(item, query) {
+      if (!query) return true;
+      const needle = query.toLowerCase();
+      const haystack = `${item.title} ${item.description} ${item.engineName} ${item.skillTag}`.toLowerCase();
+      return haystack.includes(needle);
+    }
+
+    function clearAllFilters() {
+      selectedSkill = 'all';
+      selectedEngine = 'all';
+      selectedAge = 'all';
+      searchQuery = '';
+      engineFilterEl.value = 'all';
+      ageFilterEl.value = 'all';
+      searchInputEl.value = '';
+      renderSkillFilters(allItems);
+      renderCatalog();
+    }
+
+    function renderEngineOptions(engines) {
+      engineFilterEl.innerHTML = '<option value="all">All Engines</option>';
+      for (const engine of engines) {
+        const opt = document.createElement('option');
+        opt.value = engine.id;
+        opt.textContent = engine.name;
+        engineFilterEl.appendChild(opt);
+      }
+    }
+
+    function renderSkillFilters(items) {
+      const presentSkills = new Set(items.map((item) => item.skillTag));
+      const orderedSkills = CANONICAL_SKILL_TAGS.filter((tag) => presentSkills.has(tag));
       skillFiltersEl.innerHTML = '';
 
       const allBtn = document.createElement('button');
@@ -129,7 +190,7 @@
       allBtn.dataset.skill = 'all';
       skillFiltersEl.appendChild(allBtn);
 
-      for (const skill of skills) {
+      for (const skill of orderedSkills) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `btn btn--sm ${selectedSkill === skill ? 'btn--primary' : 'btn--secondary'}`;
@@ -143,15 +204,27 @@
       const progress = getAllProgress();
       const filtered = allItems.filter((item) => {
         const skillOk = selectedSkill === 'all' || item.skillTag === selectedSkill;
+        const engineOk = selectedEngine === 'all' || item.engineId === selectedEngine;
         const ageOk = ageOverlaps(item.ageRange, selectedAge);
-        return skillOk && ageOk;
+        const searchOk = matchesSearch(item, searchQuery);
+        return skillOk && engineOk && ageOk && searchOk;
       });
 
       progressSummaryEl.textContent = `${getCompletedCount()} / ${allItems.length} Solved`;
+      catalogCountEl.textContent = `Showing ${filtered.length} of ${allItems.length} ${allItems.length === 1 ? 'game' : 'games'}`;
       gridEl.innerHTML = '';
 
       if (filtered.length === 0) {
-        statusEl.innerHTML = `<p class="puzzle-intro">No games match the current filter.</p>`;
+        statusEl.innerHTML = `
+          <div class="empty-state">
+            <p><strong>No games match your current filters.</strong></p>
+            <p>Try broadening your search or resetting the skill, engine, and age filters.</p>
+            <button type="button" class="btn btn--secondary btn--sm" id="clear-filters-btn">
+              Clear Filters
+            </button>
+          </div>
+        `;
+        document.getElementById('clear-filters-btn')?.addEventListener('click', clearAllFilters);
         return;
       }
 
@@ -161,21 +234,34 @@
         const entry = progress[`${item.engineId}:${item.scenarioId}`];
         const isCompleted = Boolean(entry && entry.completed);
         const launchUrl = `play.html?engine=${encodeURIComponent(item.engineId)}&scenario=${encodeURIComponent(item.scenarioId)}`;
+        const accentColor = getEngineAccent(item.engineId, item.accentColor);
+        const iconSvg = getEngineIcon(item.engineId);
 
         const card = document.createElement('article');
         card.className = 'game-card';
+        card.style.setProperty('--card-accent', accentColor);
         card.innerHTML = `
-          <div>
+          <div class="game-card__body">
             <div class="game-card__meta">
-              <span class="pill pill--accent">${item.skillTag}</span>
+              <span class="pill pill--accent" title="${item.skillTag}">${item.skillTag}</span>
               <span class="pill">Ages ${item.ageRange}</span>
-              ${isCompleted ? `<span class="pill pill--success">★ ${entry.badge || 'Solved'}</span>` : ''}
             </div>
-            <h3 class="game-card__title">${item.title}</h3>
+
+            <div class="game-card__heading">
+              <div class="engine-icon-badge" aria-hidden="true">${iconSvg}</div>
+              <div class="game-card__title-wrap">
+                <h3 class="game-card__title">${item.title}</h3>
+              </div>
+            </div>
+
             <p class="game-card__desc">${item.description || item.engineName}</p>
           </div>
+
           <div class="game-card__footer">
-            <span class="pill">${item.engineName}</span>
+            <div class="game-card__footer-badges">
+              <span class="pill">${item.engineName}</span>
+              ${isCompleted ? `<span class="pill pill--success">★ ${entry.badge || 'Solved'}</span>` : ''}
+            </div>
             <a class="btn btn--primary btn--sm" href="${launchUrl}">
               ${isCompleted ? 'Play Again' : 'Play'}
             </a>
@@ -189,12 +275,22 @@
       const btn = event.target.closest('button[data-skill]');
       if (!btn) return;
       selectedSkill = btn.dataset.skill;
-      renderFilters(allItems);
+      renderSkillFilters(allItems);
+      renderCatalog();
+    });
+
+    engineFilterEl.addEventListener('change', () => {
+      selectedEngine = engineFilterEl.value;
       renderCatalog();
     });
 
     ageFilterEl.addEventListener('change', () => {
       selectedAge = ageFilterEl.value;
+      renderCatalog();
+    });
+
+    searchInputEl.addEventListener('input', () => {
+      searchQuery = searchInputEl.value.trim();
       renderCatalog();
     });
 
@@ -206,12 +302,15 @@
         }
         const manifest = await response.json();
         allItems = [];
+        allEngines = [];
 
         for (const engine of manifest.engines || []) {
+          allEngines.push({ id: engine.id, name: engine.name });
           for (const scenario of engine.scenarios || []) {
             allItems.push({
               engineId: engine.id,
               engineName: engine.name,
+              accentColor: scenario.accentColor || engine.accentColor || null,
               scenarioId: scenario.id,
               title: scenario.title,
               ageRange: scenario.ageRange,
@@ -222,14 +321,15 @@
           }
         }
 
-        renderFilters(allItems);
+        renderEngineOptions(allEngines);
+        renderSkillFilters(allItems);
         renderCatalog();
       } catch (err) {
         statusEl.innerHTML = `
           <div class="status-banner status-banner--lost">
             <div>
               <strong>Could not load the game catalog.</strong>
-              <div>Serve this folder over HTTP (for example, <code>npx serve .</code> or <code>python3 -m http.server</code>) so ES Modules and JSON files can load.</div>
+              <div>Serve this folder over HTTP (for example, <code>python3 -m http.server 8000</code>) so ES Modules and JSON files can load.</div>
               <div class="error-details" style="margin-top: 0.5rem;">${String(err.message || err)}</div>
             </div>
           </div>

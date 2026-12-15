@@ -3,7 +3,7 @@
   "engine": "starlight-grid",
   "title": "Firefly Garden",
   "ageRange": "7-10",
-  "skillTag": "Spatial Symmetry",
+  "skillTag": "Spatial Logic",
   "description": "Light up every lantern in the 3×3 garden. Each tap flips that lantern and its + neighbors.",
   "defaultSeed": 303,
   "rows": 3,

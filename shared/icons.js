@@ -1,0 +1,66 @@
+/**
+ * Lightweight 24x24 inline SVG icons and default accent colors per engine.
+ * All icons use `currentColor` so they adapt cleanly to light and dark modes.
+ */
+
+const ENGINE_ICONS = {
+  'number-balance': `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M12 4v16" />
+    <path d="M8 20h8" />
+    <path d="M4 7h16" />
+    <path d="M6 7l-2.5 5.5a3 3 0 0 0 5 0L6 7z" />
+    <path d="M18 7l-2.5 5.5a3 3 0 0 0 5 0L18 7z" />
+  </svg>`,
+
+  'starlight-grid': `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="3.5" y="3.5" width="4.5" height="4.5" rx="1" fill="currentColor" fill-opacity="0.25" />
+    <rect x="9.75" y="3.5" width="4.5" height="4.5" rx="1" />
+    <rect x="16" y="3.5" width="4.5" height="4.5" rx="1" fill="currentColor" fill-opacity="0.25" />
+    <rect x="3.5" y="9.75" width="4.5" height="4.5" rx="1" />
+    <rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1" fill="currentColor" fill-opacity="0.45" />
+    <rect x="16" y="9.75" width="4.5" height="4.5" rx="1" />
+    <rect x="3.5" y="16" width="4.5" height="4.5" rx="1" fill="currentColor" fill-opacity="0.25" />
+    <rect x="9.75" y="16" width="4.5" height="4.5" rx="1" />
+    <rect x="16" y="16" width="4.5" height="4.5" rx="1" fill="currentColor" fill-opacity="0.25" />
+  </svg>`,
+
+  'card-policy': `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="7" y="3.5" width="13" height="15" rx="2.2" />
+    <path d="M4.5 7.5H4a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 4 20.5h9.5A1.5 1.5 0 0 0 15 19v-.5" />
+    <path d="M10.5 8.5h6" />
+    <path d="M10.5 12h4" />
+  </svg>`
+};
+
+const FALLBACK_ICON = `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <polygon points="12 3 20 7.5 20 16.5 12 21 4 16.5 4 7.5 12 3" />
+  <circle cx="12" cy="12" r="2.5" fill="currentColor" fill-opacity="0.3" />
+</svg>`;
+
+const DEFAULT_ENGINE_ACCENTS = {
+  'number-balance': '#2563eb',
+  'starlight-grid': '#d97706',
+  'card-policy': '#0f766e'
+};
+
+/**
+ * Returns a crisp 24x24 inline SVG string for the given engineId.
+ * @param {string} engineId
+ * @returns {string}
+ */
+export function getEngineIcon(engineId) {
+  return ENGINE_ICONS[engineId] || FALLBACK_ICON;
+}
+
+/**
+ * Returns a valid CSS hex accent color for the engine, honoring an optional override.
+ * @param {string} engineId
+ * @param {string} [overrideColor]
+ * @returns {string}
+ */
+export function getEngineAccent(engineId, overrideColor) {
+  if (typeof overrideColor === 'string' && /^#[0-9a-fA-F]{6}$/.test(overrideColor.trim())) {
+    return overrideColor.trim();
+  }
+  return DEFAULT_ENGINE_ACCENTS[engineId] || '#6366f1';
+}

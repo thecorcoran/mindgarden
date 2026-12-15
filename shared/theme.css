@@ -263,6 +263,8 @@ select:focus-visible {
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
   background: var(--surface-muted);
   color: var(--text-muted);
 }
@@ -308,12 +310,61 @@ select:focus-visible {
 }
 
 .filters-bar {
+  display: grid;
+  gap: 0.85rem;
+  margin: 1.25rem 0;
+}
+
+.filter-toolbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
-  margin: 1.25rem 0;
+}
+
+.filter-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.filter-field {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.search-input {
+  min-height: 38px;
+  padding: 0.35rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  min-width: min(260px, 100%);
+  flex: 1 1 220px;
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+}
+
+.filter-select {
+  min-height: 38px;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.catalog-count {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  white-space: nowrap;
 }
 
 .filter-group {
@@ -323,17 +374,35 @@ select:focus-visible {
   flex-wrap: wrap;
 }
 
+.empty-state {
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-md);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.empty-state p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 1.25rem;
+  align-items: stretch;
   padding-bottom: 3rem;
 }
 
 .game-card {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  height: 100%;
   gap: 1rem;
   background: var(--surface);
   border: 1px solid var(--border);
@@ -349,16 +418,64 @@ select:focus-visible {
   box-shadow: var(--shadow-md);
 }
 
+.game-card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
 .game-card__meta {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 0.45rem;
-  flex-wrap: wrap;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+
+.game-card__meta .pill--accent {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex-shrink: 1;
+}
+
+.game-card__heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+  margin-bottom: 0.45rem;
+}
+
+.engine-icon-badge {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  color: var(--card-accent, var(--accent));
+  background: color-mix(in srgb, var(--card-accent, var(--accent)) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--card-accent, var(--accent)) 28%, transparent);
+}
+
+.engine-icon-badge svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.game-card__title-wrap {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
 .game-card__title {
-  margin: 0.4rem 0 0.35rem;
-  font-size: 1.15rem;
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.3;
 }
 
 .game-card__desc {
@@ -372,8 +489,17 @@ select:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding-top: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
   border-top: 1px solid var(--border);
+}
+
+.game-card__footer-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-width: 0;
+  flex-wrap: wrap;
 }
 
 /* Game Shell (play.html) */

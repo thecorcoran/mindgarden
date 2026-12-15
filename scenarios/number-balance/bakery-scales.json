@@ -3,7 +3,7 @@
   "engine": "number-balance",
   "title": "Bakery Scales",
   "ageRange": "7-10",
-  "skillTag": "Algebraic Equivalence",
+  "skillTag": "Algebraic Thinking",
   "description": "Balance a 15-unit loaf of sourdough by combining weights on the right pan.",
   "defaultSeed": 101,
   "fixedLeftWeights": [15],

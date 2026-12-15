@@ -2,10 +2,13 @@ import { readFile, readdir, access } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv from 'ajv';
+import { CANONICAL_SKILL_TAGS } from '../shared/skills.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
+const ALLOWED_SKILL_SET = new Set(CANONICAL_SKILL_TAGS);
+const ALLOWED_SKILLS_TEXT = CANONICAL_SKILL_TAGS.map((t) => `"${t}"`).join(', ');
 
 async function exists(filePath) {
   try {
@@ -19,6 +22,14 @@ async function exists(filePath) {
 async function readJson(filePath) {
   const raw = await readFile(filePath, 'utf8');
   return JSON.parse(raw);
+}
+
+function hasCanonicalSkillEnum(schema) {
+  const enumValues = schema?.properties?.skillTag?.enum;
+  if (!Array.isArray(enumValues) || enumValues.length !== CANONICAL_SKILL_TAGS.length) {
+    return false;
+  }
+  return CANONICAL_SKILL_TAGS.every((tag) => enumValues.includes(tag));
 }
 
 async function main() {
@@ -66,6 +77,11 @@ async function main() {
     let validate;
     try {
       const schema = await readJson(schemaPath);
+      if (!hasCanonicalSkillEnum(schema)) {
+        errors.push(
+          `Engine "${engineId}" schema.json must enforce the canonical skillTag enum. Allowed skillTag values: [${ALLOWED_SKILLS_TEXT}]`
+        );
+      }
       validate = ajv.compile(schema);
     } catch (err) {
       errors.push(`Engine "${engineId}" has invalid schema.json: ${err.message}`);
@@ -82,6 +98,12 @@ async function main() {
         if (typeof entry[field] !== 'string' || entry[field].trim().length === 0) {
           errors.push(`Manifest entry in "${engineId}" is missing required string field "${field}".`);
         }
+      }
+
+      if (entry.skillTag && !ALLOWED_SKILL_SET.has(entry.skillTag)) {
+        errors.push(
+          `Invalid skillTag "${entry.skillTag}" in manifest.json for "${engineId}/${entry.id}". Allowed skillTag values: [${ALLOWED_SKILLS_TEXT}]`
+        );
       }
 
       if (!entry.path) continue;
@@ -101,6 +123,12 @@ async function main() {
         continue;
       }
 
+      if (!ALLOWED_SKILL_SET.has(scenarioData.skillTag)) {
+        errors.push(
+          `Invalid skillTag "${scenarioData.skillTag}" in ${entry.path}. Allowed skillTag values: [${ALLOWED_SKILLS_TEXT}]`
+        );
+      }
+
       const valid = validate(scenarioData);
       if (!valid) {
         const details = ajv.errorsText(validate.errors, { separator: '; ' });
@@ -114,6 +142,11 @@ async function main() {
       }
       if (scenarioData.engine !== engineId) {
         errors.push(`Engine mismatch in ${entry.path}: manifest has "${engineId}", file has "${scenarioData.engine}".`);
+      }
+      if (scenarioData.skillTag !== entry.skillTag) {
+        errors.push(
+          `skillTag mismatch in ${entry.path}: manifest has "${entry.skillTag}", file has "${scenarioData.skillTag}".`
+        );
       }
     }
 
@@ -140,7 +173,7 @@ async function main() {
   }
 
   console.log(
-    `[validate] PASS — ${manifest.engines.length} engine(s) and ${validatedScenarios} scenario(s) verified with zero errors.`
+    `[validate] PASS — ${manifest.engines.length} engine(s), ${validatedScenarios} scenario(s), and ${CANONICAL_SKILL_TAGS.length} canonical skillTag rules verified with zero errors.`
   );
 }
 

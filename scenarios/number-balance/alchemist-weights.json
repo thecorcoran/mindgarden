@@ -3,7 +3,7 @@
   "engine": "number-balance",
   "title": "Alchemist's Counterweight",
   "ageRange": "9-14",
-  "skillTag": "Algebraic Equivalence",
+  "skillTag": "Algebraic Thinking",
   "description": "No combination on the right pan alone equals 11. Place weights on BOTH pans to discover a counterweight equation.",
   "defaultSeed": 202,
   "fixedLeftWeights": [11],

@@ -38,7 +38,20 @@
     },
     "skillTag": {
       "type": "string",
-      "minLength": 1
+      "enum": [
+        "Algebraic Thinking",
+        "Spatial Logic",
+        "Systems & Civics",
+        "Deduction & Logic",
+        "Physics & Engineering",
+        "Probability & Data",
+        "Pattern & Number",
+        "Reading & Evidence"
+      ]
+    },
+    "accentColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
     },
     "learningGoal": {
       "type": "string",
