@@ -1,0 +1,23 @@
+{
+  "id": "hot-air-ballast",
+  "engine": "number-balance",
+  "title": "Hot Air Balloon Ballast",
+  "ageRange": "7-10",
+  "skillTag": "Algebraic Thinking",
+  "accentColor": "#ea580c",
+  "description": "Balance sandbags and brass altitude weights on the gondola scale to match 13 + 6 units for neutral buoyancy.",
+  "defaultSeed": 2501,
+  "fixedLeftWeights": [13, 6],
+  "availableWeights": [2, 4, 5, 7, 8, 11],
+  "allowLeftPan": false,
+  "hintText": "Add the two lift weights on the left pan first (13 + 6 = 19), then combine ballast sandbags on the right pan to equal 19.",
+  "completionBadge": "Balloon Pilot",
+  "pedagogy": {
+    "cognitiveSkill": "Additive Decomposition & Buoyancy Equilibrium",
+    "learningGoal": "Strengthens mental addition and flexible number composition by finding multiple sandbag combinations that equal 19.",
+    "discussionPrompts": [
+      "Can you balance 19 using just two sandbags (11 + 8) and also using three sandbags (7 + 8 + 4)?",
+      "Why do real hot air balloon pilots carry small sandbags to fine-tune their altitude?"
+    ]
+  }
+}

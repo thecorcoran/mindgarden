@@ -1,0 +1,93 @@
+{
+  "id": "canyon-mail-rider",
+  "engine": "grid-tactics",
+  "mode": "route",
+  "title": "Canyon Post Rider",
+  "ageRange": "8-12",
+  "skillTag": "Spatial Logic",
+  "accentColor": "#c2410c",
+  "description": "Guide a canyon courier across flat trails (cost 1) and steep switchbacks (cost 2) to collect 3 saddlebags and reach the outpost.",
+  "defaultSeed": 2506,
+  "width": 7,
+  "height": 7,
+  "startPos": { "x": 0, "y": 0 },
+  "energyBudget": 18,
+  "learningGoal": "Plan efficient multi-stop courier routes across weighted canyon terrain while conserving stamina.",
+  "winMessage": "Outpost reached! All 3 saddlebags arrived right on schedule with stamina to spare.",
+  "loseMessage": "The courier ran out of trail stamina before reaching the outpost. Use Undo to stay on the smooth canyon floor!",
+  "hintText": "Follow the smooth canyon floor (cost 1): head east to Bag 1 (2,1), continue east to Bag 2 (5,1), drop south to Bag 3 (4,4), then ride south-east to the Outpost (6,6).",
+  "completionBadge": "Canyon Courier",
+  "tiles": [
+    [
+      { "terrain": "plain", "label": "Post" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "wall" },
+      { "terrain": "plain" },
+      { "terrain": "wall" }
+    ],
+    [
+      { "terrain": "rough" },
+      { "terrain": "wall" },
+      { "terrain": "sample", "label": "Bag 1" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "sample", "label": "Bag 2" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "wall" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "wall" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "wall" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "wall" },
+      { "terrain": "plain" },
+      { "terrain": "sample", "label": "Bag 3" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "wall" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "wall" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "goal", "label": "Outpost" }
+    ]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Spatial Pathfinding, Multi-Stop Ordering & Stamina Budgeting",
+    "learningGoal": "Plan efficient multi-stop courier routes across weighted canyon terrain while conserving stamina.",
+    "discussionPrompts": [
+      "How did avoiding steep switchbacks (cost 2) leave you with extra energy at the outpost?",
+      "Which order of the three saddlebags gave the shortest total ride?"
+    ]
+  }
+}

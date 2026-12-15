@@ -1,5 +1,5 @@
 {
-  "version": "2.3.0",
+  "version": "3.0.0",
   "engines": [
     {
       "id": "number-balance",
@@ -58,6 +58,42 @@
           "accentColor": "#b45309",
           "description": "Balance saffron and cardamom packets (16 + 11 units) with brass merchant weights across both scale pans.",
           "path": "scenarios/number-balance/silk-road-spice-scales.json"
+        },
+        {
+          "id": "hot-air-ballast",
+          "title": "Hot Air Balloon Ballast",
+          "ageRange": "7-10",
+          "skillTag": "Algebraic Thinking",
+          "accentColor": "#ea580c",
+          "description": "Balance sandbags and brass altitude weights on the gondola scale to match 13 + 6 units for neutral buoyancy.",
+          "path": "scenarios/number-balance/hot-air-ballast.json"
+        },
+        {
+          "id": "geology-mineral-scales",
+          "title": "Mineral Density Scales",
+          "ageRange": "9-14",
+          "skillTag": "Algebraic Thinking",
+          "accentColor": "#4f46e5",
+          "description": "Place quartz, pyrite, and copper reference weights across both scale pans to balance a 22-unit geode specimen.",
+          "path": "scenarios/number-balance/geology-mineral-scales.json"
+        },
+        {
+          "id": "harbor-crane-counterweight",
+          "title": "Harbor Crane Counterweight",
+          "ageRange": "8-12",
+          "skillTag": "Algebraic Thinking",
+          "accentColor": "#0369a1",
+          "description": "Balance stone blocks (15 + 10 units) and iron counterweights on the shipyard lever scale to hoist cargo safely.",
+          "path": "scenarios/number-balance/harbor-crane-counterweight.json"
+        },
+        {
+          "id": "clocktower-pendulum-weights",
+          "title": "Clocktower Pendulum Weights",
+          "ageRange": "10-14",
+          "skillTag": "Algebraic Thinking",
+          "accentColor": "#92400e",
+          "description": "Solve precision two-pan counterweight equations using brass and lead weights to calibrate a cathedral clock pendulum (19 + 14 units).",
+          "path": "scenarios/number-balance/clocktower-pendulum-weights.json"
         }
       ]
     },
@@ -118,6 +154,42 @@
           "accentColor": "#d97706",
           "description": "Align all 16 solar mirrors in the 4×4 collector field. Each tap toggles the mirror and its orthogonal (+) neighbors.",
           "path": "scenarios/starlight-grid/heliostat-mirror-field.json"
+        },
+        {
+          "id": "firewatch-towers",
+          "title": "Ridge Firewatch Signals",
+          "ageRange": "8-12",
+          "skillTag": "Spatial Logic",
+          "accentColor": "#d97706",
+          "description": "Activate all 9 lookout signal lamps on the 3×3 mountain ridge. Each tap toggles the lamp and its diagonal (×) neighbors.",
+          "path": "scenarios/starlight-grid/firewatch-towers.json"
+        },
+        {
+          "id": "observatory-dome-shutters",
+          "title": "Observatory Dome Shutters",
+          "ageRange": "10-14",
+          "skillTag": "Spatial Logic",
+          "accentColor": "#3730a3",
+          "description": "Open all 16 roof shutter panels in the 4×4 telescope dome. Each tap toggles the panel and its orthogonal (+) neighbors.",
+          "path": "scenarios/starlight-grid/observatory-dome-shutters.json"
+        },
+        {
+          "id": "mosaic-tile-courtyard",
+          "title": "Roman Mosaic Courtyard",
+          "ageRange": "8-12",
+          "skillTag": "Spatial Logic",
+          "accentColor": "#b45309",
+          "description": "Restore all 16 sun-tiles in the 4×4 villa mosaic. Each tap flips the tile and its diagonal (×) neighbors.",
+          "path": "scenarios/starlight-grid/mosaic-tile-courtyard.json"
+        },
+        {
+          "id": "aurora-sensor-matrix",
+          "title": "Aurora Sensor Matrix",
+          "ageRange": "9-14",
+          "skillTag": "Spatial Logic",
+          "accentColor": "#0d9488",
+          "description": "Calibrate all 16 polar sky sensors in the 4×4 Arctic array. Each tap toggles the sensor and its orthogonal (+) neighbors.",
+          "path": "scenarios/starlight-grid/aurora-sensor-matrix.json"
         }
       ]
     },
@@ -178,6 +250,42 @@
           "accentColor": "#4f46e5",
           "description": "Lead a peaceful orbital research station through 12 mission cycles. Keep Oxygen, Solar Power, Research Output, and Crew Morale in steady balance.",
           "path": "scenarios/card-policy/orbital-habitat-director.json"
+        },
+        {
+          "id": "canal-lock-master",
+          "title": "Erie Canal Lockmaster (1832)",
+          "ageRange": "9-14",
+          "skillTag": "Systems & Civics",
+          "accentColor": "#0369a1",
+          "description": "Operate a busy 1832 Erie Canal lock station across 12 shipping months. Balance Barge Traffic, Lock Maintenance, Water Level, and Toll Revenue.",
+          "path": "scenarios/card-policy/canal-lock-master.json"
+        },
+        {
+          "id": "mountain-railroad-chief",
+          "title": "Alpine Railroad Chief",
+          "ageRange": "10-14",
+          "skillTag": "Systems & Civics",
+          "accentColor": "#475569",
+          "description": "Direct a historic mountain railway through 12 winter passes. Keep Track Safety, Coal Supply, Timetable Punctuality, and Town Support in steady balance.",
+          "path": "scenarios/card-policy/mountain-railroad-chief.json"
+        },
+        {
+          "id": "watershed-restoration-board",
+          "title": "Watershed Restoration Board",
+          "ageRange": "9-14",
+          "skillTag": "Systems & Civics",
+          "accentColor": "#0d9488",
+          "description": "Steward a living Pacific river basin across 12 seasons. Keep River Clarity, Native Salmon, Farm Irrigation, and Public Funding in healthy balance.",
+          "path": "scenarios/card-policy/watershed-restoration-board.json"
+        },
+        {
+          "id": "civic-library-director",
+          "title": "Public Library Director",
+          "ageRange": "8-13",
+          "skillTag": "Systems & Civics",
+          "accentColor": "#7c3aed",
+          "description": "Lead a beloved neighborhood public library across 12 quarters. Keep Book Collection, Quiet Study Space, Youth Workshops, and Operating Budget in steady balance.",
+          "path": "scenarios/card-policy/civic-library-director.json"
         }
       ]
     },
@@ -240,6 +348,42 @@
           "accentColor": "#b45309",
           "description": "Route grain hopper flow through splitter gates to supply the Stone Mill, Flour Sifter, and Bakery Bins without jamming any chute capacity.",
           "path": "scenarios/flow-network/grain-mill-chutes.json"
+        },
+        {
+          "id": "submarine-air-scrubbers",
+          "title": "Research Sub Air Loop",
+          "ageRange": "9-13",
+          "skillTag": "Physics & Engineering",
+          "accentColor": "#0284c7",
+          "description": "Route compressed oxygen through hull valves to the Bridge, Lab, and Bunkroom without exceeding duct pressure limits.",
+          "path": "scenarios/flow-network/submarine-air-scrubbers.json"
+        },
+        {
+          "id": "rainwater-cistern-town",
+          "title": "Desert Cistern Network",
+          "ageRange": "8-12",
+          "skillTag": "Physics & Engineering",
+          "accentColor": "#d97706",
+          "description": "Route roof-catchment rainwater through stone sluices to supply the Orchard, Schoolhouse, and Courtyard Fountain without overflowing channels.",
+          "path": "scenarios/flow-network/rainwater-cistern-town.json"
+        },
+        {
+          "id": "wind-farm-battery-bank",
+          "title": "Coastal Wind & Battery Grid",
+          "ageRange": "10-14",
+          "skillTag": "Physics & Engineering",
+          "accentColor": "#0891b2",
+          "description": "Route turbine output through battery relays to power the Ferry Dock, Fish Hatchery, and Town Hall without tripping breakers.",
+          "path": "scenarios/flow-network/wind-farm-battery-bank.json"
+        },
+        {
+          "id": "aquarium-filtration-loop",
+          "title": "Aquarium Filtration Loop",
+          "ageRange": "8-12",
+          "skillTag": "Physics & Engineering",
+          "accentColor": "#0284c7",
+          "description": "Route chilled seawater through bio-filters and valves to supply the Kelp Tank, Otter Pool, and Tidepool Exhibit without exceeding pump flow.",
+          "path": "scenarios/flow-network/aquarium-filtration-loop.json"
         }
       ]
     },
@@ -302,6 +446,42 @@
           "accentColor": "#0369a1",
           "description": "Cross-reference six yardmaster clues to match 4 freight railcars with their cargo manifest and destination depot on the 4×4 logic matrix.",
           "path": "scenarios/logic-grid/transcontinental-train-cars.json"
+        },
+        {
+          "id": "farmers-market-stalls",
+          "title": "Saturday Market Stalls",
+          "ageRange": "7-10",
+          "skillTag": "Deduction & Logic",
+          "accentColor": "#16a34a",
+          "description": "Use four crisp market clues to match 3 local growers with their harvest crop and canopy color on the 3×3 logic matrix.",
+          "path": "scenarios/logic-grid/farmers-market-stalls.json"
+        },
+        {
+          "id": "natural-history-wings",
+          "title": "Natural History Museum Wings",
+          "ageRange": "9-13",
+          "skillTag": "Deduction & Logic",
+          "accentColor": "#7c3aed",
+          "description": "Use six museum clues to match 4 curators with their fossil hall and opening hour on the 4×4 logic matrix.",
+          "path": "scenarios/logic-grid/natural-history-wings.json"
+        },
+        {
+          "id": "camp-canoe-teams",
+          "title": "Lake Camp Canoe Teams",
+          "ageRange": "7-10",
+          "skillTag": "Deduction & Logic",
+          "accentColor": "#0284c7",
+          "description": "Use four crisp lakeside clues to match 3 campers with their canoe color and destination island on the 3×3 logic matrix.",
+          "path": "scenarios/logic-grid/camp-canoe-teams.json"
+        },
+        {
+          "id": "science-olympiad-medals",
+          "title": "Science Olympiad Finals",
+          "ageRange": "10-14",
+          "skillTag": "Deduction & Logic",
+          "accentColor": "#2563eb",
+          "description": "Use six tournament clues to match 4 student teams with their engineering event and lab room on the 4×4 logic matrix.",
+          "path": "scenarios/logic-grid/science-olympiad-medals.json"
         }
       ]
     },
@@ -364,6 +544,42 @@
           "accentColor": "#0369a1",
           "description": "Place limited sandbag barriers each turn against rising floodwaters spreading across low terrain to shield the town clinic and waterworks.",
           "path": "scenarios/grid-tactics/river-levee-defense.json"
+        },
+        {
+          "id": "canyon-mail-rider",
+          "title": "Canyon Post Rider",
+          "ageRange": "8-12",
+          "skillTag": "Spatial Logic",
+          "accentColor": "#c2410c",
+          "description": "Guide a canyon courier across flat trails (cost 1) and steep switchbacks (cost 2) to collect 3 saddlebags and reach the outpost.",
+          "path": "scenarios/grid-tactics/canyon-mail-rider.json"
+        },
+        {
+          "id": "locust-windbreak-rows",
+          "title": "Prairie Windbreak Defense",
+          "ageRange": "9-13",
+          "skillTag": "Systems & Civics",
+          "accentColor": "#ca8a04",
+          "description": "Plant fast-acting windbreak strips each turn against an advancing eastward dust squall to shield the seed barn and orchard.",
+          "path": "scenarios/grid-tactics/locust-windbreak-rows.json"
+        },
+        {
+          "id": "volcano-sensor-hike",
+          "title": "Volcano Seismograph Hike",
+          "ageRange": "9-14",
+          "skillTag": "Spatial Logic",
+          "accentColor": "#dc2626",
+          "description": "Guide a field geologist across ash flats (cost 1) and steep lava ridges (cost 2) to place 3 seismograph sensors and reach ridge camp.",
+          "path": "scenarios/grid-tactics/volcano-sensor-hike.json"
+        },
+        {
+          "id": "orchard-frost-heaters",
+          "title": "Orchard Frost Defense",
+          "ageRange": "9-13",
+          "skillTag": "Systems & Civics",
+          "accentColor": "#0284c7",
+          "description": "Place orchard smudge-pots and wind-barriers each turn against a creeping cold-air inversion to protect the heritage pear and cherry blocks.",
+          "path": "scenarios/grid-tactics/orchard-frost-heaters.json"
         }
       ]
     },
@@ -426,6 +642,42 @@
           "accentColor": "#c2410c",
           "description": "Cross-reference 4 excavation site tags against the Stratum Depth Guide and Pottery Catalog to approve accurate records or flag the exact contradiction.",
           "path": "scenarios/investigation-desk/canyon-dig-field-notes.json"
+        },
+        {
+          "id": "weather-almanac-1910",
+          "title": "Almanac Fact-Checker (1910)",
+          "ageRange": "9-13",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#0f766e",
+          "description": "Cross-reference 4 regional storm reports against the Barometer Log and Telegraph Archive to approve accurate entries or flag the exact error.",
+          "path": "scenarios/investigation-desk/weather-almanac-1910.json"
+        },
+        {
+          "id": "harbor-lighthouse-bids",
+          "title": "Lighthouse Builder Bids",
+          "ageRange": "10-14",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#1d4ed8",
+          "description": "Cross-reference 4 contractor proposals against the Engineering Spec Sheet and Stone Quarry Price List to approve valid bids or flag discrepancies.",
+          "path": "scenarios/investigation-desk/harbor-lighthouse-bids.json"
+        },
+        {
+          "id": "seed-catalog-audit",
+          "title": "Seed Catalog Fact Audit",
+          "ageRange": "8-12",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#16a34a",
+          "description": "Cross-reference 4 seed packet claims against the Growing Zone Map and Frost Date Table to approve accurate packets or flag mismatches.",
+          "path": "scenarios/investigation-desk/seed-catalog-audit.json"
+        },
+        {
+          "id": "maritime-chart-1820",
+          "title": "Maritime Chart Verification (1820)",
+          "ageRange": "10-14",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#1e3a8a",
+          "description": "Cross-reference 4 captain's soundings against the Compass Variation Table and Reef Almanac to certify safe passages or flag charted hazards.",
+          "path": "scenarios/investigation-desk/maritime-chart-1820.json"
         }
       ]
     },
@@ -488,6 +740,42 @@
           "accentColor": "#0284c7",
           "description": "Discover 4 coastal tide-gauge rules (linear step, alternating ebb/flow offset, modular 12-hour wrap, and triangular wave counts) using probe inputs and output predictions.",
           "path": "scenarios/sequence-lab/harbor-tide-predictor.json"
+        },
+        {
+          "id": "beehive-comb-cells",
+          "title": "Honeycomb Cell Counter",
+          "ageRange": "7-11",
+          "skillTag": "Pattern & Number",
+          "accentColor": "#eab308",
+          "description": "Discover 4 hexagonal ring-growth rules (linear step, doubling, triangular layers, and alternating pollen rows) via probe inputs and output predictions.",
+          "path": "scenarios/sequence-lab/beehive-comb-cells.json"
+        },
+        {
+          "id": "ancient-calendar-wheels",
+          "title": "Calendar Gear Wheels",
+          "ageRange": "9-14",
+          "skillTag": "Pattern & Number",
+          "accentColor": "#b45309",
+          "description": "Crack 4 astronomical cycle rules (two-step linear, modular 7-day and 12-month wraps, and quadratic eclipse intervals) via probe inputs and output predictions.",
+          "path": "scenarios/sequence-lab/ancient-calendar-wheels.json"
+        },
+        {
+          "id": "bridge-truss-loads",
+          "title": "Timber Truss Load Table",
+          "ageRange": "9-13",
+          "skillTag": "Pattern & Number",
+          "accentColor": "#92400e",
+          "description": "Discover 4 structural load-bearing rules (linear span scaling, triangular gusset counts, quadratic beam stiffness, and Fibonacci bracing) via probe inputs.",
+          "path": "scenarios/sequence-lab/bridge-truss-loads.json"
+        },
+        {
+          "id": "music-box-cylinder",
+          "title": "Music Box Pin Cylinder",
+          "ageRange": "7-11",
+          "skillTag": "Pattern & Number",
+          "accentColor": "#be185d",
+          "description": "Crack 4 melodic pin-spacing rules (linear beat intervals, alternating high/low notes, modular 8-note scale wrap, and triangular chord builds) via probe inputs.",
+          "path": "scenarios/sequence-lab/music-box-cylinder.json"
         }
       ]
     },
@@ -550,6 +838,42 @@
           "accentColor": "#4f46e5",
           "description": "Draw sky-sector observation batches across 4 dark-sky ridges to estimate meteor frequency and choose the highest-yield viewing quadrant.",
           "path": "scenarios/probability-lab/perseid-meteor-watch.json"
+        },
+        {
+          "id": "coral-reef-transect",
+          "title": "Coral Reef Fish Transect",
+          "ageRange": "8-12",
+          "skillTag": "Probability & Data",
+          "accentColor": "#0891b2",
+          "description": "Draw snorkel-survey batches across 4 reef zones to estimate parrotfish ratios and choose the best sanctuary boundary.",
+          "path": "scenarios/probability-lab/coral-reef-transect.json"
+        },
+        {
+          "id": "maple-sap-buckets",
+          "title": "Sugarbush Sap Forecast",
+          "ageRange": "7-11",
+          "skillTag": "Probability & Data",
+          "accentColor": "#d97706",
+          "description": "Sample sap flow across 4 maple groves to estimate high-yield trees and decide where to hang the extra taps.",
+          "path": "scenarios/probability-lab/maple-sap-buckets.json"
+        },
+        {
+          "id": "wildflower-meadow-plot",
+          "title": "Meadow Wildflower Survey",
+          "ageRange": "8-12",
+          "skillTag": "Probability & Data",
+          "accentColor": "#7c3aed",
+          "description": "Draw quadrat sample plots across 4 prairie hillsides to estimate lupine vs. clover density and choose the best restoration zone.",
+          "path": "scenarios/probability-lab/wildflower-meadow-plot.json"
+        },
+        {
+          "id": "river-ferry-crossings",
+          "title": "River Ferry Crossing Odds",
+          "ageRange": "10-14",
+          "skillTag": "Probability & Data",
+          "accentColor": "#0369a1",
+          "description": "Inspect wind-gust logs and draw current-meter sample batches across 4 river crossings to pick the schedule with the highest on-time probability.",
+          "path": "scenarios/probability-lab/river-ferry-crossings.json"
         }
       ]
     },
@@ -612,6 +936,42 @@
           "accentColor": "#0891b2",
           "description": "Explore 9 rocky cove pools, read naturalist field sketches, and gather the Tide Chart, Glass Loupe, and Sea-Star Sketch to document a hidden octopus den.",
           "path": "scenarios/story-quest/secret-of-the-low-tide.json"
+        },
+        {
+          "id": "treehouse-radio-signal",
+          "title": "The Treehouse Shortwave",
+          "ageRange": "8-12",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#0d9488",
+          "description": "Explore 9 backyard and attic scenes, read Morse notes, and collect the Copper Coil, Tuning Dial, and Call-Sign Book to contact the mountain ranger.",
+          "path": "scenarios/story-quest/treehouse-radio-signal.json"
+        },
+        {
+          "id": "library-secret-atlas",
+          "title": "The Missing Library Atlas",
+          "ageRange": "6-9",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#7c3aed",
+          "description": "Explore 9 quiet library alcoves, read card-catalog clues, and gather the Brass Bookmark, Magnifier, and Shelf Key to locate a misplaced star atlas.",
+          "path": "scenarios/story-quest/library-secret-atlas.json"
+        },
+        {
+          "id": "mountain-weather-cabin",
+          "title": "Cabin on Lookout Peak",
+          "ageRange": "8-12",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#0369a1",
+          "description": "Explore 10 alpine station rooms, read snow-gauge logs, and gather the Barometer Key, Radio Fuse, and Trail Flare to file the winter storm report.",
+          "path": "scenarios/story-quest/mountain-weather-cabin.json"
+        },
+        {
+          "id": "grand-mindgarden-festival",
+          "title": "Festival of the MindGarden",
+          "ageRange": "7-12",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#15803d",
+          "description": "A celebratory 10-scene quest through a sunlit botanical conservatory where you read clues from all corners of the garden to collect the Sun Prism, Brass Compass, and Seed Scroll and unlock the Grand Glasshouse.",
+          "path": "scenarios/story-quest/grand-mindgarden-festival.json"
         }
       ]
     }

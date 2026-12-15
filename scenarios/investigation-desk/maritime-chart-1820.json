@@ -1,0 +1,131 @@
+{
+  "id": "maritime-chart-1820",
+  "engine": "investigation-desk",
+  "title": "Maritime Chart Verification (1820)",
+  "ageRange": "10-14",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#1e3a8a",
+  "description": "Cross-reference 4 captain's soundings against the Compass Variation Table and Reef Almanac to certify safe passages or flag charted hazards.",
+  "defaultSeed": 2807,
+  "deskTitle": "Admiralty Hydrographic Desk — 1820",
+  "roleBriefing": "Four coastal passage soundings arrived from survey brigs. Verify each captain's depth clearance, compass heading, and shoal warnings against the Compass Variation Table and Reef Almanac.",
+  "passingScore": 4,
+  "learningGoal": "Practice precise maritime chart verification by cross-referencing numerical depth clearances, compass corrections, and seasonal reef hazards.",
+  "winMessage": "Coastal charts certified! Every safe channel is marked clearly and every hidden shoal has been flagged.",
+  "loseMessage": "A charting hazard slipped past the desk. Review the Compass Variation Table and Reef Almanac carefully and try again!",
+  "hintText": "Check three facts on each sounding log: (1) is water depth at least 4 fathoms for deep-keel brigs, (2) does the magnetic variation match the 1820 Compass Table (+18° East), and (3) is the channel free of submerged reefs?",
+  "completionBadge": "Royal Hydrographer",
+  "referenceDocs": [
+    {
+      "id": "compass-table",
+      "title": "1820 Compass Variation Table",
+      "sections": [
+        {
+          "heading": "Pacific Northwest Magnetic Correction",
+          "items": [
+            "1820 Local Magnetic Variation: +18° East (any log using 0° or West variation is miscalibrated).",
+            "Minimum Safe Keel Depth for Survey Brigs: 4.0 fathoms at low tide."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reef-almanac",
+      "title": "Coastal Reef Almanac",
+      "sections": [
+        {
+          "heading": "Known Channel Hazards",
+          "items": [
+            "Discovery Passage: Clear deep channel (8–12 fathoms), safe for all vessels.",
+            "Seal Rock Shoals: Submerged granite pinnacles at 1.8 fathoms — STRICTLY impassable for brigs."
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "discovery-sounding",
+      "title": "Log #1 — Discovery Passage",
+      "subtitle": "Brig \"Endeavor\" — Morning Sounding",
+      "fields": [
+        { "label": "Channel", "value": "Discovery Passage" },
+        { "label": "Low-Tide Depth", "value": "9.5 fathoms" },
+        { "label": "Compass Variation", "value": "+18° East applied" },
+        { "label": "Bottom Sample", "value": "Deep clean sand — zero shoals" }
+      ],
+      "correctVerdict": "approve",
+      "flagReasons": [
+        { "id": "shallow-depth", "label": "Low-tide depth is below the 4.0-fathom safe keel minimum" },
+        { "id": "compass-error", "label": "Compass variation does not match the 1820 table (+18° East)" },
+        { "id": "submerged-reef", "label": "Routed across charted impassable submerged reefs" }
+      ],
+      "explanation": "Certified Safe: Discovery Passage is a clear deep channel (9.5 fathoms > 4.0 min) and uses the exact +18° East compass correction."
+    },
+    {
+      "id": "sandspit-bar",
+      "title": "Log #2 — North Sandspit Bar",
+      "subtitle": "Brig \"Albatross\" — Low-Tide Lead Line",
+      "fields": [
+        { "label": "Channel", "value": "North Sandspit Bar" },
+        { "label": "Low-Tide Depth", "value": "2.5 fathoms" },
+        { "label": "Compass Variation", "value": "+18° East applied" },
+        { "label": "Bottom Sample", "value": "Shifting sandbar" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "shallow-depth",
+      "flagReasons": [
+        { "id": "shallow-depth", "label": "Low-tide depth is below the 4.0-fathom safe keel minimum" },
+        { "id": "compass-error", "label": "Compass variation does not match the 1820 table (+18° East)" },
+        { "id": "submerged-reef", "label": "Routed across charted impassable submerged reefs" }
+      ],
+      "explanation": "Flagged (Shallow Depth): At 2.5 fathoms, North Sandspit Bar is 1.5 fathoms too shallow for a survey brig's 4.0-fathom minimum clearance."
+    },
+    {
+      "id": "cape-heading",
+      "title": "Log #3 — Cape Lookout Bearing",
+      "subtitle": "Brig \"Meridian\" — Compass Check",
+      "fields": [
+        { "label": "Channel", "value": "Outer Cape Channel" },
+        { "label": "Low-Tide Depth", "value": "11.0 fathoms" },
+        { "label": "Compass Variation", "value": "0° (no magnetic correction applied)" },
+        { "label": "Bottom Sample", "value": "Deep gravel bed" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "compass-error",
+      "flagReasons": [
+        { "id": "shallow-depth", "label": "Low-tide depth is below the 4.0-fathom safe keel minimum" },
+        { "id": "compass-error", "label": "Compass variation does not match the 1820 table (+18° East)" },
+        { "id": "submerged-reef", "label": "Routed across charted impassable submerged reefs" }
+      ],
+      "explanation": "Flagged (Compass Error): Failing to apply the +18° East local magnetic variation shifts every plotted bearing off course."
+    },
+    {
+      "id": "seal-rock-cut",
+      "title": "Log #4 — Seal Rock Shortcut",
+      "subtitle": "Brig \"Petrel\" — Proposed Shortcut",
+      "fields": [
+        { "label": "Channel", "value": "Seal Rock Shoals" },
+        { "label": "Low-Tide Depth", "value": "Claimed clear shortcut" },
+        { "label": "Compass Variation", "value": "+18° East applied" },
+        { "label": "Bottom Sample", "value": "Granite ledges near surface" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "submerged-reef",
+      "flagReasons": [
+        { "id": "shallow-depth", "label": "Low-tide depth is below the 4.0-fathom safe keel minimum" },
+        { "id": "compass-error", "label": "Compass variation does not match the 1820 table (+18° East)" },
+        { "id": "submerged-reef", "label": "Routed across charted impassable submerged reefs" }
+      ],
+      "explanation": "Flagged (Submerged Reef): The Coastal Reef Almanac warns that Seal Rock Shoals contains submerged granite pinnacles at 1.8 fathoms — strictly impassable for brigs."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Navigation Table Cross-Referencing & Safety Verification",
+    "learningGoal": "Practice precise maritime chart verification by cross-referencing numerical depth clearances, compass corrections, and seasonal reef hazards.",
+    "discussionPrompts": [
+      "Why does magnetic north differ from true geographic north, requiring sailors to apply compass variation?",
+      "Which single fact in the Reef Almanac saved the Brig Petrel from grounding?"
+    ]
+  }
+}

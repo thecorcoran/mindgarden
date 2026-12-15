@@ -1,0 +1,142 @@
+{
+  "id": "treehouse-radio-signal",
+  "engine": "story-quest",
+  "title": "The Treehouse Shortwave",
+  "ageRange": "8-12",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#0d9488",
+  "description": "Explore 9 backyard and attic scenes, read Morse notes, and collect the Copper Coil, Tuning Dial, and Call-Sign Book to contact the mountain ranger.",
+  "defaultSeed": 2510,
+  "storyTitle": "The Treehouse Shortwave",
+  "startNodeId": "treehouse-deck",
+  "initialItems": ["Flashlight"],
+  "initialFlags": [],
+  "learningGoal": "Practice reading technical hobby notes, tracking three radio components, and following a clean troubleshooting sequence.",
+  "winMessage": "CQ! CQ! Mountain Ranger Station answered loud and clear on your restored treehouse shortwave!",
+  "hintText": "Find the Call-Sign Book on the Porch Bench, pick up the Copper Coil in the Garage Workbench, and grab the Tuning Dial in the Attic Trunk before transmitting from the Radio Desk.",
+  "completionBadge": "Junior Radio Operator",
+  "nodes": {
+    "treehouse-deck": {
+      "title": "Static in the Cedar Treehouse",
+      "badge": "Treehouse",
+      "text": "Rain patters softly on the cedar treehouse roof. Grandpa's vintage shortwave radio hums with warm amber tubes, but only soft static crackles from the speaker!\n\nA neat index card taped beside the microphone says: \"To reach Lookout Peak Ranger Station, check my Call-Sign Book on the Porch, fetch the spare Copper Coil from the Garage, and fit the brass Tuning Dial from the Attic.\"",
+      "choices": [
+        { "id": "go-porch", "label": "Climb down to the Back Porch Bench", "nextNodeId": "porch-bench" },
+        { "id": "go-garage", "label": "Step into the Garage Workbench", "nextNodeId": "garage-bench" },
+        { "id": "try-radio", "label": "Sit right down at the Treehouse Radio Desk", "nextNodeId": "radio-desk" }
+      ]
+    },
+    "porch-bench": {
+      "title": "The Covered Porch Bench",
+      "badge": "Frequency Note",
+      "text": "Inside a dry wooden mailbox sits Grandpa's pocket Call-Sign Book. Open to page 7 is a crisp entry:\n\n\"Lookout Peak Ranger Station — Frequency 7.120 MHz, Call Sign W7PEAK. Always install the Copper Coil before keying the transmitter!\"",
+      "choices": [
+        { "id": "take-callbook", "label": "Pocket the Call-Sign Book and head to the Garage", "nextNodeId": "garage-bench", "grantsItem": "Call-Sign Book" },
+        { "id": "porch-to-tree", "label": "Climb back up to the Treehouse", "nextNodeId": "treehouse-deck" }
+      ]
+    },
+    "garage-bench": {
+      "title": "Grandpa's Garage Workbench",
+      "badge": "Parts Tray",
+      "text": "Pegboards hold neat rows of screwdrivers and spools of wire. Inside a labeled tin marked \"7 MHz Antenna Parts\" gleams a hand-wound Copper Coil.\n\nFrom the hallway doorway, pull-down stairs lead up to the cozy Attic.",
+      "choices": [
+        { "id": "take-coil", "label": "Take the Copper Coil and climb up to the Attic Trunk", "nextNodeId": "attic-trunk", "grantsItem": "Copper Coil" },
+        { "id": "garage-to-porch", "label": "Check the Back Porch Bench first", "nextNodeId": "porch-bench" },
+        { "id": "garage-to-tree", "label": "Return to the Treehouse Deck", "nextNodeId": "treehouse-deck" }
+      ]
+    },
+    "attic-trunk": {
+      "title": "The Cedar Attic Trunk",
+      "badge": "Attic Find",
+      "text": "Under a folded wool blanket in the cedar trunk rests a velvet pouch holding a smooth brass Tuning Dial etched with crisp megahertz markings.\n\nA paper tag says: \"Locks right onto the main vernier shaft for pinpoint tuning!\"",
+      "choices": [
+        { "id": "take-dial", "label": "Take the Tuning Dial and head back to the Treehouse Radio Desk", "nextNodeId": "radio-desk", "grantsItem": "Tuning Dial" },
+        { "id": "attic-to-garage", "label": "Go back down to the Garage Workbench", "nextNodeId": "garage-bench" }
+      ]
+    },
+    "radio-desk": {
+      "title": "The Treehouse Radio Desk",
+      "badge": "Transceiver",
+      "text": "The vintage shortwave transceiver sits ready under a warm desk lamp. The antenna coil socket is empty, the tuning shaft is bare, and the frequency dial needs an exact target.",
+      "choices": [
+        {
+          "id": "fit-coil",
+          "label": "Plug the Copper Coil snugly into the 7 MHz antenna socket",
+          "nextNodeId": "coil-fitted",
+          "requiresItem": "Copper Coil",
+          "lockedHint": "You need the Copper Coil from the Garage Workbench first."
+        },
+        {
+          "id": "key-mic-early",
+          "label": "Press the transmit key right away without an antenna coil",
+          "nextNodeId": "static-buzz"
+        },
+        {
+          "id": "desk-to-deck",
+          "label": "Step back out to gather missing parts",
+          "nextNodeId": "treehouse-deck"
+        }
+      ]
+    },
+    "static-buzz": {
+      "title": "Only Soft Static!",
+      "badge": "Check Setup",
+      "text": "The meter needle barely wiggles — without the Copper Coil and Tuning Dial, your signal can't leave the treehouse antenna!\n\nStep back calmly and follow Grandpa's checklist.",
+      "isEnding": true,
+      "endingType": "retry"
+    },
+    "coil-fitted": {
+      "title": "Antenna Resonating!",
+      "badge": "Step 1 Done",
+      "text": "The Copper Coil clicks into place and the signal meter springs to life with faint Morse beeps in the background! Now you need precision tuning to lock onto the ranger channel.",
+      "choices": [
+        {
+          "id": "mount-dial",
+          "label": "Attach the brass Tuning Dial to the vernier shaft",
+          "nextNodeId": "dial-mounted",
+          "requiresItem": "Tuning Dial",
+          "lockedHint": "You need the Tuning Dial from the Attic Trunk."
+        },
+        {
+          "id": "back-for-dial",
+          "label": "Go fetch the Tuning Dial from the Attic Trunk",
+          "nextNodeId": "attic-trunk"
+        }
+      ]
+    },
+    "dial-mounted": {
+      "title": "Pinpoint Tuning Ready",
+      "badge": "Step 2 Done",
+      "text": "The brass Tuning Dial glides smoothly across the glowing frequency scale! One last check: what exact frequency and call sign belong to Lookout Peak Ranger Station?",
+      "choices": [
+        {
+          "id": "call-w7peak",
+          "label": "Tune to 7.120 MHz using your Call-Sign Book and call W7PEAK",
+          "nextNodeId": "ranger-answered",
+          "requiresItem": "Call-Sign Book",
+          "lockedHint": "You need the Call-Sign Book from the Porch Bench for the exact frequency."
+        },
+        {
+          "id": "back-for-callbook",
+          "label": "Head down to the Porch Bench for the Call-Sign Book",
+          "nextNodeId": "porch-bench"
+        }
+      ]
+    },
+    "ranger-answered": {
+      "title": "Loud & Clear from Lookout Peak!",
+      "badge": "Signal Received",
+      "text": "\"This is W7PEAK, Lookout Peak Ranger Station — reading you five-by-nine in the cedar treehouse!\" a cheerful voice answers through the speaker.\n\nYou log the contact time, frequency, and weather report in Grandpa's notebook like a true amateur radio operator!",
+      "isEnding": true,
+      "endingType": "win"
+    }
+  },
+  "pedagogy": {
+    "cognitiveSkill": "Technical Reading, Component Tracking & Sequential Troubleshooting",
+    "learningGoal": "Practice reading technical hobby notes, tracking three radio components, and following a clean troubleshooting sequence.",
+    "discussionPrompts": [
+      "What exact frequency and call sign did you find in Grandpa's Call-Sign Book?",
+      "Why does checking a shortwave radio checklist step by step prevent frustration?"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "mosaic-tile-courtyard",
+  "engine": "starlight-grid",
+  "title": "Roman Mosaic Courtyard",
+  "ageRange": "8-12",
+  "skillTag": "Spatial Logic",
+  "accentColor": "#b45309",
+  "description": "Restore all 16 sun-tiles in the 4×4 villa mosaic. Each tap flips the tile and its diagonal (×) neighbors.",
+  "defaultSeed": 2702,
+  "rows": 4,
+  "cols": 4,
+  "togglePattern": "x",
+  "scrambleSteps": 4,
+  "hintText": "Look for dark mosaic tiles forming diagonal × clusters — tapping the center tile lights up the whole pattern cleanly!",
+  "completionBadge": "Mosaic Restorer",
+  "pedagogy": {
+    "cognitiveSkill": "Diagonal Symmetry & Checkerboard Sub-Grids",
+    "learningGoal": "Develops visual pattern recognition for diagonal parity transformations on a 4×4 mosaic lattice.",
+    "discussionPrompts": [
+      "How do diagonal moves divide the 16-tile mosaic into two independent 8-tile halves?",
+      "Can you restore the courtyard in just 4 moves?"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "science-olympiad-medals",
+  "engine": "logic-grid",
+  "title": "Science Olympiad Finals",
+  "ageRange": "10-14",
+  "skillTag": "Deduction & Logic",
+  "accentColor": "#2563eb",
+  "description": "Use six tournament clues to match 4 student teams with their engineering event and lab room on the 4×4 logic matrix.",
+  "defaultSeed": 2805,
+  "learningGoal": "Practice crisp 4×4 deductive chaining and cross-grid elimination in an academic tournament setting.",
+  "winMessage": "Olympiad schedule verified! Every student team, engineering event, and lab room is matched cleanly.",
+  "hintText": "Start with Team Cedar (Bridge Build in Lab 102) and Team Maple (Lab 101 → Solar Car). Then use Clue 4 to place Team Birch in Lab 103 for Robotics!",
+  "completionBadge": "Olympiad Captain",
+  "categories": [
+    { "id": "team", "name": "Team", "items": ["Team Maple", "Team Cedar", "Team Birch", "Team Willow"] },
+    { "id": "event", "name": "Event", "items": ["Solar Car", "Bridge Build", "Robotics", "Water Rocket"] },
+    { "id": "room", "name": "Lab Room", "items": ["Lab 101", "Lab 102", "Lab 103", "Lab 104"] }
+  ],
+  "clues": [
+    { "id": "c1", "text": "Team Cedar competes in Bridge Build inside Lab 102." },
+    { "id": "c2", "text": "The Solar Car event takes place in Lab 101." },
+    { "id": "c3", "text": "Team Maple is assigned to Lab 101." },
+    { "id": "c4", "text": "Team Birch competes in Robotics, and it is not in Lab 104." },
+    { "id": "c5", "text": "Team Willow competes in Water Rocket." },
+    { "id": "c6", "text": "Water Rocket is hosted in Lab 104." }
+  ],
+  "solution": [
+    ["Team Maple", "Solar Car", "Lab 101"],
+    ["Team Cedar", "Bridge Build", "Lab 102"],
+    ["Team Birch", "Robotics", "Lab 103"],
+    ["Team Willow", "Water Rocket", "Lab 104"]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "4×4 Transitive Deduction & Constraint Satisfaction",
+    "learningGoal": "Practice crisp 4×4 deductive chaining and cross-grid elimination in an academic tournament setting.",
+    "discussionPrompts": [
+      "How did Clues 2 and 3 work together to identify Team Maple's event?",
+      "Why did knowing Robotics is not in Lab 104 lock in all four rooms?"
+    ]
+  }
+}

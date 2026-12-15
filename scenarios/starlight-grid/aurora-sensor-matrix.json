@@ -1,0 +1,24 @@
+{
+  "id": "aurora-sensor-matrix",
+  "engine": "starlight-grid",
+  "title": "Aurora Sensor Matrix",
+  "ageRange": "9-14",
+  "skillTag": "Spatial Logic",
+  "accentColor": "#0d9488",
+  "description": "Calibrate all 16 polar sky sensors in the 4×4 Arctic array. Each tap toggles the sensor and its orthogonal (+) neighbors.",
+  "defaultSeed": 2802,
+  "rows": 4,
+  "cols": 4,
+  "togglePattern": "cross",
+  "scrambleSteps": 6,
+  "hintText": "Chase uncalibrated sensors smoothly from the top row down to the bottom row so each tap fixes the row above it without undoing earlier work.",
+  "completionBadge": "Aurora Calibrator",
+  "pedagogy": {
+    "cognitiveSkill": "Systematic 4×4 Grid Reduction & Parity Logic",
+    "learningGoal": "Deepens algorithmic spatial reasoning on a 6-step scrambled 4×4 orthogonal sensor array.",
+    "discussionPrompts": [
+      "What strategy lets you solve any 4×4 orthogonal toggle puzzle calmly without losing track?",
+      "Why does the order in which you tap sensors never change the final calibrated pattern?"
+    ]
+  }
+}

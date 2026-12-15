@@ -1,0 +1,106 @@
+{
+  "id": "coral-reef-transect",
+  "engine": "probability-lab",
+  "title": "Coral Reef Fish Transect",
+  "ageRange": "8-12",
+  "skillTag": "Probability & Data",
+  "accentColor": "#0891b2",
+  "description": "Draw snorkel-survey batches across 4 reef zones to estimate parrotfish ratios and choose the best sanctuary boundary.",
+  "defaultSeed": 2509,
+  "labTitle": "Lagoon Marine Sanctuary Survey",
+  "briefing": "Snorkel along four coral reef transect lines and draw calm sighting batches to estimate parrotfish and tang populations before setting sanctuary boundaries.",
+  "passingScore": 3,
+  "learningGoal": "Practice empirical sampling, relative frequency estimation, and marine conservation decision-making.",
+  "winMessage": "Reef sanctuary mapped! Your transect samples protected the healthiest coral-grazing zones.",
+  "loseMessage": "A few boundary calls missed the true reef proportions. Draw more snorkel sighting batches and try again!",
+  "hintText": "Draw 2–4 sighting batches along each transect line so the Parrotfish, Blue Tang, and Damselfish bars settle before choosing.",
+  "completionBadge": "Reef Biologist",
+  "rounds": [
+    {
+      "id": "elkhorn-shelf",
+      "title": "Zone 1: Elkhorn Shelf",
+      "prompt": "Parrotfish keep coral clean of algae! Designate a No-Anchor Sanctuary if Parrotfish make up over 50% of sightings.",
+      "distribution": [
+        { "label": "Parrotfish", "weight": 62, "color": "#0891b2" },
+        { "label": "Blue Tang", "weight": 24, "color": "#2563eb" },
+        { "label": "Damselfish", "weight": 14, "color": "#ca8a04" }
+      ],
+      "sampleBatchSize": 15,
+      "maxBatches": 4,
+      "options": [
+        { "id": "parrotfish-sanctuary", "label": "Set No-Anchor Parrotfish Sanctuary", "detail": "Best when Parrotfish exceed 50% of sightings." },
+        { "id": "tang-corridor", "label": "Mark Open Blue Tang Swimway", "detail": "Best when Blue Tang are the majority species." },
+        { "id": "damsel-garden", "label": "Focus on Shallow Damselfish Gardens", "detail": "Best when Damselfish outnumber both other species." }
+      ],
+      "correctOptionId": "parrotfish-sanctuary",
+      "explanation": "True reef share: 62% Parrotfish, 24% Blue Tang, 14% Damselfish — making a No-Anchor Parrotfish Sanctuary the clear choice."
+    },
+    {
+      "id": "outer-drop",
+      "title": "Zone 2: Outer Drop-Off",
+      "prompt": "We restore seagrass nurseries whenever Parrotfish drop below 20% of sightings. Sample the outer reef to decide!",
+      "distribution": [
+        { "label": "Parrotfish", "weight": 14, "color": "#0891b2" },
+        { "label": "Blue Tang", "weight": 56, "color": "#2563eb" },
+        { "label": "Damselfish", "weight": 30, "color": "#ca8a04" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        { "id": "restore-seagrass", "label": "Restore Nearby Seagrass Nursery", "detail": "Triggered when Parrotfish fall below 20%." },
+        { "id": "monitor-only", "label": "Standard Annual Monitoring", "detail": "Used when Parrotfish exceed 35%." }
+      ],
+      "correctOptionId": "restore-seagrass",
+      "explanation": "True share: 14% Parrotfish, 56% Blue Tang, 30% Damselfish. Because Parrotfish sit under 20%, restoring the seagrass nursery helps juveniles return."
+    },
+    {
+      "id": "sunlit-arch",
+      "title": "Zone 3: Sunlit Arch",
+      "prompt": "A quick 5-fish peek spotted 4 Damselfish. Draw full snorkel batches to discover which fish actually dominates Sunlit Arch.",
+      "priorChartData": [
+        { "label": "Damselfish", "count": 4 },
+        { "label": "Blue Tang", "count": 1 },
+        { "label": "Parrotfish", "count": 0 }
+      ],
+      "distribution": [
+        { "label": "Damselfish", "weight": 18, "color": "#ca8a04" },
+        { "label": "Blue Tang", "weight": 64, "color": "#2563eb" },
+        { "label": "Parrotfish", "weight": 18, "color": "#0891b2" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        { "id": "protect-tang", "label": "Protect Mid-Depth Blue Tang Grazing Reef", "detail": "Best when Blue Tang are clearly the dominant species." },
+        { "id": "damsel-only", "label": "Manage Exclusively for Damselfish", "detail": "Best only when Damselfish stay above 50%." }
+      ],
+      "correctOptionId": "protect-tang",
+      "explanation": "True share: 64% Blue Tang, 18% Parrotfish, 18% Damselfish — larger snorkel batches quickly overcome the tiny 5-fish initial count."
+    },
+    {
+      "id": "lagoon-patch",
+      "title": "Zone 4: Lagoon Patch Reef",
+      "prompt": "Check whether all three reef grazers are balanced (~33% each) for a Mixed Coral Reserve.",
+      "distribution": [
+        { "label": "Parrotfish", "weight": 34, "color": "#0891b2" },
+        { "label": "Blue Tang", "weight": 33, "color": "#2563eb" },
+        { "label": "Damselfish", "weight": 33, "color": "#ca8a04" }
+      ],
+      "sampleBatchSize": 25,
+      "maxBatches": 4,
+      "options": [
+        { "id": "mixed-reserve", "label": "Designate Multi-Species Coral Reserve", "detail": "Best when all three grazers share roughly equal thirds (~33%)." },
+        { "id": "single-species", "label": "Specialize for One Dominant Species", "detail": "Best only when one species exceeds 65%." }
+      ],
+      "correctOptionId": "mixed-reserve",
+      "explanation": "True share: 34% Parrotfish, 33% Blue Tang, 33% Damselfish — a thriving, balanced multi-species coral community."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Marine Transect Sampling & Overcoming Small-Sample Bias",
+    "learningGoal": "Practice empirical sampling, relative frequency estimation, and marine conservation decision-making.",
+    "discussionPrompts": [
+      "How do parrotfish help keep coral reefs healthy for every other species?",
+      "Why did Sunlit Arch look different after 4 batches than after the first 5 fish?"
+    ]
+  }
+}

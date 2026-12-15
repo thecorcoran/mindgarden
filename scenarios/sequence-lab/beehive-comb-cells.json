@@ -1,0 +1,108 @@
+{
+  "id": "beehive-comb-cells",
+  "engine": "sequence-lab",
+  "title": "Honeycomb Cell Counter",
+  "ageRange": "7-11",
+  "skillTag": "Pattern & Number",
+  "accentColor": "#eab308",
+  "description": "Discover 4 hexagonal ring-growth rules (linear step, doubling, triangular layers, and alternating pollen rows) via probe inputs and output predictions.",
+  "defaultSeed": 2508,
+  "labTitle": "Apiary Honeycomb Pattern Lab",
+  "briefing": "Honeybees build wax cells in remarkably neat geometric patterns. Probe four comb counters to uncover each growth rule and predict the missing cell totals.",
+  "learningGoal": "Explore linear, doubling, triangular, and alternating odd/even growth rules through hands-on numerical probing.",
+  "winMessage": "All 4 honeycomb rules cracked! You uncovered the bees' geometric building math.",
+  "hintText": "Test small consecutive ring numbers (1, 2, 3, 4) to see how many wax cells get added with each new ring.",
+  "completionBadge": "Apiary Mathematician",
+  "stages": [
+    {
+      "id": "hex-ring",
+      "title": "Six-Sided Wax Ring",
+      "prompt": "Each hexagonal ring adds 6 cells around 1 central queen cell.",
+      "ruleType": "linear",
+      "ruleParams": { "a": 6, "b": 1 },
+      "examples": [
+        { "input": 1, "output": 7 },
+        { "input": 2, "output": 13 },
+        { "input": 4, "output": 25 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 20,
+      "challenges": [
+        { "input": 3, "expectedOutput": 19 },
+        { "input": 5, "expectedOutput": 31 }
+      ],
+      "ruleExplanation": "Output = 6 × Ring + 1. Every new ring adds 6 wax cells around the center cell."
+    },
+    {
+      "id": "twin-frames",
+      "title": "Double-Sided Comb Frame",
+      "prompt": "Bees build matching cells on both the front and back of every wax sheet.",
+      "ruleType": "linear",
+      "ruleParams": { "a": 2, "b": 0 },
+      "examples": [
+        { "input": 3, "output": 6 },
+        { "input": 5, "output": 10 },
+        { "input": 8, "output": 16 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 25,
+      "challenges": [
+        { "input": 6, "expectedOutput": 12 },
+        { "input": 10, "expectedOutput": 20 }
+      ],
+      "ruleExplanation": "Output = 2 × Input. Both sides of the frame double the cell count."
+    },
+    {
+      "id": "triangular-comb",
+      "title": "Triangular Comb Wedge",
+      "prompt": "Each new row of a triangular comb wedge adds 1 more cell than the row above it.",
+      "ruleType": "triangular",
+      "ruleParams": { "scale": 1, "offset": 0 },
+      "examples": [
+        { "input": 1, "output": 1 },
+        { "input": 2, "output": 3 },
+        { "input": 3, "output": 6 },
+        { "input": 4, "output": 10 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 1,
+      "probeMax": 15,
+      "challenges": [
+        { "input": 5, "expectedOutput": 15 },
+        { "input": 7, "expectedOutput": 28 }
+      ],
+      "ruleExplanation": "Triangular numbers: Output = n × (n + 1) / 2 (row 5 → 15; row 7 → 28)."
+    },
+    {
+      "id": "pollen-rows",
+      "title": "Alternating Pollen & Nectar Rows",
+      "prompt": "Even rows double and add 2 cap cells; odd rows simply add 4 pollen cells.",
+      "ruleType": "alternating",
+      "ruleParams": { "evenA": 2, "evenB": 2, "oddA": 1, "oddB": 4 },
+      "examples": [
+        { "input": 2, "output": 6 },
+        { "input": 3, "output": 7 },
+        { "input": 4, "output": 10 },
+        { "input": 5, "output": 9 }
+      ],
+      "probeBudget": 5,
+      "probeMin": 0,
+      "probeMax": 25,
+      "challenges": [
+        { "input": 6, "expectedOutput": 14 },
+        { "input": 7, "expectedOutput": 11 }
+      ],
+      "ruleExplanation": "Even rows compute 2n + 2 (6 → 14), while odd rows compute n + 4 (7 → 11)."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Hexagonal Growth Patterns, Triangular Sums & Parity Rules",
+    "learningGoal": "Explore linear, doubling, triangular, and alternating odd/even growth rules through hands-on numerical probing.",
+    "discussionPrompts": [
+      "Why do honeybees use hexagons instead of squares or circles to pack the most honey with the least wax?",
+      "In Stage 4, how did noticing that output dropped from 10 to 9 tip you off to an alternating rule?"
+    ]
+  }
+}

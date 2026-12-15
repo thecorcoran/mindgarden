@@ -1,0 +1,109 @@
+{
+  "id": "music-box-cylinder",
+  "engine": "sequence-lab",
+  "title": "Music Box Pin Cylinder",
+  "ageRange": "7-11",
+  "skillTag": "Pattern & Number",
+  "accentColor": "#be185d",
+  "description": "Crack 4 melodic pin-spacing rules (linear beat intervals, alternating high/low notes, modular 8-note scale wrap, and triangular chord builds) via probe inputs.",
+  "defaultSeed": 2808,
+  "labTitle": "Swiss Music Box Workshop",
+  "briefing": "Tiny brass pins on a rotating cylinder pluck steel comb teeth to play music! Probe four melody cylinders to discover their spacing rules and predict the missing note positions.",
+  "learningGoal": "Connect musical rhythm, 8-note scales, alternating melodies, and triangular arpeggios to mathematical functions.",
+  "winMessage": "All 4 music box cylinders tuned! A sweet chime melody plays cleanly from the brass workshop.",
+  "hintText": "Test small consecutive beat numbers (1, 2, 3, 4) to spot steady intervals, alternating high/low tracks, 8-note octave wraps, or triangular chord steps!",
+  "completionBadge": "Melody Maker",
+  "stages": [
+    {
+      "id": "waltz-beats",
+      "title": "Waltz Beat Spacing",
+      "prompt": "Each waltz measure steps forward by 3 pins from the opening beat at pin 1.",
+      "ruleType": "linear",
+      "ruleParams": { "a": 3, "b": 1 },
+      "examples": [
+        { "input": 1, "output": 4 },
+        { "input": 3, "output": 10 },
+        { "input": 5, "output": 16 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 20,
+      "challenges": [
+        { "input": 4, "expectedOutput": 13 },
+        { "input": 7, "expectedOutput": 22 }
+      ],
+      "ruleExplanation": "Output = 3 × Beat + 1. Every measure advances 3 brass pins."
+    },
+    {
+      "id": "duet-notes",
+      "title": "Alternating High & Low Duet",
+      "prompt": "Even beats add 5 (upper harmony), while odd beats double (bass pulse).",
+      "ruleType": "alternating",
+      "ruleParams": { "evenA": 1, "evenB": 5, "oddA": 2, "oddB": 0 },
+      "examples": [
+        { "input": 2, "output": 7 },
+        { "input": 3, "output": 6 },
+        { "input": 4, "output": 9 },
+        { "input": 5, "output": 10 }
+      ],
+      "probeBudget": 5,
+      "probeMin": 0,
+      "probeMax": 20,
+      "challenges": [
+        { "input": 6, "expectedOutput": 11 },
+        { "input": 7, "expectedOutput": 14 }
+      ],
+      "ruleExplanation": "Even beats compute n + 5 (6 → 11), while odd beats compute 2 × n (7 → 14)."
+    },
+    {
+      "id": "scale-wrap",
+      "title": "8-Note Scale Cylinder",
+      "prompt": "The melody jumps +3 notes per beat and wraps smoothly around an 8-note octave.",
+      "ruleType": "modulo",
+      "ruleParams": { "a": 3, "b": 0, "m": 8, "offset": 0 },
+      "examples": [
+        { "input": 1, "output": 3 },
+        { "input": 2, "output": 6 },
+        { "input": 3, "output": 1 },
+        { "input": 4, "output": 4 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 16,
+      "challenges": [
+        { "input": 5, "expectedOutput": 7 },
+        { "input": 6, "expectedOutput": 2 }
+      ],
+      "ruleExplanation": "Modular 8-note scale: Output = (3 × n) mod 8 (n=5 → 15 mod 8 = 7; n=6 → 18 mod 8 = 2)."
+    },
+    {
+      "id": "chord-cascade",
+      "title": "Triangular Chord Cascade",
+      "prompt": "Each rising arpeggio adds 1 more plucked pin than the measure before it.",
+      "ruleType": "triangular",
+      "ruleParams": { "scale": 1, "offset": 0 },
+      "examples": [
+        { "input": 1, "output": 1 },
+        { "input": 2, "output": 3 },
+        { "input": 3, "output": 6 },
+        { "input": 4, "output": 10 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 1,
+      "probeMax": 15,
+      "challenges": [
+        { "input": 6, "expectedOutput": 21 },
+        { "input": 7, "expectedOutput": 28 }
+      ],
+      "ruleExplanation": "Triangular numbers: Output = n × (n + 1) / 2 (measure 6 → 21 pins; measure 7 → 28 pins)."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Musical Pattern Rules, Modular Scales & Triangular Sums",
+    "learningGoal": "Connect musical rhythm, 8-note scales, alternating melodies, and triangular arpeggios to mathematical functions.",
+    "discussionPrompts": [
+      "How does an 8-note musical scale behave like modulo-8 arithmetic?",
+      "Why does a brass music box cylinder work a lot like an early mechanical computer program?"
+    ]
+  }
+}

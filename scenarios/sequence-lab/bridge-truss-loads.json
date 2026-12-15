@@ -1,0 +1,110 @@
+{
+  "id": "bridge-truss-loads",
+  "engine": "sequence-lab",
+  "title": "Timber Truss Load Table",
+  "ageRange": "9-13",
+  "skillTag": "Pattern & Number",
+  "accentColor": "#92400e",
+  "description": "Discover 4 structural load-bearing rules (linear span scaling, triangular gusset counts, quadratic beam stiffness, and Fibonacci bracing) via probe inputs.",
+  "defaultSeed": 2708,
+  "labTitle": "Civil Engineering Truss Bench",
+  "briefing": "Four timber bridge test rigs calculate beam loads and gusset counts from the span index. Probe each rig and predict the missing structural numbers.",
+  "learningGoal": "Apply function discovery to civil engineering concepts across linear, triangular, quadratic, and Fibonacci growth laws.",
+  "winMessage": "All 4 bridge truss tables verified! The new footbridge blueprint passes every load test.",
+  "hintText": "Probe small consecutive span numbers (1, 2, 3, 4) and check the jumps between outputs to tell linear, triangular, quadratic, and Fibonacci growth apart.",
+  "completionBadge": "Bridge Designer",
+  "stages": [
+    {
+      "id": "span-bolts",
+      "title": "Linear Span Bolts",
+      "prompt": "Each bridge bay requires 5 steel bolts plus 2 anchor bolts at the abutments.",
+      "ruleType": "linear",
+      "ruleParams": { "a": 5, "b": 2 },
+      "examples": [
+        { "input": 1, "output": 7 },
+        { "input": 3, "output": 17 },
+        { "input": 6, "output": 32 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 20,
+      "challenges": [
+        { "input": 4, "expectedOutput": 22 },
+        { "input": 8, "expectedOutput": 42 }
+      ],
+      "ruleExplanation": "Output = 5 × Bay + 2. Each bay adds 5 bolts plus 2 fixed end anchors."
+    },
+    {
+      "id": "triangular-gussets",
+      "title": "Triangular Gusset Plates",
+      "prompt": "Gusset plate counts grow as triangular numbers above a 3-plate base.",
+      "ruleType": "triangular",
+      "ruleParams": { "scale": 1, "offset": 3 },
+      "examples": [
+        { "input": 1, "output": 4 },
+        { "input": 2, "output": 6 },
+        { "input": 3, "output": 9 },
+        { "input": 4, "output": 13 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 1,
+      "probeMax": 15,
+      "challenges": [
+        { "input": 5, "expectedOutput": 18 },
+        { "input": 6, "expectedOutput": 24 }
+      ],
+      "ruleExplanation": "Shifted triangular numbers: Output = n × (n + 1) / 2 + 3 (n=5 → 18; n=6 → 24)."
+    },
+    {
+      "id": "beam-stiffness",
+      "title": "Quadratic Beam Stiffness",
+      "prompt": "Doubling a beam's depth quadruples stiffness — this rig follows 2 × n² + 1.",
+      "ruleType": "quadratic",
+      "ruleParams": { "a": 2, "b": 0, "c": 1 },
+      "examples": [
+        { "input": 1, "output": 3 },
+        { "input": 2, "output": 9 },
+        { "input": 3, "output": 19 },
+        { "input": 4, "output": 33 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 12,
+      "challenges": [
+        { "input": 5, "expectedOutput": 51 },
+        { "input": 6, "expectedOutput": 73 }
+      ],
+      "ruleExplanation": "Quadratic stiffness: Output = 2 × n² + 1 (2 × 25 + 1 = 51 and 2 × 36 + 1 = 73)."
+    },
+    {
+      "id": "fibonacci-bracing",
+      "title": "Fibonacci Arch Bracing",
+      "prompt": "Arch ribs follow the Fibonacci sequence shifted upward by 4 main posts.",
+      "ruleType": "fibonacci_offset",
+      "ruleParams": { "f1": 1, "f2": 1, "offset": 4 },
+      "examples": [
+        { "input": 1, "output": 5 },
+        { "input": 3, "output": 6 },
+        { "input": 4, "output": 7 },
+        { "input": 5, "output": 9 },
+        { "input": 6, "output": 12 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 1,
+      "probeMax": 12,
+      "challenges": [
+        { "input": 7, "expectedOutput": 17 },
+        { "input": 8, "expectedOutput": 25 }
+      ],
+      "ruleExplanation": "Shifted Fibonacci: Output = F(n) + 4 (F(7) = 13 → 17 and F(8) = 21 → 25)."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Engineering Scaling Laws, Second Differences & Recursive Growth",
+    "learningGoal": "Apply function discovery to civil engineering concepts across linear, triangular, quadratic, and Fibonacci growth laws.",
+    "discussionPrompts": [
+      "Why does beam stiffness grow quadratically (much faster than linearly) when you make a beam deeper?",
+      "How did checking the differences between outputs distinguish Stage 2 from Stage 3?"
+    ]
+  }
+}

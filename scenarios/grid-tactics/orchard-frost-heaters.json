@@ -1,0 +1,85 @@
+{
+  "id": "orchard-frost-heaters",
+  "engine": "grid-tactics",
+  "mode": "containment",
+  "title": "Orchard Frost Defense",
+  "ageRange": "9-13",
+  "skillTag": "Systems & Civics",
+  "accentColor": "#0284c7",
+  "description": "Place orchard smudge-pots and wind-barriers each turn against a creeping cold-air inversion to protect the heritage pear and cherry blocks.",
+  "defaultSeed": 2806,
+  "width": 7,
+  "height": 6,
+  "actionsPerTurn": 2,
+  "maxTurns": 6,
+  "windDirection": "E",
+  "learningGoal": "Apply thermal barrier placement and terrain choke points to shield spring orchard blossoms from a creeping frost layer.",
+  "winMessage": "Blossoms saved! Both the Heritage Pear and Cherry Blocks stayed warm and frost-free until sunrise.",
+  "loseMessage": "The cold inversion crept into an orchard block before dawn. Use Undo to link your warm smudge-pot line into the stone walls!",
+  "hintText": "Connect the northern stone wall (2,0) down to the central greenhouse walls (3,3)–(3,4) by placing barriers at (2,1), (2,2), (2,3), and sealing the south gap at (3,5).",
+  "completionBadge": "Orchard Guardian",
+  "tiles": [
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall", "label": "Wall" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "hazard" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "protected", "label": "Pears" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "hazard" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall", "label": "Shed" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall", "label": "Shed" },
+      { "terrain": "plain" },
+      { "terrain": "protected", "label": "Cherries" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Microclimate Defense, Barrier Geometry & Turn Forecasting",
+    "learningGoal": "Apply thermal barrier placement and terrain choke points to shield spring orchard blossoms from a creeping frost layer.",
+    "discussionPrompts": [
+      "Why do real Pacific Northwest orchardists use wind machines and heaters on clear spring nights?",
+      "How did anchoring your frost line into the stone wall and shed save precious turns?"
+    ]
+  }
+}

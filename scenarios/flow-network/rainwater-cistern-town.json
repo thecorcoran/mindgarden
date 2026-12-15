@@ -1,0 +1,45 @@
+{
+  "id": "rainwater-cistern-town",
+  "engine": "flow-network",
+  "title": "Desert Cistern Network",
+  "ageRange": "8-12",
+  "skillTag": "Physics & Engineering",
+  "accentColor": "#d97706",
+  "description": "Route roof-catchment rainwater through stone sluices to supply the Orchard, Schoolhouse, and Courtyard Fountain without overflowing channels.",
+  "defaultSeed": 2604,
+  "flowUnit": "L/m",
+  "maxMoves": 4,
+  "learningGoal": "Explore gravity-fed water conservation and stone-channel capacity limits across a desert village cistern grid.",
+  "winMessage": "Desert cisterns balanced! The Orchard, Schoolhouse, and Courtyard Fountain all flow cleanly with zero wasted overflow.",
+  "hintText": "Split the Upper Cistern (18 L/m) into 9 + 9 and the Lower Cistern (12 L/m) into 6 + 6 through the Central Basin so the Orchard receives 15 L/m cleanly.",
+  "completionBadge": "Cistern Steward",
+  "nodes": [
+    { "id": "cis_up", "label": "Upper Cistern", "type": "source", "x": 90, "y": 115, "supply": 18 },
+    { "id": "cis_lo", "label": "Lower Cistern", "type": "source", "x": 90, "y": 325, "supply": 12 },
+    { "id": "j_up", "label": "Upper Sluice", "type": "junction", "x": 270, "y": 115 },
+    { "id": "j_basin", "label": "Central Basin", "type": "junction", "x": 430, "y": 220 },
+    { "id": "j_lo", "label": "Lower Sluice", "type": "junction", "x": 270, "y": 325 },
+    { "id": "sink_school", "label": "Schoolhouse", "type": "sink", "x": 660, "y": 85, "demandMin": 8, "demandMax": 10 },
+    { "id": "sink_orchard", "label": "Date Orchard", "type": "sink", "x": 660, "y": 220, "demandMin": 14, "demandMax": 16 },
+    { "id": "sink_fountain", "label": "Fountain", "type": "sink", "x": 660, "y": 355, "demandMin": 5, "demandMax": 7 }
+  ],
+  "edges": [
+    { "id": "e_cu_ju", "from": "cis_up", "to": "j_up", "capacity": 18, "defaultOpen": true, "toggleable": false },
+    { "id": "e_cl_jl", "from": "cis_lo", "to": "j_lo", "capacity": 12, "defaultOpen": true, "toggleable": false },
+    { "id": "e_ju_sch", "from": "j_up", "to": "sink_school", "capacity": 12, "defaultOpen": true, "toggleable": true },
+    { "id": "e_ju_bas", "from": "j_up", "to": "j_basin", "capacity": 12, "defaultOpen": false, "toggleable": true },
+    { "id": "e_jl_fnt", "from": "j_lo", "to": "sink_fountain", "capacity": 8, "defaultOpen": true, "toggleable": true },
+    { "id": "e_jl_bas", "from": "j_lo", "to": "j_basin", "capacity": 8, "defaultOpen": false, "toggleable": true },
+    { "id": "e_bas_orc", "from": "j_basin", "to": "sink_orchard", "capacity": 16, "defaultOpen": true, "toggleable": true },
+    { "id": "e_bas_sch", "from": "j_basin", "to": "sink_school", "capacity": 8, "defaultOpen": false, "toggleable": true },
+    { "id": "e_bas_fnt", "from": "j_basin", "to": "sink_fountain", "capacity": 8, "defaultOpen": false, "toggleable": true }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Gravity-Channel Flow Splitting & Water Conservation",
+    "learningGoal": "Explore gravity-fed water conservation and stone-channel capacity limits across a desert village cistern grid.",
+    "discussionPrompts": [
+      "How did combining 9 L/m from the Upper Sluice and 6 L/m from the Lower Sluice hydrate the Date Orchard cleanly?",
+      "Why do desert towns design stone cisterns with splitters instead of one wide channel?"
+    ]
+  }
+}

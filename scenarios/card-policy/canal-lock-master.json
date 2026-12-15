@@ -1,0 +1,327 @@
+{
+  "id": "canal-lock-master",
+  "engine": "card-policy",
+  "title": "Erie Canal Lockmaster (1832)",
+  "ageRange": "9-14",
+  "skillTag": "Systems & Civics",
+  "accentColor": "#0369a1",
+  "learningGoal": "Manage 19th-century civil infrastructure by balancing Barge Traffic, Lock Maintenance, Water Level, and Toll Revenue across 12 shipping months.",
+  "description": "Operate a busy 1832 Erie Canal lock station across 12 shipping months. Balance Barge Traffic, Lock Maintenance, Water Level, and Toll Revenue.",
+  "defaultSeed": 1832,
+  "totalTurns": 12,
+  "turnLabel": "Month",
+  "meters": [
+    {
+      "id": "traffic",
+      "label": "Barge Traffic",
+      "icon": "🚤",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Long delays drove merchant barges onto overland turnpikes, leaving our canal basin quiet.",
+      "highFailMessage": "Bumper-to-bumper grain barges jammed the towpath and forced an emergency lock closure."
+    },
+    {
+      "id": "maintenance",
+      "label": "Lock Maintenance",
+      "icon": "🔧",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "A worn oak gate hinge snapped under pressure, closing the lock chamber for repairs.",
+      "highFailMessage": "Nonstop stone repointing blocked the lock gates during peak harvest shipping."
+    },
+    {
+      "id": "water",
+      "label": "Water Level",
+      "icon": "💧",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Summer drought drained the feeder pond below keel depth, stranding loaded wheat barges.",
+      "highFailMessage": "Flooding overtopped the canal berm and washed out sections of the mule towpath."
+    },
+    {
+      "id": "tolls",
+      "label": "Toll Revenue",
+      "icon": "🪙",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "The station ledger ran empty before iron hinges and lime mortar could be ordered.",
+      "highFailMessage": "Steep tolls sparked a petition to the Canal Commissioners for fairer shipping rates."
+    }
+  ],
+  "cards": [
+    {
+      "id": "spring-thaw-flush",
+      "seasonTag": "Spring",
+      "speaker": "Canal Engineer",
+      "title": "Spring Snowmelt Feeder Gate",
+      "prompt": "Melting snow filled the upper feeder creek. Opening the bypass keeps water levels steady while slowing barge lockage briefly.",
+      "choices": [
+        {
+          "id": "open-bypass",
+          "label": "Regulate the feeder gate and inspect the timber sills",
+          "outcomeNote": "Water levels steadied and lock sills look crisp, holding up a few morning barges.",
+          "effects": { "water": 12, "maintenance": 10, "traffic": -10 }
+        },
+        {
+          "id": "rush-barges",
+          "label": "Keep locking barges nonstop to capture early spring tolls",
+          "outcomeNote": "Tolls and traffic surged right out of winter, straining the damp oak gates.",
+          "effects": { "traffic": 14, "tolls": 10, "maintenance": -12 }
+        }
+      ]
+    },
+    {
+      "id": "packet-boat",
+      "seasonTag": "Spring",
+      "speaker": "Packet Captain",
+      "title": "Express Passenger Packet",
+      "prompt": "A fast passenger packet offers a bonus toll to jump ahead of slow lumber rafts.",
+      "choices": [
+        {
+          "id": "express-lockage",
+          "label": "Grant express lockage and collect the bonus toll",
+          "outcomeNote": "Extra silver filled the tollbox, using an extra chamber of precious feeder water.",
+          "effects": { "tolls": 14, "traffic": 8, "water": -12 }
+        },
+        {
+          "id": "wait-turn",
+          "label": "Pair two boats per chamber to conserve canal water",
+          "outcomeNote": "Shared lockages saved thousands of gallons, keeping speeds modest.",
+          "effects": { "water": 14, "maintenance": 6, "tolls": -10 }
+        }
+      ]
+    },
+    {
+      "id": "oak-gates",
+      "seasonTag": "Late Spring",
+      "speaker": "Lock Carpenter",
+      "title": "Seasoned White Oak Beams",
+      "prompt": "A sawmill barge offers heavy white oak timbers to reinforce our upper lock gates.",
+      "choices": [
+        {
+          "id": "buy-oak",
+          "label": "Purchase the white oak and reinforce both gates",
+          "outcomeNote": "Watertight new gates stopped leaks completely, costing a pouch of toll silver.",
+          "effects": { "maintenance": 15, "water": 8, "tolls": -12 }
+        },
+        {
+          "id": "patch-planks",
+          "label": "Caulk the existing planks with pitch and save coin",
+          "outcomeNote": "The tollbox stayed heavy, though small leaks still seeped through the seams.",
+          "effects": { "tolls": 12, "traffic": 6, "maintenance": -10 }
+        }
+      ]
+    },
+    {
+      "id": "grain-convoy",
+      "seasonTag": "Summer",
+      "speaker": "Wheat Merchant",
+      "title": "Western Flour Convoy",
+      "prompt": "Twelve loaded flour barges arrived together. Double-shifting the lock tenders clears the backlog fast.",
+      "choices": [
+        {
+          "id": "double-shift",
+          "label": "Run dawn-to-dusk lockages to clear the flour convoy",
+          "outcomeNote": "Merchants cheered and tolls rolled in, drawing down the upper feeder pond.",
+          "effects": { "traffic": 14, "tolls": 12, "water": -14 }
+        },
+        {
+          "id": "paced-schedule",
+          "label": "Space lockages evenly to protect water depth and gates",
+          "outcomeNote": "Water levels and hinges stayed calm, though captains waited an extra afternoon.",
+          "effects": { "water": 12, "maintenance": 8, "traffic": -12 }
+        }
+      ]
+    },
+    {
+      "id": "mule-towpath",
+      "seasonTag": "Summer",
+      "speaker": "Towpath Overseer",
+      "title": "Gravel Towpath Grading",
+      "prompt": "Ruts along the mule towpath are slowing barges. Graveling the path improves speed at a modest toll cost.",
+      "choices": [
+        {
+          "id": "grade-towpath",
+          "label": "Lay fresh crushed gravel along the mile-long towpath",
+          "outcomeNote": "Smooth footing sped up every barge team and boosted morale, trimming our cash box.",
+          "effects": { "traffic": 12, "maintenance": 10, "tolls": -12 }
+        },
+        {
+          "id": "defer-gravel",
+          "label": "Hold off until autumn and bank our summer tolls",
+          "outcomeNote": "Revenue climbed nicely while muddy ruts slowed heavy lumber barges.",
+          "effects": { "tolls": 14, "water": 4, "traffic": -10 }
+        }
+      ]
+    },
+    {
+      "id": "dry-july",
+      "seasonTag": "Late Summer",
+      "speaker": "Reservoir Keeper",
+      "title": "August Feeder Pond Drought",
+      "prompt": "Two dry weeks lowered our reservoir. We can pump from the lower creek or limit lock cycles to full pairs.",
+      "choices": [
+        {
+          "id": "rent-pump",
+          "label": "Hire a steam pump barge to top up the feeder basin",
+          "outcomeNote": "Deep water kept every keel floating freely, taking a steep bite out of tolls.",
+          "effects": { "water": 16, "traffic": 6, "tolls": -14 }
+        },
+        {
+          "id": "pair-lockages",
+          "label": "Require paired lockages to conserve water for free",
+          "outcomeNote": "Reservoir levels stabilized cleanly while shipping slowed slightly.",
+          "effects": { "water": 12, "tolls": 8, "traffic": -12 }
+        }
+      ]
+    },
+    {
+      "id": "stone-mortar",
+      "seasonTag": "Autumn",
+      "speaker": "Master Mason",
+      "title": "Waterproof Hydraulic Cement",
+      "prompt": "Local kilns perfected waterproof hydraulic cement that seals lock walls against winter frost.",
+      "choices": [
+        {
+          "id": "seal-walls",
+          "label": "Invest in hydraulic cement and seal the stone chamber",
+          "outcomeNote": "Leakage vanished and the masonry looks built for a century, costing toll coin.",
+          "effects": { "maintenance": 16, "water": 8, "tolls": -14 }
+        },
+        {
+          "id": "standard-lime",
+          "label": "Use inexpensive lime mortar and keep the channel open",
+          "outcomeNote": "Traffic and tolls stayed brisk, though damp seams will need extra care later.",
+          "effects": { "traffic": 10, "tolls": 10, "maintenance": -12 }
+        }
+      ]
+    },
+    {
+      "id": "apple-barges",
+      "seasonTag": "Autumn",
+      "speaker": "Orchard Cooperative",
+      "title": "Harvest Cider & Apple Rush",
+      "prompt": "Orchard barges want discounted evening lockages before frost hits the fruit.",
+      "choices": [
+        {
+          "id": "discount-harvest",
+          "label": "Offer reduced evening tolls for perishable apple barges",
+          "outcomeNote": "Brisk traffic delighted valley farmers, trimming our usual toll margin.",
+          "effects": { "traffic": 14, "water": -6, "tolls": -10 }
+        },
+        {
+          "id": "standard-rates",
+          "label": "Keep standard tolls and inspect the lantern posts",
+          "outcomeNote": "Steady revenue funded lock upkeep, though some barges took the river route.",
+          "effects": { "tolls": 14, "maintenance": 8, "traffic": -12 }
+        }
+      ]
+    },
+    {
+      "id": "autumn-rains",
+      "seasonTag": "Late Autumn",
+      "speaker": "Spillway Guard",
+      "title": "October Storm Surge",
+      "prompt": "Heavy rains swelled the feeder creek. Opening the stone waste-weir protects the banks while pausing lock traffic.",
+      "choices": [
+        {
+          "id": "open-weir",
+          "label": "Open the waste-weir and brace the towpath embankments",
+          "outcomeNote": "Both the masonry and water level stayed completely safe during the storm.",
+          "effects": { "water": 10, "maintenance": 12, "traffic": -12 }
+        },
+        {
+          "id": "keep-locking",
+          "label": "Push last-minute barges through before the crest",
+          "outcomeNote": "We collected extra tolls and cleared the basin, testing our water gates hard.",
+          "effects": { "traffic": 12, "tolls": 10, "maintenance": -12 }
+        }
+      ]
+    },
+    {
+      "id": "iron-valves",
+      "seasonTag": "Winter",
+      "speaker": "Blacksmith",
+      "title": "Paddle-Valve Iron Upgrade",
+      "prompt": "Replacing wooden sluice paddles with cast iron speeds up filling the lock chamber.",
+      "choices": [
+        {
+          "id": "cast-iron-valves",
+          "label": "Forge cast-iron sluice paddles for smoother filling",
+          "outcomeNote": "Chambers fill cleanly with less turbulence, costing a slice of toll revenue.",
+          "effects": { "maintenance": 14, "traffic": 8, "tolls": -12 }
+        },
+        {
+          "id": "wooden-paddles",
+          "label": "Stick with timber paddles and save silver for spring",
+          "outcomeNote": "The toll ledger looks sturdy, though wooden paddles wear faster.",
+          "effects": { "tolls": 14, "water": 6, "maintenance": -10 }
+        }
+      ]
+    },
+    {
+      "id": "ice-breakers",
+      "seasonTag": "Winter",
+      "speaker": "Harbor Pilot",
+      "title": "Early Frost Ice-Breaker Boat",
+      "prompt": "Thin skim ice formed overnight. Running the iron-prowed ice-breaker extends shipping one more week.",
+      "choices": [
+        {
+          "id": "break-ice",
+          "label": "Run the ice-breaker to bring late coal barges home",
+          "outcomeNote": "Towns received winter coal and tolls rose, scraping fresh paint off the lock sills.",
+          "effects": { "traffic": 12, "tolls": 12, "maintenance": -10 }
+        },
+        {
+          "id": "drain-early",
+          "label": "Lower the basin gently for winter frost protection",
+          "outcomeNote": "Stone walls and water basins stayed spotless for winter, closing traffic early.",
+          "effects": { "water": 12, "maintenance": 10, "traffic": -10 }
+        }
+      ]
+    },
+    {
+      "id": "annual-audit",
+      "seasonTag": "Late Winter",
+      "speaker": "Canal Commissioner",
+      "title": "Annual Basin Ledger & Inspection",
+      "prompt": "Before spring reopens the Erie Canal, we can invest our surplus in new timber gates or rebate loyal barge crews.",
+      "choices": [
+        {
+          "id": "invest-gates",
+          "label": "Pre-order seasoned oak and hydraulic cement for spring",
+          "outcomeNote": "Our lock station stands ready for another busy, leak-free year!",
+          "effects": { "maintenance": 12, "water": 8, "tolls": -10 }
+        },
+        {
+          "id": "crew-rebate",
+          "label": "Offer a loyalty rebate to returning spring barge captains",
+          "outcomeNote": "Captains booked our route early, boosting traffic and goodwill.",
+          "effects": { "traffic": 12, "tolls": 6, "water": -6 }
+        }
+      ]
+    }
+  ],
+  "winMessage": "Twelve months of smooth lockages on the 1832 Erie Canal! Traffic, masonry, water levels, and tolls all finished in steady balance.",
+  "completionBadge": "Erie Lockmaster",
+  "pedagogy": {
+    "cognitiveSkill": "Infrastructure Systems Thinking & Trade-off Balancing",
+    "learningGoal": "Manage 19th-century civil infrastructure by balancing Barge Traffic, Lock Maintenance, Water Level, and Toll Revenue across 12 shipping months.",
+    "discussionPrompts": [
+      "Why does locking more barges through faster also drain the canal's feeder water supply?",
+      "How did pairing boats in a single lock chamber trade speed for water conservation?"
+    ]
+  }
+}

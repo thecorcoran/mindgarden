@@ -1,0 +1,23 @@
+{
+  "id": "clocktower-pendulum-weights",
+  "engine": "number-balance",
+  "title": "Clocktower Pendulum Weights",
+  "ageRange": "10-14",
+  "skillTag": "Algebraic Thinking",
+  "accentColor": "#92400e",
+  "description": "Solve precision two-pan counterweight equations using brass and lead weights to calibrate a cathedral clock pendulum (19 + 14 units).",
+  "defaultSeed": 2801,
+  "fixedLeftWeights": [19, 14],
+  "availableWeights": [5, 11, 22, 38, 44],
+  "allowLeftPan": true,
+  "hintText": "First total the fixed cathedral weights (19 + 14 = 33). Balance 33 directly on the right pan (22 + 11) OR place a counterweight on the left pan (33 + 5 = 38 or 33 + 11 = 44)!",
+  "completionBadge": "Master Horologist",
+  "pedagogy": {
+    "cognitiveSkill": "Multi-Step Counterweight Algebra & Precision Equivalence",
+    "learningGoal": "Challenges older learners to spot multiple direct and two-sided balance solutions for larger composite numbers.",
+    "discussionPrompts": [
+      "How many distinct balance equations can you construct for 19 + 14 = 33?",
+      "Why do cathedral clockmakers calibrate pendulums using fine counterweight disks?"
+    ]
+  }
+}

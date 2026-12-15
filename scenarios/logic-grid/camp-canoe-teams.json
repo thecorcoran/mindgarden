@@ -1,0 +1,38 @@
+{
+  "id": "camp-canoe-teams",
+  "engine": "logic-grid",
+  "title": "Lake Camp Canoe Teams",
+  "ageRange": "7-10",
+  "skillTag": "Deduction & Logic",
+  "accentColor": "#0284c7",
+  "description": "Use four crisp lakeside clues to match 3 campers with their canoe color and destination island on the 3×3 logic matrix.",
+  "defaultSeed": 2705,
+  "learningGoal": "Build confident deductive reasoning and cross-grid elimination on an approachable 3×3 matrix.",
+  "winMessage": "Paddles up! Every camper, canoe color, and lake island matches the camp counselor's log.",
+  "hintText": "Mark ✓ for Sam in the Red Canoe heading to Pine Island, and Green Canoe heading to Heron Island. Then use Clue 3 to see who paddles the Green Canoe!",
+  "completionBadge": "Lake Scout",
+  "categories": [
+    { "id": "camper", "name": "Camper", "items": ["Sam", "Priya", "Jules"] },
+    { "id": "canoe", "name": "Canoe", "items": ["Red", "Green", "Blue"] },
+    { "id": "island", "name": "Island", "items": ["Pine Island", "Heron Island", "Birch Island"] }
+  ],
+  "clues": [
+    { "id": "c1", "text": "Sam paddles the Red canoe to Pine Island." },
+    { "id": "c2", "text": "The Green canoe is headed to Heron Island." },
+    { "id": "c3", "text": "Priya does not paddle the Green canoe." },
+    { "id": "c4", "text": "The Blue canoe is headed to Birch Island." }
+  ],
+  "solution": [
+    ["Sam", "Red", "Pine Island"],
+    ["Priya", "Blue", "Birch Island"],
+    ["Jules", "Green", "Heron Island"]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "3×3 Elimination, Bijection & Logical Inference",
+    "learningGoal": "Build confident deductive reasoning and cross-grid elimination on an approachable 3×3 matrix.",
+    "discussionPrompts": [
+      "How did Clue 3 prove which canoe Jules is paddling?",
+      "Why do three categories of three items always leave just one possible answer for the final row?"
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "aquarium-filtration-loop",
+  "engine": "flow-network",
+  "title": "Aquarium Filtration Loop",
+  "ageRange": "8-12",
+  "skillTag": "Physics & Engineering",
+  "accentColor": "#0284c7",
+  "description": "Route chilled seawater through bio-filters and valves to supply the Kelp Tank, Otter Pool, and Tidepool Exhibit without exceeding pump flow.",
+  "defaultSeed": 2804,
+  "flowUnit": "L/s",
+  "maxMoves": 4,
+  "learningGoal": "Balance closed-loop seawater filtration across marine habitats while respecting pipe throughput limits.",
+  "winMessage": "Aquarium loop crystal clear! The Kelp Tank, Otter Pool, and Tidepool Exhibit all have fresh chilled seawater with zero pipe overloads.",
+  "hintText": "Split the North Chiller (18 L/s) into 9 + 9 and the South Chiller (12 L/s) into 6 + 6 through the Bio-Filter Hub so the Otter Pool receives 15 L/s cleanly.",
+  "completionBadge": "Marine Aquarist",
+  "nodes": [
+    { "id": "pump_north", "label": "North Chiller", "type": "source", "x": 90, "y": 115, "supply": 18 },
+    { "id": "pump_south", "label": "South Chiller", "type": "source", "x": 90, "y": 325, "supply": 12 },
+    { "id": "j_north", "label": "North Valve", "type": "junction", "x": 270, "y": 115 },
+    { "id": "j_bio", "label": "Bio-Filter Hub", "type": "junction", "x": 430, "y": 220 },
+    { "id": "j_south", "label": "South Valve", "type": "junction", "x": 270, "y": 325 },
+    { "id": "sink_kelp", "label": "Kelp Tank", "type": "sink", "x": 660, "y": 85, "demandMin": 8, "demandMax": 10 },
+    { "id": "sink_otter", "label": "Otter Pool", "type": "sink", "x": 660, "y": 220, "demandMin": 14, "demandMax": 16 },
+    { "id": "sink_tide", "label": "Tidepool", "type": "sink", "x": 660, "y": 355, "demandMin": 5, "demandMax": 7 }
+  ],
+  "edges": [
+    { "id": "e_pn_jn", "from": "pump_north", "to": "j_north", "capacity": 18, "defaultOpen": true, "toggleable": false },
+    { "id": "e_ps_js", "from": "pump_south", "to": "j_south", "capacity": 12, "defaultOpen": true, "toggleable": false },
+    { "id": "e_jn_kelp", "from": "j_north", "to": "sink_kelp", "capacity": 12, "defaultOpen": true, "toggleable": true },
+    { "id": "e_jn_bio", "from": "j_north", "to": "j_bio", "capacity": 12, "defaultOpen": false, "toggleable": true },
+    { "id": "e_js_tide", "from": "j_south", "to": "sink_tide", "capacity": 8, "defaultOpen": true, "toggleable": true },
+    { "id": "e_js_bio", "from": "j_south", "to": "j_bio", "capacity": 8, "defaultOpen": false, "toggleable": true },
+    { "id": "e_bio_otter", "from": "j_bio", "to": "sink_otter", "capacity": 16, "defaultOpen": true, "toggleable": true },
+    { "id": "e_bio_kelp", "from": "j_bio", "to": "sink_kelp", "capacity": 8, "defaultOpen": false, "toggleable": true },
+    { "id": "e_bio_tide", "from": "j_bio", "to": "sink_tide", "capacity": 8, "defaultOpen": false, "toggleable": true }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Closed-Loop Fluid Engineering & Parallel Valve Routing",
+    "learningGoal": "Balance closed-loop seawater filtration across marine habitats while respecting pipe throughput limits.",
+    "discussionPrompts": [
+      "How did combining chilled flow from both pumps at the Bio-Filter Hub meet the Otter Pool's 14–16 L/s need?",
+      "Why do marine aquariums split filtration across multiple pumps instead of one single pipe?"
+    ]
+  }
+}

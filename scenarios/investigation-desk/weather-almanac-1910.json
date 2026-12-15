@@ -1,0 +1,139 @@
+{
+  "id": "weather-almanac-1910",
+  "engine": "investigation-desk",
+  "title": "Almanac Fact-Checker (1910)",
+  "ageRange": "9-13",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#0f766e",
+  "description": "Cross-reference 4 regional storm reports against the Barometer Log and Telegraph Archive to approve accurate entries or flag the exact error.",
+  "defaultSeed": 2507,
+  "deskTitle": "Pacific Weather Almanac — 1910 Proof Desk",
+  "roleBriefing": "Four regional storm stories are ready for the 1910 printing press. Verify each report's pressure reading, date, and wind scale against the Barometer Log and Telegraph Archive.",
+  "passingScore": 4,
+  "learningGoal": "Develop careful journalistic fact-checking by cross-referencing numerical weather logs and historical telegraph dispatches.",
+  "winMessage": "Almanac edition cleared for print! Every weather report is verified with zero errors.",
+  "loseMessage": "A misprinted storm fact slipped into the galley proofs. Check the Barometer Log and Telegraph Archive and try again!",
+  "hintText": "Check three facts on each storm report: (1) does the barometer pressure match a storm or clear sky, (2) does the storm date match the Telegraph Archive, and (3) does the wind speed match the Beaufort scale?",
+  "completionBadge": "Chief Fact-Checker",
+  "referenceDocs": [
+    {
+      "id": "barometer-log",
+      "title": "Barometer & Wind Key",
+      "sections": [
+        {
+          "heading": "Barometric Pressure Guide",
+          "items": [
+            "Severe Storm Low: 28.80 to 29.40 inches of mercury.",
+            "Fair Clear High: 30.10 to 30.50 inches (never produces a severe gale)."
+          ]
+        },
+        {
+          "heading": "Beaufort Wind Scale",
+          "items": [
+            "Gentle Breeze (Force 3): 8–12 mph.",
+            "Whole Gale (Force 10): 55–63 mph."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "telegraph-archive",
+      "title": "1910 Telegraph Archive",
+      "sections": [
+        {
+          "heading": "Confirmed 1910 Storm Dates",
+          "items": [
+            "January 18, 1910: Astoria Coastal Gale (29.10 inHg, Force 10).",
+            "March 4, 1910: Spokane Late Blizzard (snowfall 14 inches).",
+            "July 22, 1910: Willamette Valley Heat Wave — zero rainfall statewide."
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "astoria-gale",
+      "title": "Report #1 — Astoria Winter Gale",
+      "subtitle": "Coastal Edition — January Entry",
+      "fields": [
+        { "label": "Date", "value": "January 18, 1910" },
+        { "label": "Barometer", "value": "29.10 inHg (Low)" },
+        { "label": "Wind Reading", "value": "58 mph (Force 10 Whole Gale)" },
+        { "label": "Summary", "value": "Heavy coastal gale drove high surf across the jetty." }
+      ],
+      "correctVerdict": "approve",
+      "flagReasons": [
+        { "id": "pressure-error", "label": "Barometer reading contradicts a severe storm" },
+        { "id": "date-error", "label": "Weather event contradicts the Telegraph Archive for that date" },
+        { "id": "wind-error", "label": "Wind speed does not match the claimed Beaufort scale" }
+      ],
+      "explanation": "Approved: January 18, 1910 matches the Astoria Coastal Gale in the Telegraph Archive, 29.10 inHg is a true storm low, and 58 mph sits squarely in Force 10 (55–63 mph)."
+    },
+    {
+      "id": "tacoma-squall",
+      "title": "Report #2 — Tacoma Barometer Spike",
+      "subtitle": "Puget Sound Edition — February Entry",
+      "fields": [
+        { "label": "Date", "value": "February 11, 1910" },
+        { "label": "Barometer", "value": "30.42 inHg" },
+        { "label": "Wind Reading", "value": "56 mph (Force 10 Whole Gale)" },
+        { "label": "Summary", "value": "Severe low-pressure cyclone battered the harbor." }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "pressure-error",
+      "flagReasons": [
+        { "id": "pressure-error", "label": "Barometer reading contradicts a severe storm" },
+        { "id": "date-error", "label": "Weather event contradicts the Telegraph Archive for that date" },
+        { "id": "wind-error", "label": "Wind speed does not match the claimed Beaufort scale" }
+      ],
+      "explanation": "Flagged (Pressure Error): 30.42 inHg is a Fair Clear High (30.10–30.50 inHg), which never accompanies a severe low-pressure cyclone."
+    },
+    {
+      "id": "willamette-downpour",
+      "title": "Report #3 — July Valley Cloudburst",
+      "subtitle": "Farm Edition — Summer Entry",
+      "fields": [
+        { "label": "Date", "value": "July 22, 1910" },
+        { "label": "Barometer", "value": "29.35 inHg" },
+        { "label": "Wind Reading", "value": "10 mph (Force 3 Gentle Breeze)" },
+        { "label": "Summary", "value": "Four inches of torrential rain flooded Willamette orchards." }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "date-error",
+      "flagReasons": [
+        { "id": "pressure-error", "label": "Barometer reading contradicts a severe storm" },
+        { "id": "date-error", "label": "Weather event contradicts the Telegraph Archive for that date" },
+        { "id": "wind-error", "label": "Wind speed does not match the claimed Beaufort scale" }
+      ],
+      "explanation": "Flagged (Date Error): The 1910 Telegraph Archive records July 22 as the Willamette Valley Heat Wave with zero rainfall statewide."
+    },
+    {
+      "id": "spokane-breeze",
+      "title": "Report #4 — Spokane March Gale",
+      "subtitle": "Inland Edition — Spring Entry",
+      "fields": [
+        { "label": "Date", "value": "March 4, 1910" },
+        { "label": "Barometer", "value": "29.25 inHg" },
+        { "label": "Wind Reading", "value": "10 mph (Force 10 Whole Gale)" },
+        { "label": "Summary", "value": "Late winter blizzard dropped 14 inches of snow." }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "wind-error",
+      "flagReasons": [
+        { "id": "pressure-error", "label": "Barometer reading contradicts a severe storm" },
+        { "id": "date-error", "label": "Weather event contradicts the Telegraph Archive for that date" },
+        { "id": "wind-error", "label": "Wind speed does not match the claimed Beaufort scale" }
+      ],
+      "explanation": "Flagged (Wind Error): 10 mph is a Force 3 Gentle Breeze (8–12 mph), not a Force 10 Whole Gale (55–63 mph)."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Scientific Fact-Checking & Multi-Document Cross-Referencing",
+    "learningGoal": "Develop careful journalistic fact-checking by cross-referencing numerical weather logs and historical telegraph dispatches.",
+    "discussionPrompts": [
+      "Why does a high barometer reading (30.42 inHg) signal calm clear weather rather than a storm?",
+      "Which single mismatched detail caught the error in Report #4?"
+    ]
+  }
+}

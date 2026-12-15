@@ -1,0 +1,41 @@
+{
+  "id": "natural-history-wings",
+  "engine": "logic-grid",
+  "title": "Natural History Museum Wings",
+  "ageRange": "9-13",
+  "skillTag": "Deduction & Logic",
+  "accentColor": "#7c3aed",
+  "description": "Use six museum clues to match 4 curators with their fossil hall and opening hour on the 4×4 logic matrix.",
+  "defaultSeed": 2605,
+  "learningGoal": "Strengthen 4×4 deductive reasoning and schedule elimination across curators, exhibits, and opening times.",
+  "winMessage": "Museum wings ready for visitors! Every curator, fossil hall, and opening hour is verified.",
+  "hintText": "Start with Dr. Chen (Trilobite Hall at 10:00 AM) and Dr. Alvarez (9:00 AM → Ice Age Hall). Then use Clue 4 to place Dr. Sato in the Dinosaur Hall at 11:00 AM!",
+  "completionBadge": "Head Curator",
+  "categories": [
+    { "id": "curator", "name": "Curator", "items": ["Dr. Alvarez", "Dr. Chen", "Dr. Sato", "Dr. Novak"] },
+    { "id": "hall", "name": "Fossil Hall", "items": ["Ice Age", "Trilobite", "Dinosaur", "Marine Reef"] },
+    { "id": "hour", "name": "Opening", "items": ["9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM"] }
+  ],
+  "clues": [
+    { "id": "c1", "text": "Dr. Chen opens the Trilobite Hall at 10:00 AM." },
+    { "id": "c2", "text": "The Ice Age Hall opens at 9:00 AM." },
+    { "id": "c3", "text": "Dr. Alvarez opens a hall at 9:00 AM." },
+    { "id": "c4", "text": "Dr. Sato leads the Dinosaur Hall, which does not open at 12:00 PM." },
+    { "id": "c5", "text": "Dr. Novak opens the Marine Reef Hall." },
+    { "id": "c6", "text": "The Marine Reef Hall opens at 12:00 PM." }
+  ],
+  "solution": [
+    ["Dr. Alvarez", "Ice Age", "9:00 AM"],
+    ["Dr. Chen", "Trilobite", "10:00 AM"],
+    ["Dr. Sato", "Dinosaur", "11:00 AM"],
+    ["Dr. Novak", "Marine Reef", "12:00 PM"]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "4×4 Transitive Chaining & Schedule Elimination",
+    "learningGoal": "Strengthen 4×4 deductive reasoning and schedule elimination across curators, exhibits, and opening times.",
+    "discussionPrompts": [
+      "How did combining Clues 2 and 3 match Dr. Alvarez to the Ice Age Hall?",
+      "Once three halls were assigned hours, how did elimination lock in the Dinosaur Hall at 11:00 AM?"
+    ]
+  }
+}

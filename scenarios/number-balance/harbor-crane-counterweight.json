@@ -1,0 +1,23 @@
+{
+  "id": "harbor-crane-counterweight",
+  "engine": "number-balance",
+  "title": "Harbor Crane Counterweight",
+  "ageRange": "8-12",
+  "skillTag": "Algebraic Thinking",
+  "accentColor": "#0369a1",
+  "description": "Balance stone blocks (15 + 10 units) and iron counterweights on the shipyard lever scale to hoist cargo safely.",
+  "defaultSeed": 2701,
+  "fixedLeftWeights": [15, 10],
+  "availableWeights": [4, 7, 18, 29, 32],
+  "allowLeftPan": true,
+  "hintText": "Add the two granite blocks first (15 + 10 = 25). Balance 25 directly (18 + 7) or place a counterweight on the left pan (25 + 4 = 29 or 25 + 7 = 32).",
+  "completionBadge": "Crane Operator",
+  "pedagogy": {
+    "cognitiveSkill": "Lever Equilibrium & Two-Sided Algebraic Balance",
+    "learningGoal": "Connects physical crane counterweights to solving additive and two-sided balance equations.",
+    "discussionPrompts": [
+      "Why do real harbor and construction cranes use heavy counterweights on the back arm?",
+      "How many different ways can you balance 15 + 10 with these five iron weights?"
+    ]
+  }
+}

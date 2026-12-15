@@ -1,0 +1,23 @@
+{
+  "id": "geology-mineral-scales",
+  "engine": "number-balance",
+  "title": "Mineral Density Scales",
+  "ageRange": "9-14",
+  "skillTag": "Algebraic Thinking",
+  "accentColor": "#4f46e5",
+  "description": "Place quartz, pyrite, and copper reference weights across both scale pans to balance a 22-unit geode specimen.",
+  "defaultSeed": 2601,
+  "fixedLeftWeights": [22],
+  "availableWeights": [6, 9, 13, 28, 31],
+  "allowLeftPan": true,
+  "hintText": "Balance 22 directly on the right pan (13 + 9 = 22) or place a counterweight on the left pan (22 + 6 = 28 or 22 + 9 = 31)!",
+  "completionBadge": "Mineral Assayer",
+  "pedagogy": {
+    "cognitiveSkill": "Two-Sided Algebraic Balance & Reference Equations",
+    "learningGoal": "Builds comfort switching between direct addition and two-sided counterweight equations (22 + x = y).",
+    "discussionPrompts": [
+      "How many different balance equations can you form with the 22-unit geode and these five mineral weights?",
+      "Why does adding 6 to the left pan and putting 28 on the right pan prove the geode weighs 22?"
+    ]
+  }
+}

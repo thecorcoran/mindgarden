@@ -1,0 +1,38 @@
+{
+  "id": "farmers-market-stalls",
+  "engine": "logic-grid",
+  "title": "Saturday Market Stalls",
+  "ageRange": "7-10",
+  "skillTag": "Deduction & Logic",
+  "accentColor": "#16a34a",
+  "description": "Use four crisp market clues to match 3 local growers with their harvest crop and canopy color on the 3×3 logic matrix.",
+  "defaultSeed": 2505,
+  "learningGoal": "Practice 3×3 deductive elimination and transitive matching with friendly everyday clues.",
+  "winMessage": "Market square ready! Every grower, harvest crop, and colored canopy is matched cleanly.",
+  "hintText": "Start with Hannah under the Blue Canopy with Honey, and Peaches under the Yellow Canopy. Then use Clue 3 to see who brings the Peaches!",
+  "completionBadge": "Market Organizer",
+  "categories": [
+    { "id": "grower", "name": "Grower", "items": ["Hannah", "Omar", "Tessa"] },
+    { "id": "crop", "name": "Crop", "items": ["Honey", "Peaches", "Berries"] },
+    { "id": "canopy", "name": "Canopy", "items": ["Blue", "Yellow", "Green"] }
+  ],
+  "clues": [
+    { "id": "c1", "text": "Hannah sells Honey under the Blue canopy." },
+    { "id": "c2", "text": "The Peaches stall has a Yellow canopy." },
+    { "id": "c3", "text": "Omar does not sell Peaches." },
+    { "id": "c4", "text": "The Berries are under the Green canopy." }
+  ],
+  "solution": [
+    ["Hannah", "Honey", "Blue"],
+    ["Omar", "Berries", "Green"],
+    ["Tessa", "Peaches", "Yellow"]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "3×3 Deductive Elimination & Bijection",
+    "learningGoal": "Practice 3×3 deductive elimination and transitive matching with friendly everyday clues.",
+    "discussionPrompts": [
+      "How did knowing Omar does not sell Peaches immediately tell you who runs the Yellow canopy?",
+      "Why is checking off clues one by one helpful on a logic grid?"
+    ]
+  }
+}

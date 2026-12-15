@@ -1,0 +1,327 @@
+{
+  "id": "civic-library-director",
+  "engine": "card-policy",
+  "title": "Public Library Director",
+  "ageRange": "8-13",
+  "skillTag": "Systems & Civics",
+  "accentColor": "#7c3aed",
+  "learningGoal": "Balance Book Collection, Quiet Study Space, Youth Workshops, and Operating Budget across 12 community quarters.",
+  "description": "Lead a beloved neighborhood public library across 12 quarters. Keep Book Collection, Quiet Study Space, Youth Workshops, and Operating Budget in steady balance.",
+  "defaultSeed": 2803,
+  "totalTurns": 12,
+  "turnLabel": "Quarter",
+  "meters": [
+    {
+      "id": "books",
+      "label": "Book Collection",
+      "icon": "📚",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Worn-out shelves and missing new releases left readers waiting months for popular titles.",
+      "highFailMessage": "Overflowing book carts filled the reading aisles before extra shelving could be built."
+    },
+    {
+      "id": "study",
+      "label": "Quiet Study",
+      "icon": "🕯️",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Busy hallways and noisy work tables left students with nowhere calm to read and focus.",
+      "highFailMessage": "Overly strict silence rules discouraged young families from visiting the children's wing."
+    },
+    {
+      "id": "workshops",
+      "label": "Youth Workshops",
+      "icon": "🎨",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Cancelled story hours and robotics clubs left neighborhood kids looking elsewhere after school.",
+      "highFailMessage": "Back-to-back workshops every afternoon stretched librarians thin and crowded the study tables."
+    },
+    {
+      "id": "budget",
+      "label": "Operating Budget",
+      "icon": "🪙",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "The library fund ran empty before winter heating and new book orders could be paid.",
+      "highFailMessage": "Leaving annual civic funds unspent prompted the town council to trim next year's library grant."
+    }
+  ],
+  "cards": [
+    {
+      "id": "science-books",
+      "seasonTag": "Spring",
+      "speaker": "Children's Librarian",
+      "title": "Illustrated Science Collection",
+      "prompt": "Students are asking for fresh illustrated atlases and nature field guides. Buying the whole set enriches shelves at a clear budget cost.",
+      "choices": [
+        {
+          "id": "buy-science-set",
+          "label": "Order the full set of illustrated science and nature books",
+          "outcomeNote": "Curious young readers packed the tables with atlases, trimming our quarterly budget.",
+          "effects": { "books": 15, "study": 6, "budget": -12 }
+        },
+        {
+          "id": "interlibrary-loan",
+          "label": "Use interlibrary loans and save funds for summer clubs",
+          "outcomeNote": "Budget reserves stayed strong for workshops, though waitlists grew slightly longer.",
+          "effects": { "budget": 12, "workshops": 6, "books": -10 }
+        }
+      ]
+    },
+    {
+      "id": "acoustic-panels",
+      "seasonTag": "Spring",
+      "speaker": "Facility Steward",
+      "title": "Reading Room Acoustic Panels",
+      "prompt": "Installing soft wool acoustic panels separates the lively youth room from the quiet study hall.",
+      "choices": [
+        {
+          "id": "install-panels",
+          "label": "Install wool acoustic panels and cozy study lamps",
+          "outcomeNote": "Both study rooms and youth clubs thrived side by side in comfort, costing budget coin.",
+          "effects": { "study": 15, "workshops": 6, "budget": -12 }
+        },
+        {
+          "id": "rotate-hours",
+          "label": "Alternate quiet hours and workshop hours to save funds",
+          "outcomeNote": "Our fund grew comfortably, though families had to watch the clock more closely.",
+          "effects": { "budget": 14, "books": 4, "study": -10 }
+        }
+      ]
+    },
+    {
+      "id": "coding-club",
+      "seasonTag": "Summer",
+      "speaker": "Youth Coordinator",
+      "title": "Summer Maker & Coding Club",
+      "prompt": "Neighborhood kids want a free weekly robotics and origami club in the main hall.",
+      "choices": [
+        {
+          "id": "launch-maker-club",
+          "label": "Host the weekly Maker & Coding Club with free craft kits",
+          "outcomeNote": "Laughter and clever inventions filled Tuesday afternoons, adding gentle bustle near the study desks.",
+          "effects": { "workshops": 16, "budget": -10, "study": -8 }
+        },
+        {
+          "id": "quiet-reading-challenge",
+          "label": "Run a quiet summer reading bookmark challenge instead",
+          "outcomeNote": "Peaceful reading tables and book checkouts soared while maker kids waited for autumn.",
+          "effects": { "study": 12, "books": 10, "workshops": -12 }
+        }
+      ]
+    },
+    {
+      "id": "book-sale",
+      "seasonTag": "Summer",
+      "speaker": "Friends of the Library",
+      "title": "Lawn Book Sale & Fundraiser",
+      "prompt": "Volunteers want to host a sunny lawn book sale of duplicate copies to raise funds for the library.",
+      "choices": [
+        {
+          "id": "host-book-sale",
+          "label": "Host the Friends of the Library lawn book sale",
+          "outcomeNote": "Neighbors filled tote bags and refilled our budget, trimming duplicate shelf stock slightly.",
+          "effects": { "budget": 16, "workshops": 6, "books": -10 }
+        },
+        {
+          "id": "keep-duplicates",
+          "label": "Keep duplicate copies on classroom loan shelves instead",
+          "outcomeNote": "Teachers loved having extra class sets ready, while our cash box stayed modest.",
+          "effects": { "books": 14, "study": 6, "budget": -10 }
+        }
+      ]
+    },
+    {
+      "id": "tutoring-alcoves",
+      "seasonTag": "Autumn",
+      "speaker": "High School Principal",
+      "title": "After-School Homework Alcoves",
+      "prompt": "Adding dedicated oak study carrels gives middle-schoolers a calm place to focus after school.",
+      "choices": [
+        {
+          "id": "build-carrels",
+          "label": "Add oak study carrels and warm brass desk lamps",
+          "outcomeNote": "Students flocked to the cozy quiet alcoves, dipping into our quarterly budget.",
+          "effects": { "study": 15, "books": 6, "budget": -12 }
+        },
+        {
+          "id": "open-tables",
+          "label": "Keep open group tables for lively story-and-art workshops",
+          "outcomeNote": "Youth workshops expanded nicely and saved funds, making the room livelier.",
+          "effects": { "workshops": 14, "budget": 8, "study": -12 }
+        }
+      ]
+    },
+    {
+      "id": "book-repair",
+      "seasonTag": "Autumn",
+      "speaker": "Archivist",
+      "title": "Classic Binding Restoration",
+      "prompt": "Beloved adventure novels and local history atlases need fresh linen bindings to survive another decade.",
+      "choices": [
+        {
+          "id": "rebind-classics",
+          "label": "Hire a local bookbinder to restore our cherished volumes",
+          "outcomeNote": "Crisp linen spines brightened the stacks and delighted readers, costing budget coin.",
+          "effects": { "books": 16, "study": 6, "budget": -14 }
+        },
+        {
+          "id": "tape-and-save",
+          "label": "Patch covers in-house and preserve funds for winter programs",
+          "outcomeNote": "Budget reserves rose nicely for workshops, though older books looked well-loved.",
+          "effects": { "budget": 14, "workshops": 8, "books": -12 }
+        }
+      ]
+    },
+    {
+      "id": "chess-saturdays",
+      "seasonTag": "Late Autumn",
+      "speaker": "Community Volunteer",
+      "title": "Intergenerational Chess Saturdays",
+      "prompt": "Retired neighbors offer to teach kids chess every Saturday morning in the mezzanine.",
+      "choices": [
+        {
+          "id": "host-chess",
+          "label": "Welcome Intergenerational Chess Saturdays with wooden boards",
+          "outcomeNote": "Quiet concentration and joyful friendships blossomed across ages!",
+          "effects": { "workshops": 14, "study": 8, "budget": -8 }
+        },
+        {
+          "id": "reading-only",
+          "label": "Reserve Saturday mornings strictly for solo silent study",
+          "outcomeNote": "Absolute stillness reigned upstairs while volunteers looked for another venue.",
+          "effects": { "study": 12, "budget": 8, "workshops": -12 }
+        }
+      ]
+    },
+    {
+      "id": "civic-grant",
+      "seasonTag": "Winter",
+      "speaker": "Town Treasurer",
+      "title": "Municipal Literacy Grant",
+      "prompt": "The town offers a winter literacy grant if we host a community reading fair.",
+      "choices": [
+        {
+          "id": "host-reading-fair",
+          "label": "Host the winter reading fair and claim the full grant",
+          "outcomeNote": "Grant funds poured in and kids loved the author talks, making the hall bustling for a week.",
+          "effects": { "budget": 16, "workshops": 10, "study": -12 }
+        },
+        {
+          "id": "skip-fair",
+          "label": "Keep winter exams week completely quiet and serene",
+          "outcomeNote": "Exam students thanked us warmly while we passed up the municipal bonus.",
+          "effects": { "study": 14, "books": 6, "budget": -10 }
+        }
+      ]
+    },
+    {
+      "id": "audiobook-shelf",
+      "seasonTag": "Winter",
+      "speaker": "Accessibility Lead",
+      "title": "Large-Print & Audiobook Wing",
+      "prompt": "Adding large-print books and cozy listening stations opens stories to every age and reading style.",
+      "choices": [
+        {
+          "id": "add-accessible-books",
+          "label": "Stock large-print editions and quiet headphone stations",
+          "outcomeNote": "Every generation felt welcome in the stacks, using a clear slice of budget.",
+          "effects": { "books": 15, "study": 8, "budget": -14 }
+        },
+        {
+          "id": "small-trial",
+          "label": "Start with a tiny shelf and save funds for spring workshops",
+          "outcomeNote": "Our budget climbed steadily while readers waited for more large-print titles.",
+          "effects": { "budget": 14, "workshops": 6, "books": -10 }
+        }
+      ]
+    },
+    {
+      "id": "story-theater",
+      "seasonTag": "Late Winter",
+      "speaker": "Puppetry Guild",
+      "title": "Rainy-Day Folktale Puppetry",
+      "prompt": "Local artists offer to perform world folktales for young readers on rainy afternoons.",
+      "choices": [
+        {
+          "id": "host-puppetry",
+          "label": "Host the folktale theater and tie it to our folklore shelves",
+          "outcomeNote": "Kids checked out every folktale book afterwards, adding cheerful noise for an hour.",
+          "effects": { "workshops": 15, "books": 8, "study": -10, "budget": -6 }
+        },
+        {
+          "id": "quiet-cocoa-hours",
+          "label": "Keep the afternoon quiet for rainy-day reading and homework",
+          "outcomeNote": "Peaceful study rooms and tidy budgets held steady through the rain.",
+          "effects": { "study": 14, "budget": 10, "workshops": -12 }
+        }
+      ]
+    },
+    {
+      "id": "seed-library-drawer",
+      "seasonTag": "Spring",
+      "speaker": "Garden Club",
+      "title": "Heirloom Seed & Nature Drawer",
+      "prompt": "Converting an old card catalog into a free Seed Library draws families and earns a small neighborhood sponsorship.",
+      "choices": [
+        {
+          "id": "open-seed-drawer",
+          "label": "Launch the Seed Library drawer with gardening books",
+          "outcomeNote": "Sponsors chipped in and families borrowed gardening guides all spring!",
+          "effects": { "books": 10, "budget": 12, "workshops": 6, "study": -8 }
+        },
+        {
+          "id": "expand-reading-nook",
+          "label": "Place two quiet cushioned window seats in that alcove instead",
+          "outcomeNote": "Sunlit window seats became the favorite peaceful reading spot in town.",
+          "effects": { "study": 14, "books": 6, "workshops": -8 }
+        }
+      ]
+    },
+    {
+      "id": "annual-celebration",
+      "seasonTag": "Spring",
+      "speaker": "Library Board",
+      "title": "Annual Community Bookmark Day",
+      "prompt": "To close a wonderful year, we can print keepsake bookmarks with new books or host a neighborhood author evening.",
+      "choices": [
+        {
+          "id": "new-book-showcase",
+          "label": "Stock fresh spring releases and cozy study tables",
+          "outcomeNote": "Gleaming shelves and calm reading spaces cap off an inspiring library year!",
+          "effects": { "books": 10, "study": 10, "budget": -8 }
+        },
+        {
+          "id": "author-evening",
+          "label": "Host a joyful neighborhood author-and-illustrator evening",
+          "outcomeNote": "Readers of every age celebrated together under the library lamps!",
+          "effects": { "workshops": 12, "books": 6, "budget": -6 }
+        }
+      ]
+    }
+  ],
+  "winMessage": "Three thriving years (12 quarters) at the helm of the Public Library! Books, quiet study, youth workshops, and community finances all flourished together.",
+  "completionBadge": "Chief Librarian",
+  "pedagogy": {
+    "cognitiveSkill": "Civic Stewardship, Space-Sharing Trade-offs & Public Budgeting",
+    "learningGoal": "Balance Book Collection, Quiet Study Space, Youth Workshops, and Operating Budget across 12 community quarters.",
+    "discussionPrompts": [
+      "How do real public libraries balance lively children's workshops with quiet study rooms?",
+      "Which decision helped more than one library goal at the same time?"
+    ]
+  }
+}

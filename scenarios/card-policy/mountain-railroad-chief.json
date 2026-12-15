@@ -1,0 +1,327 @@
+{
+  "id": "mountain-railroad-chief",
+  "engine": "card-policy",
+  "title": "Alpine Railroad Chief",
+  "ageRange": "10-14",
+  "skillTag": "Systems & Civics",
+  "accentColor": "#475569",
+  "learningGoal": "Balance Track Safety, Coal Supply, Timetable Punctuality, and Town Support across 12 winter mountain passes.",
+  "description": "Direct a historic mountain railway through 12 winter passes. Keep Track Safety, Coal Supply, Timetable Punctuality, and Town Support in steady balance.",
+  "defaultSeed": 2603,
+  "totalTurns": 12,
+  "turnLabel": "Pass",
+  "meters": [
+    {
+      "id": "safety",
+      "label": "Track Safety",
+      "icon": "🛤️",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Loose rail spikes and icy switches forced an emergency suspension of mountain service.",
+      "highFailMessage": "Endless safety crawls stalled freight deliveries until every siding backed up."
+    },
+    {
+      "id": "coal",
+      "label": "Coal Supply",
+      "icon": "🪨",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "The summit coaling tower ran dry before the midwinter mail train could climb the grade.",
+      "highFailMessage": "Overflowing coal bins crowded the depot yard and delayed passenger boarding."
+    },
+    {
+      "id": "punctuality",
+      "label": "Punctuality",
+      "icon": "⏱️",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Missed connections across three mountain valleys broke the winter mail contract.",
+      "highFailMessage": "Rushing every steep descent left crews exhausted and strained locomotive brakes."
+    },
+    {
+      "id": "support",
+      "label": "Town Support",
+      "icon": "🏘️",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Mountain villages lost trust in the line and petitioned the territory for a rival road.",
+      "highFailMessage": "Adding unscheduled flag-stops at every cabin stretched crews past winter limits."
+    }
+  ],
+  "cards": [
+    {
+      "id": "rotary-plow",
+      "seasonTag": "Early Winter",
+      "speaker": "Track Foreman",
+      "title": "Rotary Snowplow Run",
+      "prompt": "Overnight drifts buried the high switchbacks. Running the heavy rotary plow clears the line safely while burning lots of coal.",
+      "choices": [
+        {
+          "id": "run-plow",
+          "label": "Dispatch the rotary snowplow ahead of the mail train",
+          "outcomeNote": "Gleaming clear rails kept every wheel safe and on time, dipping into our coal bins.",
+          "effects": { "safety": 14, "punctuality": 8, "coal": -14 }
+        },
+        {
+          "id": "shovel-crews",
+          "label": "Send hand-shovel crews to save locomotive coal",
+          "outcomeNote": "Coal reserves stayed comfortable, though the morning express arrived late.",
+          "effects": { "coal": 12, "support": 6, "punctuality": -12 }
+        }
+      ]
+    },
+    {
+      "id": "coal-contract",
+      "seasonTag": "Early Winter",
+      "speaker": "Depot Agent",
+      "title": "Valley Coal Freight",
+      "prompt": "We can run an extra coal-hauler up to the summit tower or prioritize the valley passenger coaches.",
+      "choices": [
+        {
+          "id": "haul-coal",
+          "label": "Run a dedicated coal train up to the summit bins",
+          "outcomeNote": "Summit coal bunkers filled to the brim, delaying afternoon commuter coaches.",
+          "effects": { "coal": 15, "safety": 6, "punctuality": -10, "support": -4 }
+        },
+        {
+          "id": "passenger-priority",
+          "label": "Give passenger coaches right-of-way on schedule",
+          "outcomeNote": "Villagers cheered our crisp timetable while coal bins dropped another notch.",
+          "effects": { "punctuality": 12, "support": 10, "coal": -12 }
+        }
+      ]
+    },
+    {
+      "id": "trestle-bolts",
+      "seasonTag": "December",
+      "speaker": "Bridge Inspector",
+      "title": "Canyon Trestle Inspection",
+      "prompt": "Frost expanded two bolts on Pine Gorge Trestle. Halting trains for two hours fixes it permanently.",
+      "choices": [
+        {
+          "id": "tighten-trestle",
+          "label": "Hold trains and tighten every trestle bolt properly",
+          "outcomeNote": "The bridge stands rock-solid for winter storms, costing timetable minutes.",
+          "effects": { "safety": 16, "support": 6, "punctuality": -12 }
+        },
+        {
+          "id": "slow-order",
+          "label": "Post a slow order and keep trains moving on time",
+          "outcomeNote": "The timetable held steady and saved coal, leaving the bridge due for full repair.",
+          "effects": { "punctuality": 12, "coal": 8, "safety": -12 }
+        }
+      ]
+    },
+    {
+      "id": "holiday-mail",
+      "seasonTag": "December",
+      "speaker": "Postmaster",
+      "title": "Holiday Parcel Express",
+      "prompt": "Double mailbags arrived for every alpine town. Coupling an extra boiler car ensures on-time arrival.",
+      "choices": [
+        {
+          "id": "double-header",
+          "label": "Couple a second locomotive to deliver every parcel on time",
+          "outcomeNote": "Joyful families received every letter right on schedule, burning heavy coal.",
+          "effects": { "punctuality": 14, "support": 12, "coal": -15 }
+        },
+        {
+          "id": "split-deliveries",
+          "label": "Split deliveries across two lighter runs to conserve fuel",
+          "outcomeNote": "Fuel bins and brakes stayed calm, though a few parcels arrived a day late.",
+          "effects": { "coal": 12, "safety": 8, "support": -10 }
+        }
+      ]
+    },
+    {
+      "id": "school-whistle",
+      "seasonTag": "January",
+      "speaker": "Town Mayor",
+      "title": "Flag-Stop for Summit School",
+      "prompt": "Snowed-in ranch families ask for a brief morning flag-stop so kids can ride the heated coach to school.",
+      "choices": [
+        {
+          "id": "add-flag-stop",
+          "label": "Add the heated morning school flag-stop",
+          "outcomeNote": "Town goodwill soared across the valley, adding five minutes to the morning run.",
+          "effects": { "support": 15, "safety": 4, "punctuality": -10 }
+        },
+        {
+          "id": "keep-express",
+          "label": "Keep the express timetable non-stop through the gorge",
+          "outcomeNote": "The clockwork schedule impressed shippers, though valley parents were disappointed.",
+          "effects": { "punctuality": 14, "coal": 6, "support": -12 }
+        }
+      ]
+    },
+    {
+      "id": "boiler-tubes",
+      "seasonTag": "January",
+      "speaker": "Chief Mechanic",
+      "title": "Boiler Flue Cleaning",
+      "prompt": "Soot inside the boiler tubes wastes coal. Pulling Locomotive #7 into the roundhouse boosts fuel efficiency.",
+      "choices": [
+        {
+          "id": "clean-flues",
+          "label": "Clean the boiler tubes in the roundhouse overnight",
+          "outcomeNote": "Clean flues stretched our coal supply and improved safety, trimming morning departures.",
+          "effects": { "coal": 14, "safety": 10, "punctuality": -12 }
+        },
+        {
+          "id": "keep-in-service",
+          "label": "Keep #7 hauling express coaches until February",
+          "outcomeNote": "Schedules ran like clockwork while the smoky boiler burned extra fuel.",
+          "effects": { "punctuality": 14, "support": 6, "coal": -12 }
+        }
+      ]
+    },
+    {
+      "id": "avalanche-shed",
+      "seasonTag": "February",
+      "speaker": "Civil Engineer",
+      "title": "Timber Snowshed Bracing",
+      "prompt": "Heavy snowpack looms above Milepost 14. Bracing the timber snowshed guarantees safe passage.",
+      "choices": [
+        {
+          "id": "brace-shed",
+          "label": "Send work trains to reinforce the timber snowshed",
+          "outcomeNote": "The snowshed deflected a slide cleanly, using coal and delaying one freight.",
+          "effects": { "safety": 16, "support": 6, "coal": -10, "punctuality": -6 }
+        },
+        {
+          "id": "spotter-watch",
+          "label": "Post lookout spotters and keep regular coal trains rolling",
+          "outcomeNote": "Coal and schedules stayed strong, though the older shed creaked under drifts.",
+          "effects": { "coal": 12, "punctuality": 10, "safety": -14 }
+        }
+      ]
+    },
+    {
+      "id": "medical-sled",
+      "seasonTag": "February",
+      "speaker": "Mountain Doctor",
+      "title": "Urgent Medicine Coach",
+      "prompt": "An isolated mining camp needs fever medicine delivered before nightfall.",
+      "choices": [
+        {
+          "id": "special-run",
+          "label": "Dispatch a fast single-coach medical run right away",
+          "outcomeNote": "Every town praised the railway's heart and speed, dipping into summit coal.",
+          "effects": { "support": 15, "punctuality": 8, "coal": -14 }
+        },
+        {
+          "id": "regular-evening",
+          "label": "Load the crates onto the scheduled evening train",
+          "outcomeNote": "Fuel and safety margins stayed steady, though folks worried during the wait.",
+          "effects": { "coal": 10, "safety": 8, "support": -10 }
+        }
+      ]
+    },
+    {
+      "id": "switch-heaters",
+      "seasonTag": "Late Winter",
+      "speaker": "Yardmaster",
+      "title": "Coal-Brazier Switch Heaters",
+      "prompt": "Freezing rain is jamming yard switches. Lighting brazier heaters keeps departures crisp and safe.",
+      "choices": [
+        {
+          "id": "light-heaters",
+          "label": "Keep switch braziers glowing across the summit yard",
+          "outcomeNote": "Switches threw smoothly all night and every train left on time, using extra coal.",
+          "effects": { "safety": 12, "punctuality": 12, "coal": -14 }
+        },
+        {
+          "id": "manual-deice",
+          "label": "De-ice switches by hand to preserve winter coal",
+          "outcomeNote": "Coal reserves rebounded nicely while trains waited at the yard throat.",
+          "effects": { "coal": 14, "support": 4, "punctuality": -12 }
+        }
+      ]
+    },
+    {
+      "id": "spring-timber",
+      "seasonTag": "March",
+      "speaker": "Lumber Mill",
+      "title": "Early Thaw Timber Shipment",
+      "prompt": "Sawmills want to ship heavy beams before spring mud season. Hauling them earns goodwill and coal trade.",
+      "choices": [
+        {
+          "id": "haul-timber",
+          "label": "Haul the heavy timber cars and trade for fresh coal",
+          "outcomeNote": "Coal bins filled and towns cheered the trade, testing track joints on the grade.",
+          "effects": { "coal": 14, "support": 10, "safety": -12 }
+        },
+        {
+          "id": "inspect-rails",
+          "label": "Limit axle loads while crews replace frost-heaved ties",
+          "outcomeNote": "Fresh oak ties made the whole pass smooth and safe, slowing freight briefly.",
+          "effects": { "safety": 14, "punctuality": 6, "support": -10 }
+        }
+      ]
+    },
+    {
+      "id": "telegraph-line",
+      "seasonTag": "March",
+      "speaker": "Signal Operator",
+      "title": "Summit Telegraph Repair",
+      "prompt": "Icicles snapped a signal wire. Repairing it speeds up dispatching and keeps tracks safer.",
+      "choices": [
+        {
+          "id": "repair-wire",
+          "label": "Send the line car to restring the summit telegraph",
+          "outcomeNote": "Instant block signals made every pass safer and faster, taking brief coal and time.",
+          "effects": { "safety": 12, "punctuality": 12, "coal": -10 }
+        },
+        {
+          "id": "paper-orders",
+          "label": "Use written timetable orders until snow melts",
+          "outcomeNote": "We banked coal and helped local depots, running at a slower cautious pace.",
+          "effects": { "coal": 12, "support": 8, "punctuality": -10 }
+        }
+      ]
+    },
+    {
+      "id": "spring-excursion",
+      "seasonTag": "Spring Thaw",
+      "speaker": "Valley Council",
+      "title": "First-Spring Observation Train",
+      "prompt": "Wildflowers are blooming along the lower gorge! Running a scenic excursion celebrates a safe winter.",
+      "choices": [
+        {
+          "id": "run-excursion",
+          "label": "Host the Spring Thaw Observation Train for valley towns",
+          "outcomeNote": "Smiling passengers waved from every trestle, ending the winter on a high note!",
+          "effects": { "support": 12, "punctuality": 8, "coal": -8 }
+        },
+        {
+          "id": "spring-overhaul",
+          "label": "Use the sunny weekend for a full safety and coal-yard tune-up",
+          "outcomeNote": "Rails, bridges, and bunkers enter spring in top condition.",
+          "effects": { "safety": 10, "coal": 10, "support": -6 }
+        }
+      ]
+    }
+  ],
+  "winMessage": "Spring arrives across the mountain passes! Every train ran safely, coal bunkers held steady, and every valley town cheered the line.",
+  "completionBadge": "Alpine Rail Chief",
+  "pedagogy": {
+    "cognitiveSkill": "Operations Trade-offs, Safety Margins & Resource Planning",
+    "learningGoal": "Balance Track Safety, Coal Supply, Timetable Punctuality, and Town Support across 12 winter mountain passes.",
+    "discussionPrompts": [
+      "Why does pushing for maximum speed and punctuality often strain both coal reserves and track safety?",
+      "Which winter decision best balanced community support with technical safety?"
+    ]
+  }
+}

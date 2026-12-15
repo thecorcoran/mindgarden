@@ -1,0 +1,85 @@
+{
+  "id": "locust-windbreak-rows",
+  "engine": "grid-tactics",
+  "mode": "containment",
+  "title": "Prairie Windbreak Defense",
+  "ageRange": "9-13",
+  "skillTag": "Systems & Civics",
+  "accentColor": "#ca8a04",
+  "description": "Plant fast-acting windbreak strips each turn against an advancing eastward dust squall to shield the seed barn and orchard.",
+  "defaultSeed": 2606,
+  "width": 7,
+  "height": 6,
+  "actionsPerTurn": 2,
+  "maxTurns": 6,
+  "windDirection": "E",
+  "learningGoal": "Apply agricultural shelterbelt geometry to block directional windborne dust storms using minimal barrier strips.",
+  "winMessage": "Prairie farm protected! Both the Seed Barn and Apple Orchard stayed sheltered from the dust squall.",
+  "loseMessage": "The dust squall swept past your windbreaks into the farmyard. Use Undo to tie your windbreaks into the stone ridges!",
+  "hintText": "Link the northern creek pond (2,0) down to the limestone ridge (3,3)–(3,4) by planting windbreaks at (2,1), (2,2), (2,3), and sealing the south gap at (3,5).",
+  "completionBadge": "Shelterbelt Planner",
+  "tiles": [
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "water", "label": "Pond" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "hazard" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "protected", "label": "Barn" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "hazard" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall", "label": "Bluff" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall", "label": "Bluff" },
+      { "terrain": "plain" },
+      { "terrain": "protected", "label": "Orchard" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Shelterbelt Geometry, Soil Conservation & Turn Planning",
+    "learningGoal": "Apply agricultural shelterbelt geometry to block directional windborne dust storms using minimal barrier strips.",
+    "discussionPrompts": [
+      "Why did 1930s prairie conservationists plant long shelterbelt tree rows perpendicular to the prevailing wind?",
+      "How did using the pond and limestone bluff save you actions?"
+    ]
+  }
+}

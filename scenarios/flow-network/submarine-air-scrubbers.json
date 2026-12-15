@@ -1,0 +1,45 @@
+{
+  "id": "submarine-air-scrubbers",
+  "engine": "flow-network",
+  "title": "Research Sub Air Loop",
+  "ageRange": "9-13",
+  "skillTag": "Physics & Engineering",
+  "accentColor": "#0284c7",
+  "description": "Route compressed oxygen through hull valves to the Bridge, Lab, and Bunkroom without exceeding duct pressure limits.",
+  "defaultSeed": 2504,
+  "flowUnit": "L/s",
+  "maxMoves": 4,
+  "learningGoal": "Balance parallel life-support airflow across hull manifolds while keeping every duct below its pressure ceiling.",
+  "winMessage": "Cabin airflow balanced! The Bridge, Science Lab, and Bunkroom all have crisp oxygen with zero over-pressured ducts.",
+  "hintText": "Split the Forward Tank (16 L/s) into 8 + 8 and the Aft Tank (12 L/s) into 6 + 6 through the Central Scrubber, which sends 14 L/s cleanly to the Science Lab.",
+  "completionBadge": "Life-Support Engineer",
+  "nodes": [
+    { "id": "tank_fwd", "label": "Forward Tank", "type": "source", "x": 90, "y": 115, "supply": 16 },
+    { "id": "tank_aft", "label": "Aft Tank", "type": "source", "x": 90, "y": 325, "supply": 12 },
+    { "id": "j_fwd", "label": "Fwd Valve", "type": "junction", "x": 270, "y": 115 },
+    { "id": "j_mid", "label": "Central Scrubber", "type": "junction", "x": 430, "y": 220 },
+    { "id": "j_aft", "label": "Aft Valve", "type": "junction", "x": 270, "y": 325 },
+    { "id": "sink_bridge", "label": "Bridge", "type": "sink", "x": 660, "y": 85, "demandMin": 7, "demandMax": 9 },
+    { "id": "sink_lab", "label": "Science Lab", "type": "sink", "x": 660, "y": 220, "demandMin": 13, "demandMax": 15 },
+    { "id": "sink_bunks", "label": "Bunkroom", "type": "sink", "x": 660, "y": 355, "demandMin": 5, "demandMax": 7 }
+  ],
+  "edges": [
+    { "id": "e_tf_jf", "from": "tank_fwd", "to": "j_fwd", "capacity": 16, "defaultOpen": true, "toggleable": false },
+    { "id": "e_ta_ja", "from": "tank_aft", "to": "j_aft", "capacity": 12, "defaultOpen": true, "toggleable": false },
+    { "id": "e_jf_br", "from": "j_fwd", "to": "sink_bridge", "capacity": 10, "defaultOpen": true, "toggleable": true },
+    { "id": "e_jf_mid", "from": "j_fwd", "to": "j_mid", "capacity": 10, "defaultOpen": false, "toggleable": true },
+    { "id": "e_ja_bk", "from": "j_aft", "to": "sink_bunks", "capacity": 8, "defaultOpen": true, "toggleable": true },
+    { "id": "e_ja_mid", "from": "j_aft", "to": "j_mid", "capacity": 8, "defaultOpen": false, "toggleable": true },
+    { "id": "e_mid_lab", "from": "j_mid", "to": "sink_lab", "capacity": 16, "defaultOpen": true, "toggleable": true },
+    { "id": "e_mid_br", "from": "j_mid", "to": "sink_bridge", "capacity": 8, "defaultOpen": false, "toggleable": true },
+    { "id": "e_mid_bk", "from": "j_mid", "to": "sink_bunks", "capacity": 8, "defaultOpen": false, "toggleable": true }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Pneumatic Pressure Balancing & Parallel Routing",
+    "learningGoal": "Balance parallel life-support airflow across hull manifolds while keeping every duct below its pressure ceiling.",
+    "discussionPrompts": [
+      "Why did opening both branches into the Central Scrubber drop duct pressure safely across the whole sub?",
+      "What happens if you route extra airflow from the Central Scrubber into the Bunkroom?"
+    ]
+  }
+}

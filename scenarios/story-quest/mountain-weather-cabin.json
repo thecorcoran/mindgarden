@@ -1,0 +1,144 @@
+{
+  "id": "mountain-weather-cabin",
+  "engine": "story-quest",
+  "title": "Cabin on Lookout Peak",
+  "ageRange": "8-12",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#0369a1",
+  "description": "Explore 10 alpine station rooms, read snow-gauge logs, and gather the Barometer Key, Radio Fuse, and Trail Flare to file the winter storm report.",
+  "defaultSeed": 2710,
+  "storyTitle": "Cabin on Lookout Peak",
+  "startNodeId": "cabin-porch",
+  "initialItems": ["Wool Mittens"],
+  "initialFlags": [],
+  "learningGoal": "Practice close reading of alpine weather logs, procedural checklists, and three-item problem solving.",
+  "winMessage": "Winter storm report transmitted to Valley Dispatch! Every mountain highway crew received your early warning in time.",
+  "hintText": "Read the Snow-Gauge Log in the Instrument Shed for the Barometer Key, find the spare Radio Fuse in the Supply Pantry, and pick up the Trail Flare in the Bunk Loft before filing the report in the Tower Room.",
+  "completionBadge": "Alpine Observer",
+  "nodes": {
+    "cabin-porch": {
+      "title": "Snowfall on Lookout Peak",
+      "badge": "Summit Cabin",
+      "text": "Crisp snowflakes swirl past the wooden lookout cabin at 7,200 feet. A winter storm front is rolling in fast, and Valley Dispatch needs the evening barometer reading before 6 PM!\n\nA checklist pinned inside the storm door reads: \"Step 1: Unlock the brass barometer case with the Barometer Key. Step 2: Replace the blown Radio Fuse. Step 3: Set the green Trail Flare on the porch rail so the supply helicopter sees our clearing.\"",
+      "choices": [
+        { "id": "go-shed", "label": "Step across to the Snow-Gauge Instrument Shed", "nextNodeId": "instrument-shed" },
+        { "id": "go-pantry", "label": "Check the warm Supply Pantry inside", "nextNodeId": "supply-pantry" },
+        { "id": "go-tower", "label": "Climb the ladder straight to the Lookout Tower Room", "nextNodeId": "tower-room" }
+      ]
+    },
+    "instrument-shed": {
+      "title": "The Snow-Gauge Instrument Shed",
+      "badge": "Weather Log",
+      "text": "Outside the shed stands a tall painted snow ruler reading 18 inches of fresh powder. Inside on a peg hangs the brass Barometer Key beside the snow-gauge logbook.\n\nA margin note says: \"Spare glass Radio Fuses are kept in the tin box on the top shelf of the Supply Pantry!\"",
+      "choices": [
+        { "id": "take-baro-key", "label": "Pocket the Barometer Key and head into the Supply Pantry", "nextNodeId": "supply-pantry", "grantsItem": "Barometer Key" },
+        { "id": "shed-to-porch", "label": "Return to the Cabin Porch", "nextNodeId": "cabin-porch" }
+      ]
+    },
+    "supply-pantry": {
+      "title": "The Cozy Supply Pantry",
+      "badge": "Spare Parts",
+      "text": "Shelves of cocoa tins, oat crackers, and lantern candles line the pine walls. Right on the top shelf sits the red metal parts box holding a gleaming glass Radio Fuse.\n\nA narrow wooden ladder leads up from the pantry corner to the Bunk Loft.",
+      "choices": [
+        { "id": "take-fuse", "label": "Take the Radio Fuse and climb up to the Bunk Loft", "nextNodeId": "bunk-loft", "grantsItem": "Radio Fuse" },
+        { "id": "pantry-to-shed", "label": "Step out to the Instrument Shed first", "nextNodeId": "instrument-shed" },
+        { "id": "pantry-to-porch", "label": "Return to the Cabin Porch", "nextNodeId": "cabin-porch" }
+      ]
+    },
+    "bunk-loft": {
+      "title": "The Timber Bunk Loft",
+      "badge": "Upper Loft",
+      "text": "Warm wool blankets are folded neatly on the bunks. Inside the waterproof emergency pack beside the window lies a green signal Trail Flare.\n\nIts bright safety label says: \"Place on the outdoor steel rail ONLY after logging the barometer and radioing Valley Dispatch.\"",
+      "choices": [
+        { "id": "take-flare", "label": "Take the Trail Flare and climb into the Lookout Tower Room", "nextNodeId": "tower-room", "grantsItem": "Trail Flare" },
+        { "id": "loft-to-pantry", "label": "Climb back down to the Supply Pantry", "nextNodeId": "supply-pantry" }
+      ]
+    },
+    "tower-room": {
+      "title": "The Glass-Walled Tower Room",
+      "badge": "Observatory",
+      "text": "Windows wrap all four sides of the summit tower, looking out over snowy pine ridges. The brass barometer is locked inside its storm cabinet, and the dispatch radio sits dark without a fuse.",
+      "choices": [
+        {
+          "id": "unlock-barometer",
+          "label": "Unlock the storm cabinet with the Barometer Key and record 29.05 inHg",
+          "nextNodeId": "barometer-logged",
+          "requiresItem": "Barometer Key",
+          "setsFlag": "barometer_read",
+          "lockedHint": "You need the Barometer Key from the Instrument Shed to open the brass case."
+        },
+        {
+          "id": "power-radio-unfused",
+          "label": "Flip the radio switch right away without checking the fuse",
+          "nextNodeId": "dark-radio"
+        },
+        {
+          "id": "tower-to-porch",
+          "label": "Climb back down to gather missing equipment",
+          "nextNodeId": "cabin-porch"
+        }
+      ]
+    },
+    "dark-radio": {
+      "title": "No Power on the Dial!",
+      "badge": "Check Fuse",
+      "text": "The radio dial stays completely dark — remember the porch checklist! You need to log the barometer first and replace the blown Radio Fuse.\n\nStep back calmly and follow the three steps in order.",
+      "isEnding": true,
+      "endingType": "retry"
+    },
+    "barometer-logged": {
+      "title": "Storm Pressure Recorded!",
+      "badge": "Step 1 Done",
+      "text": "The barometer needle sits squarely at 29.05 inHg — falling fast! You log the exact reading and wind direction in the station ledger. Now it's time to restore power to the dispatch radio.",
+      "choices": [
+        {
+          "id": "install-fuse",
+          "label": "Snap the fresh Radio Fuse into the transmitter and send the report",
+          "nextNodeId": "report-sent",
+          "requiresItem": "Radio Fuse",
+          "setsFlag": "report_sent",
+          "lockedHint": "You need the spare Radio Fuse from the Supply Pantry."
+        },
+        {
+          "id": "back-for-fuse",
+          "label": "Head down to the Supply Pantry for the Radio Fuse",
+          "nextNodeId": "supply-pantry"
+        }
+      ]
+    },
+    "report-sent": {
+      "title": "Valley Dispatch Confirmed!",
+      "badge": "Step 2 Done",
+      "text": "\"Copy that, Lookout Peak — 29.05 inHg and 18 inches of snow logged!\" answers Valley Dispatch. \"Set your green beacon on the rail so our morning weather plane can spot your ridge!\"",
+      "choices": [
+        {
+          "id": "set-trail-flare",
+          "label": "Mount the green Trail Flare on the porch steel rail",
+          "nextNodeId": "storm-complete",
+          "requiresItem": "Trail Flare",
+          "lockedHint": "You need the green Trail Flare from the Bunk Loft."
+        },
+        {
+          "id": "back-for-flare",
+          "label": "Go fetch the Trail Flare from the Bunk Loft",
+          "nextNodeId": "bunk-loft"
+        }
+      ]
+    },
+    "storm-complete": {
+      "title": "Lookout Peak Mission Complete!",
+      "badge": "Report Filed",
+      "text": "A steady emerald glow shines calmly from the snow-dusted porch rail against the winter dusk. Inside the warm cabin, the kettle whistles as Valley Dispatch broadcasts your storm advisory across the entire mountain pass!",
+      "isEnding": true,
+      "endingType": "win"
+    }
+  },
+  "pedagogy": {
+    "cognitiveSkill": "Procedural Reading, Checklist Sequencing & Scientific Reporting",
+    "learningGoal": "Practice close reading of alpine weather logs, procedural checklists, and three-item problem solving.",
+    "discussionPrompts": [
+      "Why did the porch checklist put reading the barometer BEFORE calling Valley Dispatch?",
+      "How do real mountain weather stations help keep valley highways and towns safe?"
+    ]
+  }
+}

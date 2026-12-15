@@ -1,0 +1,106 @@
+{
+  "id": "maple-sap-buckets",
+  "engine": "probability-lab",
+  "title": "Sugarbush Sap Forecast",
+  "ageRange": "7-11",
+  "skillTag": "Probability & Data",
+  "accentColor": "#d97706",
+  "description": "Sample sap flow across 4 maple groves to estimate high-yield trees and decide where to hang the extra taps.",
+  "defaultSeed": 2609,
+  "labTitle": "Vermont Maple Sugarhouse Lab",
+  "briefing": "Warm spring afternoons and crisp frosty nights start the maple sap running! Sample bucket readings across four sugarbush groves to choose the best tapping plan.",
+  "passingScore": 3,
+  "learningGoal": "Use repeated sample batches to estimate high-yield proportions and avoid small-sample traps.",
+  "winMessage": "Sugarhouse kettles bubbling! Your sap-sampling forecast picked the sweetest groves of the season.",
+  "loseMessage": "A few groves yielded less sap than expected. Draw more bucket sample batches before hanging the extra taps!",
+  "hintText": "Draw 2–4 bucket sample batches in each maple grove so the High Flow, Medium Flow, and Slow Drip bars settle clearly.",
+  "completionBadge": "Master Sugar-Maker",
+  "rounds": [
+    {
+      "id": "south-hill",
+      "title": "Grove 1: Sunny South Hill",
+      "prompt": "Hang double buckets if High Flow maples make up more than half of Sunny South Hill.",
+      "distribution": [
+        { "label": "High Flow", "weight": 64, "color": "#d97706" },
+        { "label": "Medium Flow", "weight": 24, "color": "#16a34a" },
+        { "label": "Slow Drip", "weight": 12, "color": "#64748b" }
+      ],
+      "sampleBatchSize": 15,
+      "maxBatches": 4,
+      "options": [
+        { "id": "hang-double", "label": "Hang Extra Sap Buckets on South Hill", "detail": "Best when High Flow trees exceed 50%." },
+        { "id": "single-only", "label": "Use Single Small Buckets Only", "detail": "Best when Medium Flow is the majority." },
+        { "id": "skip-grove", "label": "Skip South Hill This Week", "detail": "Best when Slow Drip exceeds 50%." }
+      ],
+      "correctOptionId": "hang-double",
+      "explanation": "True grove odds: 64% High Flow, 24% Medium Flow, 12% Slow Drip — hanging extra buckets captures the peak sunny run."
+    },
+    {
+      "id": "north-hollow",
+      "title": "Grove 2: Shady North Hollow",
+      "prompt": "We wait a week before tapping whenever Slow Drip trees exceed 50% of a grove. Sample North Hollow to decide!",
+      "distribution": [
+        { "label": "High Flow", "weight": 15, "color": "#d97706" },
+        { "label": "Medium Flow", "weight": 25, "color": "#16a34a" },
+        { "label": "Slow Drip", "weight": 60, "color": "#64748b" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        { "id": "wait-one-week", "label": "Wait One Week for Warmer Sun", "detail": "Best whenever Slow Drip exceeds 50%." },
+        { "id": "tap-today", "label": "Tap All Trees Today", "detail": "Best only when High Flow exceeds 45%." }
+      ],
+      "correctOptionId": "wait-one-week",
+      "explanation": "True grove odds: 60% Slow Drip, 25% Medium Flow, 15% High Flow. Waiting for warmer sun gives a much better run."
+    },
+    {
+      "id": "birch-creek",
+      "title": "Grove 3: Birch Creek Slope",
+      "prompt": "An early 5-tree check found 4 Slow Drip trees. Draw full sample batches to see if Birch Creek is actually running strong!",
+      "priorChartData": [
+        { "label": "Slow Drip", "count": 4 },
+        { "label": "High Flow", "count": 1 },
+        { "label": "Medium Flow", "count": 0 }
+      ],
+      "distribution": [
+        { "label": "Slow Drip", "weight": 18, "color": "#64748b" },
+        { "label": "High Flow", "weight": 62, "color": "#d97706" },
+        { "label": "Medium Flow", "weight": 20, "color": "#16a34a" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        { "id": "tap-birch-creek", "label": "Tap Birch Creek Today!", "detail": "Best when larger samples show High Flow leading clearly." },
+        { "id": "leave-untapped", "label": "Leave Untapped Based on Early 5-Tree Check", "detail": "Best only if Slow Drip stays above 50%." }
+      ],
+      "correctOptionId": "tap-birch-creek",
+      "explanation": "True grove odds: 62% High Flow, 20% Medium Flow, 18% Slow Drip — larger batches quickly reveal that the 5-tree sample was just unlucky!"
+    },
+    {
+      "id": "ridge-maples",
+      "title": "Grove 4: Old Ridge Maples",
+      "prompt": "Both High Flow and Medium Flow trees fill our evaporator nicely! Run the big evaporator if High + Medium together exceed 75%.",
+      "distribution": [
+        { "label": "High Flow", "weight": 42, "color": "#d97706" },
+        { "label": "Medium Flow", "weight": 44, "color": "#16a34a" },
+        { "label": "Slow Drip", "weight": 14, "color": "#64748b" }
+      ],
+      "sampleBatchSize": 25,
+      "maxBatches": 4,
+      "options": [
+        { "id": "run-evaporator", "label": "Fire Up the Big Evaporator (~86% Active)", "detail": "Best when High + Medium Flow combined exceed 75%." },
+        { "id": "small-kettle", "label": "Use Small Kettle Only", "detail": "Best when Slow Drip exceeds 30%." }
+      ],
+      "correctOptionId": "run-evaporator",
+      "explanation": "True odds: 42% High Flow + 44% Medium Flow = 86% active flow — plenty of sweet sap for the big evaporator!"
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Empirical Sampling, Combined Probabilities & Seasonal Data",
+    "learningGoal": "Use repeated sample batches to estimate high-yield proportions and avoid small-sample traps.",
+    "discussionPrompts": [
+      "Why did combining High Flow and Medium Flow in Grove 4 give a clearer answer than looking at High Flow alone?",
+      "What happened to the percentages in Birch Creek as you added more sample batches?"
+    ]
+  }
+}

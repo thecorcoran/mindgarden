@@ -1,0 +1,142 @@
+{
+  "id": "grand-mindgarden-festival",
+  "engine": "story-quest",
+  "title": "Festival of the MindGarden",
+  "ageRange": "7-12",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#15803d",
+  "description": "A celebratory 10-scene quest through a sunlit botanical conservatory where you read clues from all corners of the garden to collect the Sun Prism, Brass Compass, and Seed Scroll and unlock the Grand Glasshouse.",
+  "defaultSeed": 2810,
+  "storyTitle": "Festival of the MindGarden",
+  "startNodeId": "garden-courtyard",
+  "initialItems": ["Festival Ribbon"],
+  "initialFlags": [],
+  "learningGoal": "Celebrate reading comprehension, curiosity, and multi-room clue synthesis across a joyful 100th-game conservatory adventure.",
+  "winMessage": "The Grand MindGarden Glasshouse blooms in golden prism light! Congratulations on completing the 100th MindGarden game!",
+  "hintText": "Find the Sun Prism in the Sundial Pavilion, collect the Brass Compass at the Observatory Terrace, and gather the Seed Scroll in the Herbarium Alcove before opening the Grand Glasshouse.",
+  "completionBadge": "MindGarden Laureate",
+  "nodes": {
+    "garden-courtyard": {
+      "title": "Morning in the Sunlit Courtyard",
+      "badge": "Game #100 Finale",
+      "text": "Paper lanterns sway softly above stone pathways lined with lavender, ferns, and trickling fountains. Today is the Festival of the MindGarden — celebrating curiosity, patience, and discovery!\n\nA carved cedar plaque beside the archway reads: \"To open the Grand Glasshouse for the festival, gather three emblems of inquiry: the Sun Prism from the Sundial Pavilion, the Brass Compass from the Observatory Terrace, and the Seed Scroll from the Herbarium Alcove.\"",
+      "choices": [
+        { "id": "go-sundial", "label": "Stroll east to the Sundial Pavilion", "nextNodeId": "sundial-pavilion" },
+        { "id": "go-observatory", "label": "Climb the stone steps to the Observatory Terrace", "nextNodeId": "observatory-terrace" },
+        { "id": "go-glasshouse", "label": "Walk straight up to the Grand Glasshouse Doors", "nextNodeId": "glasshouse-doors" }
+      ]
+    },
+    "sundial-pavilion": {
+      "title": "The Brass Sundial Pavilion",
+      "badge": "Light & Pattern",
+      "text": "A gleaming bronze sundial casts a crisp shadow across carved Roman numerals. Resting on a velvet cushion beside the gnomon is a cut-crystal Sun Prism that splits morning sunbeams into seven bright colors.\n\nA neat card tucked beneath reads: \"Light reveals hidden patterns — visit the Herbarium Alcove next to read the ancient Seed Scroll!\"",
+      "choices": [
+        { "id": "take-prism", "label": "Place the Sun Prism in your satchel and stroll to the Herbarium Alcove", "nextNodeId": "herbarium-alcove", "grantsItem": "Sun Prism" },
+        { "id": "sundial-to-courtyard", "label": "Return to the Sunlit Courtyard", "nextNodeId": "garden-courtyard" }
+      ]
+    },
+    "observatory-terrace": {
+      "title": "The Observatory Terrace",
+      "badge": "Spatial Logic",
+      "text": "From the breezy stone balcony you can see the entire MindGarden — geometric hedges, flowing canal channels, and twinkling glass roofs. Resting on the star-chart table is an engraved Brass Compass.\n\nIts lid bears a cheerful motto: \"A steady heading turns every maze into an adventure!\"",
+      "choices": [
+        { "id": "take-compass", "label": "Pocket the Brass Compass and walk down to the Herbarium Alcove", "nextNodeId": "herbarium-alcove", "grantsItem": "Brass Compass" },
+        { "id": "terrace-to-courtyard", "label": "Walk back down to the Sunlit Courtyard", "nextNodeId": "garden-courtyard" }
+      ]
+    },
+    "herbarium-alcove": {
+      "title": "The Pressed-Leaf Herbarium Alcove",
+      "badge": "Reading & Evidence",
+      "text": "Warm cedar cabinets hold pressed maple leaves, botanical sketches, and notebooks from a hundred young explorers. Tied with an emerald ribbon on the reading lectern lies the illustrated Seed Scroll.\n\nInside, neat calligraphy explains: \"At the Grand Glasshouse, first set the Brass Compass on the floor dial, then place the Sun Prism in the skylight beam, and finally unfurl the Seed Scroll!\"",
+      "choices": [
+        { "id": "take-scroll", "label": "Roll up the Seed Scroll and head to the Grand Glasshouse Doors", "nextNodeId": "glasshouse-doors", "grantsItem": "Seed Scroll" },
+        { "id": "herbarium-to-sundial", "label": "Visit the Sundial Pavilion", "nextNodeId": "sundial-pavilion" },
+        { "id": "herbarium-to-terrace", "label": "Climb up to the Observatory Terrace", "nextNodeId": "observatory-terrace" }
+      ]
+    },
+    "glasshouse-doors": {
+      "title": "The Grand Glasshouse Doors",
+      "badge": "Conservatory Gate",
+      "text": "Soaring iron-and-glass arches rise before you, sparkling in the morning light. Set into the stone threshold is a round compass dial waiting to be aligned toward True North.",
+      "choices": [
+        {
+          "id": "align-compass-dial",
+          "label": "Set your Brass Compass on the threshold dial to align the door latch",
+          "nextNodeId": "glasshouse-atrium",
+          "requiresItem": "Brass Compass",
+          "lockedHint": "You need the Brass Compass from the Observatory Terrace to align the threshold dial."
+        },
+        {
+          "id": "push-doors-early",
+          "label": "Push the tall glass doors right away without aligning the dial",
+          "nextNodeId": "latched-doors"
+        },
+        {
+          "id": "doors-to-courtyard",
+          "label": "Stroll back to the Courtyard to gather more emblems",
+          "nextNodeId": "garden-courtyard"
+        }
+      ]
+    },
+    "latched-doors": {
+      "title": "Gently Latched!",
+      "badge": "Check the Clues",
+      "text": "The brass door latch stays calmly closed — remember the Seed Scroll's three-step sequence! First align the threshold dial with the Brass Compass, then catch the sunbeam with the Sun Prism.\n\nStep back and explore the garden at your own pace.",
+      "isEnding": true,
+      "endingType": "retry"
+    },
+    "glasshouse-atrium": {
+      "title": "Inside the Sunlit Atrium",
+      "badge": "Step 1 Complete",
+      "text": "With a gentle chime, the tall glass doors swing wide! Inside, towering ferns, citrus trees, and sparkling water channels fill the dome. A single golden sunbeam pours down from the central skylight onto a brass pedestal.",
+      "choices": [
+        {
+          "id": "place-sun-prism",
+          "label": "Set the Sun Prism into the central skylight beam",
+          "nextNodeId": "prism-rainbow",
+          "requiresItem": "Sun Prism",
+          "lockedHint": "You need the Sun Prism from the Sundial Pavilion to catch the skylight beam."
+        },
+        {
+          "id": "back-for-prism",
+          "label": "Walk back to the Sundial Pavilion for the Sun Prism",
+          "nextNodeId": "sundial-pavilion"
+        }
+      ]
+    },
+    "prism-rainbow": {
+      "title": "Seven Rainbows Across the Dome!",
+      "badge": "Step 2 Complete",
+      "text": "The Sun Prism catches the skylight and splashes seven shimmering rainbows across the glasshouse walls, lighting up mosaic tiles, balance scales, star charts, and wind chimes!\n\nAt the center of the conservatory stands the Festival Podium, waiting for the Seed Scroll.",
+      "choices": [
+        {
+          "id": "unfurl-seed-scroll",
+          "label": "Unfurl the Seed Scroll on the Festival Podium to open the MindGarden Festival",
+          "nextNodeId": "festival-celebration",
+          "requiresItem": "Seed Scroll",
+          "lockedHint": "You need the Seed Scroll from the Herbarium Alcove to open the festival."
+        },
+        {
+          "id": "back-for-scroll",
+          "label": "Visit the Herbarium Alcove to collect the Seed Scroll",
+          "nextNodeId": "herbarium-alcove"
+        }
+      ]
+    },
+    "festival-celebration": {
+      "title": "Welcome to the Festival of the MindGarden!",
+      "badge": "100 Games Milestone",
+      "text": "Warm chimes ring through the glass dome as neighbors, scientists, builders, and young explorers gather beneath the rainbow light! Every corner of the garden celebrates calm, curious, guilt-free learning.\n\nYou sign your name on the Seed Scroll as a MindGarden Laureate — ready for a hundred adventures and beyond!",
+      "isEnding": true,
+      "endingType": "win"
+    }
+  },
+  "pedagogy": {
+    "cognitiveSkill": "Reading Comprehension, Clue Synthesis & Celebration of Self-Paced Inquiry",
+    "learningGoal": "Celebrate reading comprehension, curiosity, and multi-room clue synthesis across a joyful 100th-game conservatory adventure.",
+    "discussionPrompts": [
+      "Which of the three emblems (Sun Prism, Brass Compass, Seed Scroll) reminded you of your favorite MindGarden puzzle?",
+      "Why does taking your time to read clues carefully make every puzzle more fun?"
+    ]
+  }
+}

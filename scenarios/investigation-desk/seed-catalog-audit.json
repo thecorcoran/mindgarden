@@ -1,0 +1,131 @@
+{
+  "id": "seed-catalog-audit",
+  "engine": "investigation-desk",
+  "title": "Seed Catalog Fact Audit",
+  "ageRange": "8-12",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#16a34a",
+  "description": "Cross-reference 4 seed packet claims against the Growing Zone Map and Frost Date Table to approve accurate packets or flag mismatches.",
+  "defaultSeed": 2707,
+  "deskTitle": "Community Seed Library Quality Desk",
+  "roleBriefing": "Four new heirloom seed packets are ready for the spring catalog. Verify each packet's growing zone, frost tolerance, and days-to-harvest against our Growing Zone Map and Frost Date Table.",
+  "passingScore": 4,
+  "learningGoal": "Practice comparing agricultural zone ranges, frost dates, and harvest windows across structured gardening reference guides.",
+  "winMessage": "Seed catalog approved! Every gardener receives accurate planting dates and hardiness zones.",
+  "loseMessage": "A misprinted seed packet slipped through review. Check the Growing Zone Map and Frost Date Table closely and try again!",
+  "hintText": "Check three facts on each packet: (1) does the crop survive the claimed cold hardiness zone, (2) is the planting date after the last spring frost for tender crops, and (3) does days-to-harvest fit our 130-day season?",
+  "completionBadge": "Seed Librarian",
+  "referenceDocs": [
+    {
+      "id": "zone-map",
+      "title": "Growing Zone Map",
+      "sections": [
+        {
+          "heading": "Hardiness Zone Rules",
+          "items": [
+            "Zone 4 (Cold Northern): Only frost-hardy crops (Kale, Spinach, Peas) survive winter outdoors.",
+            "Zone 9 (Warm Citrus Belt): Required for outdoor citrus trees and tropical mangoes (never Zone 4)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frost-table",
+      "title": "Frost & Season Table",
+      "sections": [
+        {
+          "heading": "Local Valley Calendar",
+          "items": [
+            "Last Spring Frost: May 15 (frost-tender Tomatoes and Basil MUST be planted after May 15).",
+            "Total Frost-Free Growing Season: 130 days (crops needing over 130 days will not ripen outdoors)."
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "sugar-snap-peas",
+      "title": "Packet #1 — Sugar Snap Peas",
+      "subtitle": "Frost-Hardy Spring Climber",
+      "fields": [
+        { "label": "Hardiness", "value": "Frost-hardy (Zones 3–9)" },
+        { "label": "Recommended Planting", "value": "April 10 (early spring)" },
+        { "label": "Days to Harvest", "value": "60 days" },
+        { "label": "Catalog Claim", "value": "Thrives in cool spring soil in Zone 4" }
+      ],
+      "correctVerdict": "approve",
+      "flagReasons": [
+        { "id": "wrong-zone", "label": "Tropical/warm-zone plant mislabeled for cold Zone 4" },
+        { "id": "frost-risk", "label": "Frost-tender crop scheduled before the May 15 last frost" },
+        { "id": "season-too-short", "label": "Days to harvest exceeds our 130-day frost-free season" }
+      ],
+      "explanation": "Approved: Sugar Snap Peas are frost-hardy for Zone 4, can safely be planted in April, and mature in just 60 days."
+    },
+    {
+      "id": "mango-grove-seeds",
+      "title": "Packet #2 — Dwarf Tropical Mango",
+      "subtitle": "Outdoor Patio Fruit Tree",
+      "fields": [
+        { "label": "Hardiness", "value": "Claimed Outdoor Winter Hardy in Zone 4" },
+        { "label": "Recommended Planting", "value": "June 1" },
+        { "label": "Days to Harvest", "value": "Perennial tree" },
+        { "label": "Catalog Claim", "value": "Survives freezing Zone 4 winters outdoors with no cover" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "wrong-zone",
+      "flagReasons": [
+        { "id": "wrong-zone", "label": "Tropical/warm-zone plant mislabeled for cold Zone 4" },
+        { "id": "frost-risk", "label": "Frost-tender crop scheduled before the May 15 last frost" },
+        { "id": "season-too-short", "label": "Days to harvest exceeds our 130-day frost-free season" }
+      ],
+      "explanation": "Flagged (Wrong Zone): The Growing Zone Map clearly states tropical mangoes require warm Zone 9 and cannot survive freezing Zone 4 winters outdoors."
+    },
+    {
+      "id": "sweet-basil",
+      "title": "Packet #3 — Sweet Genovese Basil",
+      "subtitle": "Frost-Tender Culinary Herb",
+      "fields": [
+        { "label": "Hardiness", "value": "Frost-tender annual" },
+        { "label": "Recommended Planting", "value": "Outdoors on April 5" },
+        { "label": "Days to Harvest", "value": "55 days" },
+        { "label": "Catalog Claim", "value": "Direct sow outdoors in early April" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "frost-risk",
+      "flagReasons": [
+        { "id": "wrong-zone", "label": "Tropical/warm-zone plant mislabeled for cold Zone 4" },
+        { "id": "frost-risk", "label": "Frost-tender crop scheduled before the May 15 last frost" },
+        { "id": "season-too-short", "label": "Days to harvest exceeds our 130-day frost-free season" }
+      ],
+      "explanation": "Flagged (Frost Risk): Sweet Basil is frost-tender and must be planted AFTER the May 15 last spring frost — April 5 seedlings would freeze!"
+    },
+    {
+      "id": "giant-gourd",
+      "title": "Packet #4 — 180-Day Giant Calabash",
+      "subtitle": "Long-Season Heirloom Vine",
+      "fields": [
+        { "label": "Hardiness", "value": "Frost-tender annual" },
+        { "label": "Recommended Planting", "value": "May 20 (after last frost)" },
+        { "label": "Days to Harvest", "value": "180 days to ripen" },
+        { "label": "Catalog Claim", "value": "Ripens fully in our local 130-day valley season" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "season-too-short",
+      "flagReasons": [
+        { "id": "wrong-zone", "label": "Tropical/warm-zone plant mislabeled for cold Zone 4" },
+        { "id": "frost-risk", "label": "Frost-tender crop scheduled before the May 15 last frost" },
+        { "id": "season-too-short", "label": "Days to harvest exceeds our 130-day frost-free season" }
+      ],
+      "explanation": "Flagged (Season Too Short): At 180 days to ripen, this gourd exceeds the valley's 130-day frost-free growing season by 50 days."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Range Comparison, Calendar Verification & Agricultural Reading",
+    "learningGoal": "Practice comparing agricultural zone ranges, frost dates, and harvest windows across structured gardening reference guides.",
+    "discussionPrompts": [
+      "Why do gardeners check both the Last Spring Frost date and Total Frost-Free Days before buying seeds?",
+      "Which seed packet failed because of a calendar date rather than cold hardiness?"
+    ]
+  }
+}

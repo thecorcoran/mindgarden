@@ -1,0 +1,93 @@
+{
+  "id": "volcano-sensor-hike",
+  "engine": "grid-tactics",
+  "mode": "route",
+  "title": "Volcano Seismograph Hike",
+  "ageRange": "9-14",
+  "skillTag": "Spatial Logic",
+  "accentColor": "#dc2626",
+  "description": "Guide a field geologist across ash flats (cost 1) and steep lava ridges (cost 2) to place 3 seismograph sensors and reach ridge camp.",
+  "defaultSeed": 2706,
+  "width": 7,
+  "height": 7,
+  "startPos": { "x": 0, "y": 6 },
+  "energyBudget": 19,
+  "learningGoal": "Optimize multi-stop field-survey routes across weighted volcanic terrain under a fixed stamina budget.",
+  "winMessage": "Ridge camp reached! All 3 volcano seismographs are calibrated and transmitting clean tremors.",
+  "loseMessage": "Your field pack stamina ran low before reaching ridge camp. Use Undo to skirt around the steep lava ridges!",
+  "hintText": "Stick to the smooth ash flats (cost 1): hike north along column 0 to Sensor 1 (1,3), traverse north-east along row 1 to Sensor 2 (4,1), drop south to Sensor 3 (5,4), and climb column 6 to Ridge Camp (6,0).",
+  "completionBadge": "Field Volcanologist",
+  "tiles": [
+    [
+      { "terrain": "wall" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "goal", "label": "Camp" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "sample", "label": "Site 2" },
+      { "terrain": "wall" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "wall" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "wall" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "sample", "label": "Site 1" },
+      { "terrain": "rough" },
+      { "terrain": "wall" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "sample", "label": "Site 3" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "wall" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "rough" }
+    ],
+    [
+      { "terrain": "plain", "label": "Base" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall" }
+    ]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Weighted Pathfinding, Multi-Stop Ordering & Stamina Budgeting",
+    "learningGoal": "Optimize multi-stop field-survey routes across weighted volcanic terrain under a fixed stamina budget.",
+    "discussionPrompts": [
+      "How do field geologists decide where to place seismographs around a volcano?",
+      "Which detour around a rough lava ridge saved you the most energy?"
+    ]
+  }
+}

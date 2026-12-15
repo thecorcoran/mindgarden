@@ -1,0 +1,101 @@
+{
+  "id": "river-ferry-crossings",
+  "engine": "probability-lab",
+  "title": "River Ferry Crossing Odds",
+  "ageRange": "10-14",
+  "skillTag": "Probability & Data",
+  "accentColor": "#0369a1",
+  "description": "Inspect wind-gust logs and draw current-meter sample batches across 4 river crossings to pick the schedule with the highest on-time probability.",
+  "defaultSeed": 2809,
+  "labTitle": "Columbia River Ferry Dispatch",
+  "briefing": "Four river ferry crossings face shifting currents and autumn gusts. Draw current-meter sample batches to estimate smooth-crossing probabilities and pick the safest on-time schedule.",
+  "passingScore": 3,
+  "learningGoal": "Apply empirical probability, risk thresholds, and expected-value comparisons to real-world ferry scheduling.",
+  "winMessage": "Ferry schedules locked in! Commuters and farm wagons crossed every river landing safely and on time.",
+  "loseMessage": "A few ferry schedules ran into gust delays. Draw more current-meter batches to tighten your estimates and try again!",
+  "hintText": "Draw 2–4 current-meter batches at each crossing so the Smooth Crossing, Minor Delay, and Gust Hold bars settle before picking your schedule.",
+  "completionBadge": "Ferry Dispatcher",
+  "rounds": [
+    {
+      "id": "alder-landing",
+      "title": "Crossing 1: Alder Landing",
+      "prompt": "Run the 20-minute Express Ferry if Smooth Crossings make up at least 70% of readings.",
+      "distribution": [
+        { "label": "Smooth Crossing", "weight": 76, "color": "#15803d" },
+        { "label": "Minor Delay", "weight": 18, "color": "#2563eb" },
+        { "label": "Gust Hold", "weight": 6, "color": "#b91c1c" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        { "id": "express-ferry", "label": "Run 20-Minute Express Ferry Schedule", "detail": "Best when Smooth Crossings reach 70% or higher." },
+        { "id": "tug-escort", "label": "Add Slow Tugboat Escort", "detail": "Needed when Smooth Crossings fall under 55%." },
+        { "id": "suspend-alder", "label": "Suspend Crossing for Gales", "detail": "Reserved for crossings with 30%+ Gust Holds." }
+      ],
+      "correctOptionId": "express-ferry",
+      "explanation": "True odds: 76% Smooth Crossing, 18% Minor Delay, 6% Gust Hold — well above the 70% threshold for Express Ferry service."
+    },
+    {
+      "id": "windy-narrows",
+      "title": "Crossing 2: Windy Narrows",
+      "prompt": "Reroute to the upstream bridge whenever Gust Hold risk exceeds 25%. Sample Windy Narrows to decide!",
+      "distribution": [
+        { "label": "Smooth Crossing", "weight": 28, "color": "#15803d" },
+        { "label": "Minor Delay", "weight": 34, "color": "#2563eb" },
+        { "label": "Gust Hold", "weight": 38, "color": "#b91c1c" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        { "id": "reroute-bridge", "label": "Reroute Traffic to Upstream Bridge", "detail": "Required whenever Gust Hold probability exceeds 25%." },
+        { "id": "standard-ferry", "label": "Keep Standard Ferry Running", "detail": "Safe only when Gust Hold risk stays under 15%." }
+      ],
+      "correctOptionId": "reroute-bridge",
+      "explanation": "True odds: 38% Gust Hold, 34% Minor Delay, 28% Smooth Crossing — rerouting to the bridge avoids heavy wind holds."
+    },
+    {
+      "id": "cedar-point",
+      "title": "Crossing 3: Cedar Point",
+      "prompt": "Direct Ferry scores 100 pts on Smooth + Minor Delay (0 pts on Gust Hold). Bridge Detour guarantees 80 pts. Sample to compare expected value!",
+      "distribution": [
+        { "label": "Smooth Crossing", "weight": 50, "color": "#15803d" },
+        { "label": "Minor Delay", "weight": 40, "color": "#2563eb" },
+        { "label": "Gust Hold", "weight": 10, "color": "#b91c1c" }
+      ],
+      "sampleBatchSize": 25,
+      "maxBatches": 4,
+      "options": [
+        { "id": "take-ferry", "label": "Run Direct Ferry (Expected ~90 pts)", "detail": "Beats Bridge Detour whenever Smooth + Minor Delay exceed 80%." },
+        { "id": "take-bridge", "label": "Use Guaranteed Bridge Detour (80 pts)", "detail": "Beats Direct Ferry when Gust Holds exceed 20%." }
+      ],
+      "correctOptionId": "take-ferry",
+      "explanation": "True odds: 50% Smooth + 40% Minor Delay = 90% crossing success (expected value = 90 pts), clearly beating the 80-point Bridge Detour."
+    },
+    {
+      "id": "gorge-mouth",
+      "title": "Crossing 4: Gorge Mouth",
+      "prompt": "Mail Barge scores 100 pts if no Gust Hold (0 pts if held). Rail Bridge guarantees 75 pts. Sample to pick the higher expected score!",
+      "distribution": [
+        { "label": "Smooth Crossing", "weight": 20, "color": "#15803d" },
+        { "label": "Minor Delay", "weight": 35, "color": "#2563eb" },
+        { "label": "Gust Hold", "weight": 45, "color": "#b91c1c" }
+      ],
+      "sampleBatchSize": 25,
+      "maxBatches": 4,
+      "options": [
+        { "id": "rail-bridge", "label": "Use Guaranteed Rail Bridge (75 pts)", "detail": "Beats Mail Barge whenever Gust Hold exceeds 25%." },
+        { "id": "mail-barge", "label": "Send Mail Barge (100 pts if no Gust Hold)", "detail": "Beats Rail Bridge only when Smooth + Minor Delay exceed 75%." }
+      ],
+      "correctOptionId": "rail-bridge",
+      "explanation": "True odds: 20% Smooth + 35% Minor Delay = 55% success (expected value = 55 pts), so the guaranteed 75-point Rail Bridge is far smarter."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Expected-Value Comparison, Risk Thresholds & Empirical Sampling",
+    "learningGoal": "Apply empirical probability, risk thresholds, and expected-value comparisons to real-world ferry scheduling.",
+    "discussionPrompts": [
+      "In Crossing 3 and Crossing 4, how did expected value help you choose between a risky 100-point option and a guaranteed option?",
+      "Why do ferry captains look at repeated wind-gust averages rather than a single calm minute?"
+    ]
+  }
+}

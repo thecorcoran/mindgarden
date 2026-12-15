@@ -1,0 +1,132 @@
+{
+  "id": "harbor-lighthouse-bids",
+  "engine": "investigation-desk",
+  "title": "Lighthouse Builder Bids",
+  "ageRange": "10-14",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#1d4ed8",
+  "description": "Cross-reference 4 contractor proposals against the Engineering Spec Sheet and Stone Quarry Price List to approve valid bids or flag discrepancies.",
+  "defaultSeed": 2607,
+  "deskTitle": "Harbor Board Procurement Desk",
+  "roleBriefing": "Four masonry firms submitted bids to build the new Cape Flattery stone lighthouse. Verify each bid against the Engineering Spec Sheet and Stone Quarry Price List.",
+  "passingScore": 4,
+  "learningGoal": "Apply careful technical reading and quantitative cost verification to audit public engineering proposals.",
+  "winMessage": "Procurement audit complete! You approved the compliant proposal and caught every structural and pricing flaw.",
+  "loseMessage": "A flawed builder bid slipped past review. Re-check the Engineering Spec Sheet and Quarry Price List and try again!",
+  "hintText": "Check three specs on every bid: (1) stone type must be marine-grade granite, (2) tower height must be at least 75 feet, and (3) total stone cost must not exceed the $12,000 budget cap.",
+  "completionBadge": "Harbor Auditor",
+  "referenceDocs": [
+    {
+      "id": "spec-sheet",
+      "title": "Engineering Spec Sheet",
+      "sections": [
+        {
+          "heading": "Mandatory Structural Standards",
+          "items": [
+            "Approved Stone: Marine-Grade Granite blocks ONLY (soft sandstone erodes in ocean spray).",
+            "Minimum Tower Height: 75 feet above cliff base so the beam clears the outer reef.",
+            "Maximum Approved Budget Cap: $12,000 total contract price."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quarry-prices",
+      "title": "Stone Quarry Price List",
+      "sections": [
+        {
+          "heading": "Verified 1890 Material Rates",
+          "items": [
+            "Marine-Grade Granite: $10 per cubic foot (standard tower uses 900–1,100 cu ft).",
+            "Brass Lantern Frame & Fresnel Mount: $1,000 fixed allowance."
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "bid-north-star",
+      "title": "Bid #1 — North Star Masonry Co.",
+      "subtitle": "Granite Tower Proposal — 82 ft Design",
+      "fields": [
+        { "label": "Proposed Stone", "value": "Marine-Grade Granite blocks" },
+        { "label": "Tower Height", "value": "82 feet above cliff base" },
+        { "label": "Total Bid Price", "value": "$11,400 (includes brass frame)" },
+        { "label": "Completion Window", "value": "8 months" }
+      ],
+      "correctVerdict": "approve",
+      "flagReasons": [
+        { "id": "wrong-stone", "label": "Uses unapproved stone type that erodes in ocean spray" },
+        { "id": "too-short", "label": "Tower height is below the 75-foot minimum spec" },
+        { "id": "over-budget", "label": "Total contract price exceeds the $12,000 budget cap" }
+      ],
+      "explanation": "Approved: Marine-Grade Granite, 82 feet (above 75 ft min), and $11,400 (under $12,000 cap) meet every requirement."
+    },
+    {
+      "id": "bid-cove-builders",
+      "title": "Bid #2 — Cove Sandstone Builders",
+      "subtitle": "Soft Sandstone Proposal — 80 ft Design",
+      "fields": [
+        { "label": "Proposed Stone", "value": "Local Soft Sandstone blocks" },
+        { "label": "Tower Height", "value": "80 feet above cliff base" },
+        { "label": "Total Bid Price", "value": "$9,800" },
+        { "label": "Completion Window", "value": "6 months" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "wrong-stone",
+      "flagReasons": [
+        { "id": "wrong-stone", "label": "Uses unapproved stone type that erodes in ocean spray" },
+        { "id": "too-short", "label": "Tower height is below the 75-foot minimum spec" },
+        { "id": "over-budget", "label": "Total contract price exceeds the $12,000 budget cap" }
+      ],
+      "explanation": "Flagged (Wrong Stone): Although the price and height look appealing, the Engineering Spec Sheet strictly requires Marine-Grade Granite because soft sandstone erodes in ocean spray."
+    },
+    {
+      "id": "bid-point-stone",
+      "title": "Bid #3 — Point Stoneworks",
+      "subtitle": "Compact Granite Tower — 62 ft Design",
+      "fields": [
+        { "label": "Proposed Stone", "value": "Marine-Grade Granite blocks" },
+        { "label": "Tower Height", "value": "62 feet above cliff base" },
+        { "label": "Total Bid Price", "value": "$10,500" },
+        { "label": "Completion Window", "value": "7 months" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "too-short",
+      "flagReasons": [
+        { "id": "wrong-stone", "label": "Uses unapproved stone type that erodes in ocean spray" },
+        { "id": "too-short", "label": "Tower height is below the 75-foot minimum spec" },
+        { "id": "over-budget", "label": "Total contract price exceeds the $12,000 budget cap" }
+      ],
+      "explanation": "Flagged (Too Short): At 62 feet, this tower falls 13 feet short of the mandatory 75-foot minimum required to clear the outer reef."
+    },
+    {
+      "id": "bid-imperial-granite",
+      "title": "Bid #4 — Imperial Granite Guild",
+      "subtitle": "Ornate Granite Tower — 90 ft Design",
+      "fields": [
+        { "label": "Proposed Stone", "value": "Marine-Grade Granite blocks" },
+        { "label": "Tower Height", "value": "90 feet above cliff base" },
+        { "label": "Total Bid Price", "value": "$14,800" },
+        { "label": "Completion Window", "value": "10 months" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "over-budget",
+      "flagReasons": [
+        { "id": "wrong-stone", "label": "Uses unapproved stone type that erodes in ocean spray" },
+        { "id": "too-short", "label": "Tower height is below the 75-foot minimum spec" },
+        { "id": "over-budget", "label": "Total contract price exceeds the $12,000 budget cap" }
+      ],
+      "explanation": "Flagged (Over Budget): At $14,800, this bid exceeds the Harbor Board's $12,000 maximum contract cap by $2,800."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Specification Auditing, Quantitative Limits & Engineering Trade-offs",
+    "learningGoal": "Apply careful technical reading and quantitative cost verification to audit public engineering proposals.",
+    "discussionPrompts": [
+      "Why isn't the cheapest bid (Bid #2) always the best engineering choice?",
+      "How do clear written specifications protect both safety and public budgets?"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "firewatch-towers",
+  "engine": "starlight-grid",
+  "title": "Ridge Firewatch Signals",
+  "ageRange": "8-12",
+  "skillTag": "Spatial Logic",
+  "accentColor": "#d97706",
+  "description": "Activate all 9 lookout signal lamps on the 3×3 mountain ridge. Each tap toggles the lamp and its diagonal (×) neighbors.",
+  "defaultSeed": 2502,
+  "rows": 3,
+  "cols": 3,
+  "togglePattern": "x",
+  "scrambleSteps": 4,
+  "hintText": "Diagonal × toggles link the corners with the center lamp, while the four edge lamps form their own diamond loop!",
+  "completionBadge": "Ridge Lookout",
+  "pedagogy": {
+    "cognitiveSkill": "Diagonal Neighborhoods & Parity Independence",
+    "learningGoal": "Helps learners see how diagonal toggles split a 3×3 ridge into two clean, independent symmetry patterns.",
+    "discussionPrompts": [
+      "Which lamps change when you tap the center lookout tower?",
+      "Why do the four edge lamps never affect the corner lamps under diagonal × moves?"
+    ]
+  }
+}

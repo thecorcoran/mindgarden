@@ -1,0 +1,45 @@
+{
+  "id": "wind-farm-battery-bank",
+  "engine": "flow-network",
+  "title": "Coastal Wind & Battery Grid",
+  "ageRange": "10-14",
+  "skillTag": "Physics & Engineering",
+  "accentColor": "#0891b2",
+  "description": "Route turbine output through battery relays to power the Ferry Dock, Fish Hatchery, and Town Hall without tripping breakers.",
+  "defaultSeed": 2704,
+  "flowUnit": "MW",
+  "maxMoves": 4,
+  "learningGoal": "Apply clean-energy load splitting and battery-bus combining within strict coastal feeder capacities.",
+  "winMessage": "Coastal wind grid balanced! The Ferry Dock, Fish Hatchery, and Town Hall are running on 100% clean wind power.",
+  "hintText": "Split the Headland Turbines (20 MW) into 10 + 10 and the Offshore Turbines (16 MW) into 8 + 8 via the Battery Bank so the Ferry Dock receives 18 MW cleanly.",
+  "completionBadge": "Clean-Grid Engineer",
+  "nodes": [
+    { "id": "wind_head", "label": "Headland Wind", "type": "source", "x": 90, "y": 115, "supply": 20 },
+    { "id": "wind_off", "label": "Offshore Wind", "type": "source", "x": 90, "y": 325, "supply": 16 },
+    { "id": "j_head", "label": "North Relay", "type": "junction", "x": 270, "y": 115 },
+    { "id": "j_batt", "label": "Battery Bank", "type": "junction", "x": 430, "y": 220 },
+    { "id": "j_off", "label": "South Relay", "type": "junction", "x": 270, "y": 325 },
+    { "id": "sink_hall", "label": "Town Hall", "type": "sink", "x": 660, "y": 85, "demandMin": 9, "demandMax": 11 },
+    { "id": "sink_ferry", "label": "Ferry Dock", "type": "sink", "x": 660, "y": 220, "demandMin": 16, "demandMax": 19 },
+    { "id": "sink_hatch", "label": "Fish Hatchery", "type": "sink", "x": 660, "y": 355, "demandMin": 7, "demandMax": 9 }
+  ],
+  "edges": [
+    { "id": "e_wh_jh", "from": "wind_head", "to": "j_head", "capacity": 20, "defaultOpen": true, "toggleable": false },
+    { "id": "e_wo_jo", "from": "wind_off", "to": "j_off", "capacity": 16, "defaultOpen": true, "toggleable": false },
+    { "id": "e_jh_hall", "from": "j_head", "to": "sink_hall", "capacity": 12, "defaultOpen": true, "toggleable": true },
+    { "id": "e_jh_batt", "from": "j_head", "to": "j_batt", "capacity": 12, "defaultOpen": false, "toggleable": true },
+    { "id": "e_jo_hatch", "from": "j_off", "to": "sink_hatch", "capacity": 10, "defaultOpen": true, "toggleable": true },
+    { "id": "e_jo_batt", "from": "j_off", "to": "j_batt", "capacity": 10, "defaultOpen": false, "toggleable": true },
+    { "id": "e_batt_ferry", "from": "j_batt", "to": "sink_ferry", "capacity": 20, "defaultOpen": true, "toggleable": true },
+    { "id": "e_batt_hall", "from": "j_batt", "to": "sink_hall", "capacity": 10, "defaultOpen": false, "toggleable": true },
+    { "id": "e_batt_hatch", "from": "j_batt", "to": "sink_hatch", "capacity": 10, "defaultOpen": false, "toggleable": true }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Renewable Power Balancing & Substation Routing",
+    "learningGoal": "Apply clean-energy load splitting and battery-bus combining within strict coastal feeder capacities.",
+    "discussionPrompts": [
+      "Why do coastal wind farms pair turbines with central battery banks?",
+      "How did splitting 20 MW and 16 MW across two parallel branches prevent every breaker from tripping?"
+    ]
+  }
+}

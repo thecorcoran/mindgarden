@@ -1,0 +1,24 @@
+{
+  "id": "observatory-dome-shutters",
+  "engine": "starlight-grid",
+  "title": "Observatory Dome Shutters",
+  "ageRange": "10-14",
+  "skillTag": "Spatial Logic",
+  "accentColor": "#3730a3",
+  "description": "Open all 16 roof shutter panels in the 4×4 telescope dome. Each tap toggles the panel and its orthogonal (+) neighbors.",
+  "defaultSeed": 2602,
+  "rows": 4,
+  "cols": 4,
+  "togglePattern": "cross",
+  "scrambleSteps": 6,
+  "hintText": "Chase closed panels downward row by row — tapping directly beneath a closed shutter opens it cleanly without changing the row above.",
+  "completionBadge": "Dome Operator",
+  "pedagogy": {
+    "cognitiveSkill": "Systematic 4×4 Parity Reduction & Algorithmic Thinking",
+    "learningGoal": "Reinforces repeatable row-by-row reduction strategies on a deeper 6-step scrambled 4×4 grid.",
+    "discussionPrompts": [
+      "Why does a systematic row-chasing strategy beat random guessing on a 4×4 grid?",
+      "What does tapping the exact same shutter twice do to the rest of the dome?"
+    ]
+  }
+}

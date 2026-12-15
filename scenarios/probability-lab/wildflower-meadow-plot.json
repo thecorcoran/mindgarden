@@ -1,0 +1,106 @@
+{
+  "id": "wildflower-meadow-plot",
+  "engine": "probability-lab",
+  "title": "Meadow Wildflower Survey",
+  "ageRange": "8-12",
+  "skillTag": "Probability & Data",
+  "accentColor": "#7c3aed",
+  "description": "Draw quadrat sample plots across 4 prairie hillsides to estimate lupine vs. clover density and choose the best restoration zone.",
+  "defaultSeed": 2709,
+  "labTitle": "Prairie Wildflower Quadrat Lab",
+  "briefing": "Toss square wooden sampling frames (quadrats) across four prairie hillsides to count native lupine, red clover, and prairie grass before choosing each restoration plan.",
+  "passingScore": 3,
+  "learningGoal": "Learn how ecologists use random quadrat sampling to estimate plant coverage across wide meadows.",
+  "winMessage": "Prairie restoration mapped! Every hillside received the exact wildflower seed mix it needed.",
+  "loseMessage": "A few hillsides received the wrong seed mix. Draw more quadrat samples so the plant proportions settle clearly!",
+  "hintText": "Draw 2–4 quadrat batches on each hillside so the Wild Lupine, Red Clover, and Prairie Grass percentages stabilize before deciding.",
+  "completionBadge": "Prairie Ecologist",
+  "rounds": [
+    {
+      "id": "west-knoll",
+      "title": "Hillside 1: West Knoll",
+      "prompt": "Protect West Knoll as a Butterfly Host Meadow if Wild Lupine makes up over 50% of stems.",
+      "distribution": [
+        { "label": "Wild Lupine", "weight": 60, "color": "#7c3aed" },
+        { "label": "Red Clover", "weight": 26, "color": "#db2777" },
+        { "label": "Prairie Grass", "weight": 14, "color": "#16a34a" }
+      ],
+      "sampleBatchSize": 15,
+      "maxBatches": 4,
+      "options": [
+        { "id": "butterfly-meadow", "label": "Designate Butterfly Host Meadow", "detail": "Best when Wild Lupine exceeds 50%." },
+        { "id": "clover-strip", "label": "Manage Primarily for Red Clover", "detail": "Best when Red Clover is the majority." },
+        { "id": "grass-reseed", "label": "Focus Only on Prairie Grass", "detail": "Best when Prairie Grass exceeds 50%." }
+      ],
+      "correctOptionId": "butterfly-meadow",
+      "explanation": "True hillside cover: 60% Wild Lupine, 26% Red Clover, 14% Prairie Grass — ideal for a Butterfly Host Meadow."
+    },
+    {
+      "id": "east-terrace",
+      "title": "Hillside 2: East Terrace",
+      "prompt": "We reseed Wild Lupine whenever it drops below 20% of a hillside. Sample East Terrace to decide!",
+      "distribution": [
+        { "label": "Wild Lupine", "weight": 12, "color": "#7c3aed" },
+        { "label": "Red Clover", "weight": 30, "color": "#db2777" },
+        { "label": "Prairie Grass", "weight": 58, "color": "#16a34a" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        { "id": "reseed-lupine", "label": "Overseed Native Wild Lupine", "detail": "Triggered whenever Wild Lupine drops under 20%." },
+        { "id": "leave-as-is", "label": "No Reseeding Needed", "detail": "Appropriate when Wild Lupine already exceeds 35%." }
+      ],
+      "correctOptionId": "reseed-lupine",
+      "explanation": "True cover: 12% Wild Lupine, 30% Red Clover, 58% Prairie Grass — overseeding native lupine restores pollinator diversity."
+    },
+    {
+      "id": "cedar-bench",
+      "title": "Hillside 3: Cedar Bench",
+      "prompt": "A tiny 5-stem peek saw 4 Prairie Grass blades. Draw full quadrat batches to see which wildflower truly leads on Cedar Bench.",
+      "priorChartData": [
+        { "label": "Prairie Grass", "count": 4 },
+        { "label": "Red Clover", "count": 1 },
+        { "label": "Wild Lupine", "count": 0 }
+      ],
+      "distribution": [
+        { "label": "Prairie Grass", "weight": 20, "color": "#16a34a" },
+        { "label": "Red Clover", "weight": 62, "color": "#db2777" },
+        { "label": "Wild Lupine", "weight": 18, "color": "#7c3aed" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        { "id": "clover-sanctuary", "label": "Protect as Red Clover Bumblebee Meadow", "detail": "Best when Red Clover clearly dominates." },
+        { "id": "grass-only", "label": "Manage as Grass-Only Pasture", "detail": "Best only if Prairie Grass stays above 50%." }
+      ],
+      "correctOptionId": "clover-sanctuary",
+      "explanation": "True cover: 62% Red Clover, 20% Prairie Grass, 18% Wild Lupine — full quadrat samples quickly correct the 5-stem initial glance."
+    },
+    {
+      "id": "sun-saddle",
+      "title": "Hillside 4: Sunlit Saddle",
+      "prompt": "Check if Wild Lupine + Red Clover combined exceed 75% (Pollinator Showcase) or if Prairie Grass takes up over 40%.",
+      "distribution": [
+        { "label": "Wild Lupine", "weight": 44, "color": "#7c3aed" },
+        { "label": "Red Clover", "weight": 40, "color": "#db2777" },
+        { "label": "Prairie Grass", "weight": 16, "color": "#16a34a" }
+      ],
+      "sampleBatchSize": 25,
+      "maxBatches": 4,
+      "options": [
+        { "id": "pollinator-showcase", "label": "Label as Pollinator Wildflower Showcase (~84%)", "detail": "Best when Lupine + Clover combined exceed 75%." },
+        { "id": "grassland-buffer", "label": "Label as Tallgrass Buffer", "detail": "Best when Prairie Grass exceeds 40%." }
+      ],
+      "correctOptionId": "pollinator-showcase",
+      "explanation": "True cover: 44% Wild Lupine + 40% Red Clover = 84% flowering wildflower cover — a thriving Pollinator Showcase!"
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Ecological Quadrat Sampling & Combined Percentage Reasoning",
+    "learningGoal": "Learn how ecologists use random quadrat sampling to estimate plant coverage across wide meadows.",
+    "discussionPrompts": [
+      "Why do botanists toss square quadrat frames at random spots instead of counting every flower on a whole mountain?",
+      "How did combining Lupine and Clover percentages answer Hillside 4 cleanly?"
+    ]
+  }
+}

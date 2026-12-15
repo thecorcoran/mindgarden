@@ -1,0 +1,327 @@
+{
+  "id": "watershed-restoration-board",
+  "engine": "card-policy",
+  "title": "Watershed Restoration Board",
+  "ageRange": "9-14",
+  "skillTag": "Systems & Civics",
+  "accentColor": "#0d9488",
+  "learningGoal": "Balance River Clarity, Native Salmon, Farm Irrigation, and Public Funding across 12 watershed seasons.",
+  "description": "Steward a living Pacific river basin across 12 seasons. Keep River Clarity, Native Salmon, Farm Irrigation, and Public Funding in healthy balance.",
+  "defaultSeed": 2703,
+  "totalTurns": 12,
+  "turnLabel": "Season",
+  "meters": [
+    {
+      "id": "clarity",
+      "label": "River Clarity",
+      "icon": "💧",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Muddy runoff clouded the main river channel, smothering gravel spawning beds.",
+      "highFailMessage": "Over-engineered concrete channels stripped away natural river silt and wetlands."
+    },
+    {
+      "id": "salmon",
+      "label": "Native Salmon",
+      "icon": "🐟",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Blocked culverts and warm water shrank the autumn salmon run below sustainable numbers.",
+      "highFailMessage": "Unbalanced hatchery releases overcrowded wild spawning pools along the upper creek."
+    },
+    {
+      "id": "farms",
+      "label": "Farm Irrigation",
+      "icon": "🌾",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Dry irrigation ditches left valley orchards parched during the August harvest.",
+      "highFailMessage": "Excessive flood-irrigation drained side streams and waterlogged valley lowlands."
+    },
+    {
+      "id": "funding",
+      "label": "Public Funding",
+      "icon": "🪙",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "The watershed grant fund ran empty before autumn culvert upgrades could begin.",
+      "highFailMessage": "Unspent conservation grants expired unused, prompting an audit from the regional board."
+    }
+  ],
+  "cards": [
+    {
+      "id": "willow-buffers",
+      "seasonTag": "Spring",
+      "speaker": "River Biologist",
+      "title": "Streamside Willow Buffers",
+      "prompt": "Planting willow and cedar strips along farm creeks filters muddy runoff and cools water for salmon, at a grant cost.",
+      "choices": [
+        {
+          "id": "plant-willows",
+          "label": "Fund volunteer willow planting along three creek miles",
+          "outcomeNote": "Clear cool water returned swiftly and shaded salmon pools, dipping into grant funds.",
+          "effects": { "clarity": 14, "salmon": 10, "funding": -14 }
+        },
+        {
+          "id": "bank-funds",
+          "label": "Hold funds for autumn and expand farm ditch clearing",
+          "outcomeNote": "Farms received brisk flow and our budget held steady, stirring some silt downstream.",
+          "effects": { "farms": 12, "funding": 10, "clarity": -12 }
+        }
+      ]
+    },
+    {
+      "id": "fish-screens",
+      "seasonTag": "Spring",
+      "speaker": "Irrigation District",
+      "title": "Fine-Mesh Irrigation Screens",
+      "prompt": "Installing spinning fish screens on farm intake pipes keeps young salmon fry safe while delivering clean irrigation water.",
+      "choices": [
+        {
+          "id": "install-screens",
+          "label": "Co-fund spinning fish screens for every farm intake",
+          "outcomeNote": "Salmon fry swam safely past the ditches and farmers cheered the reliable pumps, costing funds.",
+          "effects": { "salmon": 15, "farms": 8, "funding": -14 }
+        },
+        {
+          "id": "manual-gates",
+          "label": "Ask farms to throttle pumps during peak fry migration",
+          "outcomeNote": "We saved public funds and protected young fish, trimming spring farm water slightly.",
+          "effects": { "funding": 12, "salmon": 8, "farms": -12 }
+        }
+      ]
+    },
+    {
+      "id": "drip-grants",
+      "seasonTag": "Late Spring",
+      "speaker": "Orchard Grower",
+      "title": "Orchard Drip-Line Rebates",
+      "prompt": "Helping orchards switch from open canals to drip irrigation saves river water for both farms and fish.",
+      "choices": [
+        {
+          "id": "fund-drip-lines",
+          "label": "Offer matching grants for modern orchard drip lines",
+          "outcomeNote": "Orchards thrived on half the water and river clarity improved, drawing down our grant fund.",
+          "effects": { "farms": 14, "clarity": 8, "funding": -14 }
+        },
+        {
+          "id": "keep-canals",
+          "label": "Keep traditional canals running to preserve board reserves",
+          "outcomeNote": "Board reserves stayed full while summer canal evaporation lowered stream depth.",
+          "effects": { "funding": 14, "salmon": -8, "clarity": -6 }
+        }
+      ]
+    },
+    {
+      "id": "culvert-replacement",
+      "seasonTag": "Summer",
+      "speaker": "County Engineer",
+      "title": "Highway Box-Culvert Upgrade",
+      "prompt": "An old narrow pipe blocks salmon from 10 miles of cool upstream gravel. Replacing it opens prime habitat.",
+      "choices": [
+        {
+          "id": "replace-culvert",
+          "label": "Build a wide open-bottom bridge culvert for fish passage",
+          "outcomeNote": "Wild salmon poured into cool upstream riffles, taking a hefty share of public funds.",
+          "effects": { "salmon": 16, "clarity": 6, "funding": -14 }
+        },
+        {
+          "id": "clear-debris",
+          "label": "Clear woody debris cheaply and support summer farm reservoirs",
+          "outcomeNote": "Farms and budgets stayed strong, though steep pipe velocity still slowed returning fish.",
+          "effects": { "farms": 12, "funding": 10, "salmon": -12 }
+        }
+      ]
+    },
+    {
+      "id": "august-allocation",
+      "seasonTag": "Summer",
+      "speaker": "Water Master",
+      "title": "Dry August Flow Split",
+      "prompt": "Hot weather lowered the river. We must decide whether to release extra reservoir water for orchards or hold cool pools for salmon.",
+      "choices": [
+        {
+          "id": "release-for-farms",
+          "label": "Release extra irrigation pulses for ripening valley crops",
+          "outcomeNote": "Bumper crops boosted local tax support and farm health, warming the lower river pools.",
+          "effects": { "farms": 15, "funding": 8, "salmon": -12, "clarity": -4 }
+        },
+        {
+          "id": "hold-cool-pools",
+          "label": "Hold deep cool reservoir releases for migrating salmon",
+          "outcomeNote": "Crisp, clear flows protected every spawning pool while orchards rationed water carefully.",
+          "effects": { "salmon": 14, "clarity": 10, "farms": -12 }
+        }
+      ]
+    },
+    {
+      "id": "beaver-dams",
+      "seasonTag": "Late Summer",
+      "speaker": "Wetland Ecologist",
+      "title": "Headwater Beaver Pond Restoration",
+      "prompt": "Natural beaver ponds filter silt and store summer water like sponges, though one pond nudges a lower pasture.",
+      "choices": [
+        {
+          "id": "install-pond-leveler",
+          "label": "Keep the beaver ponds and install a simple flow-leveler pipe",
+          "outcomeNote": "Crystal water and deep juvenile salmon ponds flourished peacefully!",
+          "effects": { "clarity": 15, "salmon": 10, "funding": -10 }
+        },
+        {
+          "id": "drain-pasture",
+          "label": "Clear the side channel to keep every pasture acre dry",
+          "outcomeNote": "Farms gained extra hay meadow and saved grant funds, stirring silt downstream.",
+          "effects": { "farms": 12, "funding": 8, "clarity": -12 }
+        }
+      ]
+    },
+    {
+      "id": "student-monitoring",
+      "seasonTag": "Autumn",
+      "speaker": "High School Science Club",
+      "title": "Citizen Water-Quality Testing",
+      "prompt": "Students offer to test river clarity and oxygen at 12 bridges if the board supplies testing kits.",
+      "choices": [
+        {
+          "id": "fund-student-kits",
+          "label": "Sponsor student water-quality kits and publish open maps",
+          "outcomeNote": "Early detection stopped two muddy runoff leaks and inspired strong community donations!",
+          "effects": { "clarity": 12, "funding": 10, "farms": -6 }
+        },
+        {
+          "id": "skip-kits",
+          "label": "Focus staff strictly on autumn irrigation headgates",
+          "outcomeNote": "Farm headgates ran smoothly while minor runoff went unnoticed longer.",
+          "effects": { "farms": 12, "funding": 6, "clarity": -10 }
+        }
+      ]
+    },
+    {
+      "id": "spawning-gravel",
+      "seasonTag": "Autumn",
+      "speaker": "Tribal Fisheries Lead",
+      "title": "Clean Spawning Gravel Placement",
+      "prompt": "Adding washed river cobble below the old dam restores prime spawning riffles for autumn Chinook.",
+      "choices": [
+        {
+          "id": "place-gravel",
+          "label": "Partner to place clean spawning gravel in the main channel",
+          "outcomeNote": "Hundreds of salmon nested in the fresh cobbles and clarity improved, costing grant funds.",
+          "effects": { "salmon": 15, "clarity": 8, "funding": -14 }
+        },
+        {
+          "id": "defer-gravel",
+          "label": "Postpone gravel work and rebuild the grant reserve",
+          "outcomeNote": "The fund recovered nicely, leaving fewer clean nests for autumn spawners.",
+          "effects": { "funding": 15, "farms": 4, "salmon": -12 }
+        }
+      ]
+    },
+    {
+      "id": "cover-crops",
+      "seasonTag": "Late Autumn",
+      "speaker": "Soil Conservationist",
+      "title": "Winter Cover-Crop Incentives",
+      "prompt": "Planting winter clover on bare fields stops muddy winter erosion and enriches farm soil.",
+      "choices": [
+        {
+          "id": "fund-cover-crops",
+          "label": "Share seed costs for winter clover cover crops",
+          "outcomeNote": "Winter rain stayed remarkably clear and farms gained fertile soil, using grant coin.",
+          "effects": { "clarity": 14, "farms": 10, "funding": -12 }
+        },
+        {
+          "id": "save-grants",
+          "label": "Hold winter funds in reserve for storm emergencies",
+          "outcomeNote": "Emergency reserves grew strong while winter rains washed soil from bare fields.",
+          "effects": { "funding": 14, "salmon": 4, "clarity": -12 }
+        }
+      ]
+    },
+    {
+      "id": "floodplain-park",
+      "seasonTag": "Winter",
+      "speaker": "Town Planner",
+      "title": "Side-Channel Floodplain Park",
+      "prompt": "Reconnecting an old river bend gives winter floodwaters room to spread safely and creates calm shelter for young fish.",
+      "choices": [
+        {
+          "id": "reconnect-bend",
+          "label": "Open the side-channel floodplain with footbridges",
+          "outcomeNote": "Winter storms settled gently with clear water and thriving fish shelter, costing funds.",
+          "effects": { "clarity": 12, "salmon": 12, "funding": -14 }
+        },
+        {
+          "id": "raise-farm-berms",
+          "label": "Reinforce existing farm levees instead",
+          "outcomeNote": "Farmland stayed bone-dry and local dues boosted funding, speeding up river currents.",
+          "effects": { "farms": 14, "funding": 10, "salmon": -12 }
+        }
+      ]
+    },
+    {
+      "id": "water-grant",
+      "seasonTag": "Winter",
+      "speaker": "State Treasury",
+      "title": "Regional Watershed Match Grant",
+      "prompt": "The state offers a matching conservation grant if we demonstrate balanced farm-and-fish cooperation.",
+      "choices": [
+        {
+          "id": "apply-for-grant",
+          "label": "Submit joint farm-and-fish conservation metrics for the grant",
+          "outcomeNote": "The full grant arrived! Both funding and valley farms got a welcome boost.",
+          "effects": { "funding": 16, "farms": 8, "clarity": -6 }
+        },
+        {
+          "id": "focus-fieldwork",
+          "label": "Keep teams in the field clearing stream logjams instead",
+          "outcomeNote": "Clear channels and safe salmon passages improved while we passed up extra funding.",
+          "effects": { "clarity": 10, "salmon": 10, "funding": -10 }
+        }
+      ]
+    },
+    {
+      "id": "spring-summit",
+      "seasonTag": "Spring Thaw",
+      "speaker": "Watershed Council",
+      "title": "Annual Basin Stewardship Charter",
+      "prompt": "As spring smolts head to the sea, we can publish shared water-saving targets or invest in one last habitat upgrade.",
+      "choices": [
+        {
+          "id": "shared-charter",
+          "label": "Sign the shared water-efficiency charter with valley farms",
+          "outcomeNote": "Farms, river clarity, and public trust all enter the new year in strong alignment!",
+          "effects": { "farms": 10, "clarity": 10, "funding": -6 }
+        },
+        {
+          "id": "final-habitat",
+          "label": "Fund one final shade-tree planting along the spawning riffles",
+          "outcomeNote": "Cool shaded pools welcome next autumn's returning salmon home.",
+          "effects": { "salmon": 12, "clarity": 8, "funding": -10 }
+        }
+      ]
+    }
+  ],
+  "winMessage": "A thriving, balanced watershed! Clear rivers, strong salmon runs, fertile valley farms, and sound public stewardship all endure together.",
+  "completionBadge": "Watershed Steward",
+  "pedagogy": {
+    "cognitiveSkill": "Ecological-Economic Trade-offs & Shared Resource Governance",
+    "learningGoal": "Balance River Clarity, Native Salmon, Farm Irrigation, and Public Funding across 12 watershed seasons.",
+    "discussionPrompts": [
+      "How did solutions like fish screens and cover crops help both farms and wild salmon at the same time?",
+      "Why is a shared river basin one of the most important real-world systems to balance?"
+    ]
+  }
+}
