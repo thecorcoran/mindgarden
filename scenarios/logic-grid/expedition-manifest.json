@@ -1,0 +1,72 @@
+{
+  "id": "expedition-manifest",
+  "engine": "logic-grid",
+  "title": "Expedition Supply Manifest",
+  "ageRange": "10-14",
+  "skillTag": "Deduction & Logic",
+  "accentColor": "#4f46e5",
+  "description": "Cross-reference six field clues to match four explorers with their precision instrument and camp role before departure.",
+  "defaultSeed": 402,
+  "learningGoal": "Strengthen multi-step deductive chaining across a 4×4 matrix by linking eliminations between three interdependent categories.",
+  "winMessage": "Manifest verified! All four explorers have their exact instruments and camp roles assigned.",
+  "hintText": "Combine Clues 1 and 2 first: neither Amara, Devon, nor Celine can be the Meteorologist, which immediately identifies Bram and his Barometer.",
+  "completionBadge": "Chief Quartermaster",
+  "categories": [
+    {
+      "id": "explorer",
+      "name": "Explorer",
+      "items": ["Amara", "Bram", "Celine", "Devon"]
+    },
+    {
+      "id": "instrument",
+      "name": "Instrument",
+      "items": ["Compass", "Barometer", "Sextant", "Theodolite"]
+    },
+    {
+      "id": "role",
+      "name": "Camp Role",
+      "items": ["Navigator", "Cartographer", "Meteorologist", "Quartermaster"]
+    }
+  ],
+  "clues": [
+    {
+      "id": "c1",
+      "text": "The Meteorologist carries the Barometer, and neither Amara nor Devon is the Meteorologist."
+    },
+    {
+      "id": "c2",
+      "text": "Celine uses the Theodolite, and she is not the Meteorologist."
+    },
+    {
+      "id": "c3",
+      "text": "The Quartermaster carries the Compass."
+    },
+    {
+      "id": "c4",
+      "text": "Neither Celine nor Devon is the Navigator."
+    },
+    {
+      "id": "c5",
+      "text": "The explorer carrying the Sextant is the Navigator."
+    },
+    {
+      "id": "c6",
+      "text": "Devon does not use the Theodolite or the Barometer."
+    }
+  ],
+  "solution": [
+    ["Amara", "Sextant", "Navigator"],
+    ["Bram", "Barometer", "Meteorologist"],
+    ["Celine", "Theodolite", "Cartographer"],
+    ["Devon", "Compass", "Quartermaster"]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Multi-step deductive chaining, cross-grid inference, and contradiction checking",
+    "learningGoal": "Strengthen multi-step deductive chaining across a 4×4 matrix by linking eliminations between three interdependent categories.",
+    "discussionPrompts": [
+      "How did combining two negative clues ('neither Amara nor Devon' and 'Celine is not') force a positive match?",
+      "Why does knowing Celine uses the Theodolite also tell you she cannot be the Quartermaster?",
+      "How did checking off completed clues help keep track of your reasoning?"
+    ]
+  }
+}

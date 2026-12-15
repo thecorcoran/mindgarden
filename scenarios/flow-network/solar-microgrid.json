@@ -1,0 +1,165 @@
+{
+  "id": "solar-microgrid",
+  "engine": "flow-network",
+  "title": "Homestead Solar Microgrid",
+  "ageRange": "8-12",
+  "skillTag": "Physics & Engineering",
+  "accentColor": "#0284c7",
+  "description": "Route solar array power across junction switches to supply the Greenhouse, Water Pump, and Barn without tripping any wire capacity limit.",
+  "defaultSeed": 101,
+  "flowUnit": "kW",
+  "maxMoves": 4,
+  "learningGoal": "Explore how splitting electrical load across parallel branches prevents circuit overloads while satisfying multiple energy demands.",
+  "winMessage": "Microgrid balanced! The Greenhouse, Water Pump, and Barn are all running cleanly with zero tripped breakers.",
+  "hintText": "Each inverter receives 12 kW, which is too much for a single 8 kW wire. Open a second branch from both the North and South Inverters so each splits evenly into 6 kW + 6 kW.",
+  "completionBadge": "Grid Engineer",
+  "nodes": [
+    {
+      "id": "solar_north",
+      "label": "North Solar",
+      "type": "source",
+      "x": 90,
+      "y": 110,
+      "supply": 12
+    },
+    {
+      "id": "solar_south",
+      "label": "South Solar",
+      "type": "source",
+      "x": 90,
+      "y": 330,
+      "supply": 12
+    },
+    {
+      "id": "j_north",
+      "label": "North Inverter",
+      "type": "junction",
+      "x": 270,
+      "y": 110
+    },
+    {
+      "id": "j_center",
+      "label": "Central Bus",
+      "type": "junction",
+      "x": 430,
+      "y": 220
+    },
+    {
+      "id": "j_south",
+      "label": "South Inverter",
+      "type": "junction",
+      "x": 270,
+      "y": 330
+    },
+    {
+      "id": "sink_greenhouse",
+      "label": "Greenhouse",
+      "type": "sink",
+      "x": 660,
+      "y": 85,
+      "demandMin": 6,
+      "demandMax": 8
+    },
+    {
+      "id": "sink_pump",
+      "label": "Water Pump",
+      "type": "sink",
+      "x": 660,
+      "y": 220,
+      "demandMin": 10,
+      "demandMax": 12
+    },
+    {
+      "id": "sink_barn",
+      "label": "Barn",
+      "type": "sink",
+      "x": 660,
+      "y": 355,
+      "demandMin": 6,
+      "demandMax": 8
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_sn_jn",
+      "from": "solar_north",
+      "to": "j_north",
+      "capacity": 12,
+      "defaultOpen": true,
+      "toggleable": false
+    },
+    {
+      "id": "e_ss_js",
+      "from": "solar_south",
+      "to": "j_south",
+      "capacity": 12,
+      "defaultOpen": true,
+      "toggleable": false
+    },
+    {
+      "id": "e_jn_gh",
+      "from": "j_north",
+      "to": "sink_greenhouse",
+      "capacity": 8,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_jn_jc",
+      "from": "j_north",
+      "to": "j_center",
+      "capacity": 8,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_js_barn",
+      "from": "j_south",
+      "to": "sink_barn",
+      "capacity": 8,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_js_jc",
+      "from": "j_south",
+      "to": "j_center",
+      "capacity": 8,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_jc_pump",
+      "from": "j_center",
+      "to": "sink_pump",
+      "capacity": 12,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_jc_gh",
+      "from": "j_center",
+      "to": "sink_greenhouse",
+      "capacity": 6,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_jc_barn",
+      "from": "j_center",
+      "to": "sink_barn",
+      "capacity": 6,
+      "defaultOpen": false,
+      "toggleable": true
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Load balancing, proportional splitting, and electrical circuit capacity constraints",
+    "learningGoal": "Explore how splitting electrical load across parallel branches prevents circuit overloads while satisfying multiple energy demands.",
+    "discussionPrompts": [
+      "Why did opening a second path from the North Inverter stop the Greenhouse wire from overloading?",
+      "How does the Central Bus combine power from two different sources to run the high-demand Water Pump?",
+      "What happens if you open all three branches leaving the Central Bus at the same time?"
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.3.0",
   "engines": [
     {
       "id": "number-balance",
@@ -70,6 +70,58 @@
           "skillTag": "Systems & Civics",
           "description": "Balance Water Flow, Treasury, Civic Trust, and Stonework across 12 Roman civic decrees.",
           "path": "scenarios/card-policy/roman-aqueduct-100ad.json"
+        }
+      ]
+    },
+    {
+      "id": "flow-network",
+      "name": "Flow Network",
+      "accentColor": "#0284c7",
+      "description": "Deterministic routing puzzles where you balance power, water, or resource flow across switched networks.",
+      "scenarios": [
+        {
+          "id": "solar-microgrid",
+          "title": "Homestead Solar Microgrid",
+          "ageRange": "8-12",
+          "skillTag": "Physics & Engineering",
+          "accentColor": "#0284c7",
+          "description": "Route solar array power across junction switches to supply the Greenhouse, Water Pump, and Barn without tripping any wire capacity limit.",
+          "path": "scenarios/flow-network/solar-microgrid.json"
+        },
+        {
+          "id": "valley-irrigation",
+          "title": "Valley Irrigation Canals",
+          "ageRange": "10-14",
+          "skillTag": "Systems & Civics",
+          "accentColor": "#0f766e",
+          "description": "Adjust sluice gates across a branched canal network so three downstream farms each meet their minimum water quota without flooding the low-lying orchard.",
+          "path": "scenarios/flow-network/valley-irrigation.json"
+        }
+      ]
+    },
+    {
+      "id": "logic-grid",
+      "name": "Logic Grid",
+      "accentColor": "#7c3aed",
+      "description": "Classic L-shaped deductive matrix puzzles where crisp clues eliminate impossibilities until only the truth remains.",
+      "scenarios": [
+        {
+          "id": "science-fair-lineup",
+          "title": "Science Fair Lineup",
+          "ageRange": "7-10",
+          "skillTag": "Deduction & Logic",
+          "accentColor": "#7c3aed",
+          "description": "Use four crisp clues to match each student with their science project and display table on the logic matrix.",
+          "path": "scenarios/logic-grid/science-fair-lineup.json"
+        },
+        {
+          "id": "expedition-manifest",
+          "title": "Expedition Supply Manifest",
+          "ageRange": "10-14",
+          "skillTag": "Deduction & Logic",
+          "accentColor": "#4f46e5",
+          "description": "Cross-reference six field clues to match four explorers with their precision instrument and camp role before departure.",
+          "path": "scenarios/logic-grid/expedition-manifest.json"
         }
       ]
     }

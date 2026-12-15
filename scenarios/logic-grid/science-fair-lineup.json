@@ -1,0 +1,63 @@
+{
+  "id": "science-fair-lineup",
+  "engine": "logic-grid",
+  "title": "Science Fair Lineup",
+  "ageRange": "7-10",
+  "skillTag": "Deduction & Logic",
+  "accentColor": "#7c3aed",
+  "description": "Use four crisp clues to match each student with their science project and display table on the logic matrix.",
+  "defaultSeed": 301,
+  "learningGoal": "Practice deductive elimination and transitive matching across three linked categories using an L-shaped logic grid.",
+  "winMessage": "Science Fair lineup complete! Every student, project, and display table matches the clues with zero contradictions.",
+  "hintText": "Start with direct matches: mark ✓ for Leo at Table 1, Volcano at Table 3, and Maya with the Solar Oven. Then notice who is left for the Volcano!",
+  "completionBadge": "Fair Detective",
+  "categories": [
+    {
+      "id": "student",
+      "name": "Student",
+      "items": ["Maya", "Leo", "Nadia"]
+    },
+    {
+      "id": "project",
+      "name": "Project",
+      "items": ["Solar Oven", "Volcano", "Terrarium"]
+    },
+    {
+      "id": "table",
+      "name": "Table",
+      "items": ["Table 1", "Table 2", "Table 3"]
+    }
+  ],
+  "clues": [
+    {
+      "id": "c1",
+      "text": "Leo set up his display at Table 1, and his project is not the Volcano."
+    },
+    {
+      "id": "c2",
+      "text": "The Volcano is displayed at Table 3."
+    },
+    {
+      "id": "c3",
+      "text": "Maya built the Solar Oven."
+    },
+    {
+      "id": "c4",
+      "text": "The Terrarium is not at Table 2."
+    }
+  ],
+  "solution": [
+    ["Maya", "Solar Oven", "Table 2"],
+    ["Leo", "Terrarium", "Table 1"],
+    ["Nadia", "Volcano", "Table 3"]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Deductive elimination, set bijection, and transitive reasoning",
+    "learningGoal": "Practice deductive elimination and transitive matching across three linked categories using an L-shaped logic grid.",
+    "discussionPrompts": [
+      "How did knowing Leo is at Table 1 and the Volcano is at Table 3 help you eliminate choices?",
+      "Once you found two matches in a sub-grid, why was the third match guaranteed?",
+      "Which clue gave you the biggest breakthrough?"
+    ]
+  }
+}

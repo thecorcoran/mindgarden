@@ -29,6 +29,28 @@ const ENGINE_ICONS = {
     <path d="M4.5 7.5H4a1.5 1.5 0 0 0-1.5 1.5v10A1.5 1.5 0 0 0 4 20.5h9.5A1.5 1.5 0 0 0 15 19v-.5" />
     <path d="M10.5 8.5h6" />
     <path d="M10.5 12h4" />
+  </svg>`,
+
+  'flow-network': `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="5" cy="12" r="2.5" fill="currentColor" fill-opacity="0.25" />
+    <circle cx="12" cy="6" r="2.25" />
+    <circle cx="12" cy="18" r="2.25" />
+    <circle cx="19" cy="12" r="2.5" fill="currentColor" fill-opacity="0.25" />
+    <path d="M7.2 10.6L10.1 7.6" />
+    <path d="M7.2 13.4L10.1 16.4" />
+    <path d="M13.9 7.6L16.8 10.6" />
+    <path d="M13.9 16.4L16.8 13.4" />
+  </svg>`,
+
+  'logic-grid': `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="2.5" />
+    <path d="M3.5 9.5h17" />
+    <path d="M3.5 15h17" />
+    <path d="M9.5 3.5v17" />
+    <path d="M15 3.5v17" />
+    <path d="M5.5 6.5l1 1 1.8-2" />
+    <path d="M11.3 12.2l1 1 1.8-2" />
+    <path d="M16.8 17.7l1 1 1.8-2" />
   </svg>`
 };
 
@@ -40,7 +62,9 @@ const FALLBACK_ICON = `<svg width="24" height="24" viewBox="0 0 24 24" fill="non
 const DEFAULT_ENGINE_ACCENTS = {
   'number-balance': '#2563eb',
   'starlight-grid': '#d97706',
-  'card-policy': '#0f766e'
+  'card-policy': '#0f766e',
+  'flow-network': '#0284c7',
+  'logic-grid': '#7c3aed'
 };
 
 /**

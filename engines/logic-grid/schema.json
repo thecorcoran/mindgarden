@@ -1,0 +1,159 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Logic Grid Scenario Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "engine",
+    "title",
+    "ageRange",
+    "skillTag",
+    "accentColor",
+    "description",
+    "defaultSeed",
+    "learningGoal",
+    "winMessage",
+    "hintText",
+    "completionBadge",
+    "categories",
+    "clues",
+    "solution",
+    "pedagogy"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "engine": {
+      "const": "logic-grid"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ageRange": {
+      "type": "string",
+      "pattern": "^[0-9]+-[0-9]+$"
+    },
+    "skillTag": {
+      "type": "string",
+      "enum": [
+        "Algebraic Thinking",
+        "Spatial Logic",
+        "Systems & Civics",
+        "Deduction & Logic",
+        "Physics & Engineering",
+        "Probability & Data",
+        "Pattern & Number",
+        "Reading & Evidence"
+      ]
+    },
+    "accentColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "defaultSeed": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "learningGoal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "winMessage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hintText": {
+      "type": "string",
+      "minLength": 1
+    },
+    "completionBadge": {
+      "type": "string",
+      "minLength": 1
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "items"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "items": {
+            "type": "array",
+            "minItems": 3,
+            "maxItems": 4,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      }
+    },
+    "clues": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "text"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]*$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "solution": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 4,
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "pedagogy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cognitiveSkill", "learningGoal", "discussionPrompts"],
+      "properties": {
+        "cognitiveSkill": { "type": "string", "minLength": 1 },
+        "learningGoal": { "type": "string", "minLength": 1 },
+        "discussionPrompts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

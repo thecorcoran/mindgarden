@@ -1,0 +1,172 @@
+{
+  "id": "valley-irrigation",
+  "engine": "flow-network",
+  "title": "Valley Irrigation Canals",
+  "ageRange": "10-14",
+  "skillTag": "Systems & Civics",
+  "accentColor": "#0f766e",
+  "description": "Adjust sluice gates across a branched canal network so three downstream farms each meet their minimum water quota without flooding the low-lying orchard.",
+  "defaultSeed": 202,
+  "flowUnit": "L/s",
+  "maxMoves": 5,
+  "learningGoal": "Reason about shared water infrastructure, upstream-downstream trade-offs, and flood diversion in a multi-branch canal system.",
+  "winMessage": "Watershed balanced! Every farm has steady irrigation and the Lowland Orchard is safe from flooding.",
+  "hintText": "Split the Upper Sluice (24 L/s) into 2 paths (12 + 12) and the Lower Sluice (24 L/s) into all 3 paths including the Retention Pond (8 + 8 + 8). Then close the Mid-Valley Basin gate to the Lowland Orchard so Clover Pasture gets the full 20 L/s.",
+  "completionBadge": "Water Steward",
+  "nodes": [
+    {
+      "id": "reservoir",
+      "label": "Mountain Reservoir",
+      "type": "source",
+      "x": 85,
+      "y": 220,
+      "supply": 48
+    },
+    {
+      "id": "upper_gate",
+      "label": "Upper Sluice",
+      "type": "junction",
+      "x": 250,
+      "y": 110
+    },
+    {
+      "id": "lower_gate",
+      "label": "Lower Sluice",
+      "type": "junction",
+      "x": 250,
+      "y": 330
+    },
+    {
+      "id": "mid_basin",
+      "label": "Mid-Valley Basin",
+      "type": "junction",
+      "x": 440,
+      "y": 210
+    },
+    {
+      "id": "spillway",
+      "label": "Retention Pond",
+      "type": "junction",
+      "x": 440,
+      "y": 385
+    },
+    {
+      "id": "farm_wheat",
+      "label": "Terrace Wheat",
+      "type": "sink",
+      "x": 665,
+      "y": 80,
+      "demandMin": 12,
+      "demandMax": 16
+    },
+    {
+      "id": "farm_clover",
+      "label": "Clover Pasture",
+      "type": "sink",
+      "x": 665,
+      "y": 210,
+      "demandMin": 16,
+      "demandMax": 20
+    },
+    {
+      "id": "farm_orchard",
+      "label": "Lowland Orchard",
+      "type": "sink",
+      "x": 665,
+      "y": 345,
+      "demandMin": 6,
+      "demandMax": 9
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_res_upper",
+      "from": "reservoir",
+      "to": "upper_gate",
+      "capacity": 24,
+      "defaultOpen": true,
+      "toggleable": false
+    },
+    {
+      "id": "e_res_lower",
+      "from": "reservoir",
+      "to": "lower_gate",
+      "capacity": 24,
+      "defaultOpen": true,
+      "toggleable": false
+    },
+    {
+      "id": "e_up_wheat",
+      "from": "upper_gate",
+      "to": "farm_wheat",
+      "capacity": 16,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_up_mid",
+      "from": "upper_gate",
+      "to": "mid_basin",
+      "capacity": 14,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_lo_mid",
+      "from": "lower_gate",
+      "to": "mid_basin",
+      "capacity": 12,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_lo_orchard",
+      "from": "lower_gate",
+      "to": "farm_orchard",
+      "capacity": 10,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_lo_spill",
+      "from": "lower_gate",
+      "to": "spillway",
+      "capacity": 10,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_mid_wheat",
+      "from": "mid_basin",
+      "to": "farm_wheat",
+      "capacity": 12,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_mid_clover",
+      "from": "mid_basin",
+      "to": "farm_clover",
+      "capacity": 20,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_mid_orchard",
+      "from": "mid_basin",
+      "to": "farm_orchard",
+      "capacity": 10,
+      "defaultOpen": true,
+      "toggleable": true
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Systems thinking, resource allocation, and flood-risk trade-offs",
+    "learningGoal": "Reason about shared water infrastructure, upstream-downstream trade-offs, and flood diversion in a multi-branch canal system.",
+    "discussionPrompts": [
+      "Why is diverting water into the Retention Pond helpful even though it is not one of the three farms?",
+      "How does an upstream sluice choice affect two different farms downstream at the same time?",
+      "In real watersheds, how do communities decide how to share limited river flow fairly?"
+    ]
+  }
+}
