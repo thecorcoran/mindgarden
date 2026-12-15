@@ -13,12 +13,15 @@
         <div class="brand__mark" aria-hidden="true">M</div>
         <div>
           <h1 class="brand__title">MindGarden Games</h1>
-          <p class="brand__subtitle">Calm, intellectually satisfying puzzles for ages 7–14</p>
+          <p class="brand__subtitle">Calm, intellectually satisfying puzzles for ages 6–14</p>
         </div>
       </div>
 
       <div class="header-actions">
         <span class="pill pill--success" id="progress-summary">0 Solved</span>
+        <button type="button" class="btn btn--secondary btn--sm" id="parent-view-btn">
+          Parent &amp; Teacher View
+        </button>
         <button type="button" class="btn btn--ghost btn--sm" id="theme-toggle" aria-label="Toggle color theme">
           Theme
         </button>
@@ -36,10 +39,15 @@
             curiosity, pattern recognition, and mathematical reasoning.
           </p>
         </div>
-        <div class="filter-group" aria-label="Core principles">
-          <span class="pill pill--accent">Zero Timers</span>
-          <span class="pill pill--accent">No Dark Patterns</span>
-          <span class="pill pill--accent">Ages 7–14</span>
+        <div class="hero__actions">
+          <div class="filter-group" aria-label="Core principles">
+            <span class="pill pill--accent">Zero Timers</span>
+            <span class="pill pill--accent">No Dark Patterns</span>
+            <span class="pill pill--accent">Ages 6–14</span>
+          </div>
+          <button type="button" class="btn btn--primary btn--sm" id="pick-puzzle-btn">
+            Pick a Puzzle for Me
+          </button>
         </div>
       </div>
     </section>
@@ -70,40 +78,157 @@
           <label class="filter-field" for="age-filter">
             <span class="debug-label">Age</span>
             <select id="age-filter" class="filter-select" aria-label="Filter by age range">
-              <option value="all">All Ages (7–14)</option>
+              <option value="all">All Ages (6–14)</option>
+              <option value="6-9">Ages 6–9</option>
               <option value="7-10">Ages 7–10</option>
               <option value="9-14">Ages 9–14</option>
             </select>
           </label>
         </div>
 
-        <span class="catalog-count" id="catalog-count" aria-live="polite">Showing 0 of 0 games</span>
+        <div class="catalog-view-controls">
+          <label class="hide-solved-toggle" for="hide-solved-checkbox">
+            <input type="checkbox" id="hide-solved-checkbox" />
+            <span>Hide Solved</span>
+          </label>
+
+          <div class="view-toggle" role="group" aria-label="Catalog layout view">
+            <button
+              type="button"
+              class="view-toggle__btn view-toggle__btn--active"
+              data-view-mode="grid"
+              aria-pressed="true"
+            >
+              All Games
+            </button>
+            <button
+              type="button"
+              class="view-toggle__btn"
+              data-view-mode="engine"
+              aria-pressed="false"
+            >
+              By Engine
+            </button>
+          </div>
+
+          <span class="catalog-count" id="catalog-count" aria-live="polite">Showing 0 of 0 games</span>
+        </div>
       </div>
     </section>
 
     <section id="catalog-status" aria-live="polite"></section>
-    <section class="catalog-grid" id="catalog-grid" aria-label="Game catalog"></section>
+    <section id="catalog-container" aria-label="Game catalog"></section>
   </main>
+
+  <!-- Parent & Teacher Skill Overview Modal -->
+  <div class="overlay" id="parent-modal" hidden role="dialog" aria-modal="true" aria-labelledby="parent-modal-title">
+    <div class="modal-card modal-card--wide">
+      <div class="modal-card__header">
+        <div>
+          <span class="pill pill--accent">Parent &amp; Teacher Overview</span>
+          <h2 class="modal-card__title" id="parent-modal-title" style="margin-top: 0.45rem;">
+            Skill Progress &amp; Play Guide
+          </h2>
+        </div>
+        <button type="button" class="btn btn--ghost btn--sm" id="parent-close-btn" aria-label="Close overview">
+          Close
+        </button>
+      </div>
+
+      <div id="parent-overview-summary" class="parent-summary-banner"></div>
+
+      <div class="modal-section">
+        <h3>Progress Across All 8 Cognitive Skills</h3>
+        <div id="skill-breakdown-list" class="skill-breakdown-list"></div>
+      </div>
+
+      <div class="modal-section">
+        <h3>Calm Play Guide</h3>
+        <p class="puzzle-intro" style="margin: 0;">
+          MindGarden is designed for unhurried, self-paced inquiry. There are no countdown timers,
+          daily streaks, or penalty mechanics — learners can step back, inspect hints, and test
+          ideas freely. Every puzzle includes conversation starters inside its
+          <em>For Parents &amp; Teachers</em> panel to spark curiosity at home or in the classroom.
+        </p>
+      </div>
+
+      <div class="modal-section">
+        <h3>Transfer or Reset Local Progress</h3>
+        <p class="brand__subtitle" style="margin: 0 0 0.75rem;">
+          Progress is stored privately in this browser. Export a JSON file to move solved badges
+          between a home tablet and desktop.
+        </p>
+
+        <div class="parent-io-actions">
+          <button type="button" class="btn btn--secondary btn--sm" id="export-progress-btn">
+            Export Progress (JSON)
+          </button>
+          <button type="button" class="btn btn--secondary btn--sm" id="import-progress-btn">
+            Import Progress (JSON)
+          </button>
+          <input type="file" id="import-progress-input" accept="application/json,.json" hidden />
+          <button type="button" class="btn btn--danger btn--sm" id="reset-progress-btn">
+            Reset Progress
+          </button>
+        </div>
+
+        <div id="reset-confirm-box" class="reset-confirm-box" hidden>
+          <span>Clear all saved badges on this device?</span>
+          <div class="header-actions">
+            <button type="button" class="btn btn--danger btn--sm" id="reset-confirm-yes">
+              Yes, Reset All
+            </button>
+            <button type="button" class="btn btn--ghost btn--sm" id="reset-confirm-cancel">
+              Cancel
+            </button>
+          </div>
+        </div>
+
+        <div id="parent-io-feedback" class="debug-feedback" aria-live="polite" style="margin-top: 0.5rem;"></div>
+      </div>
+    </div>
+  </div>
 
   <script type="module">
     import {
       getAllProgress,
       getCompletedCount,
+      clearProgress,
+      exportProgressJson,
+      importProgressJson,
       getThemePreference,
       setThemePreference
     } from './shared/storage.js';
     import { getEngineIcon, getEngineAccent } from './shared/icons.js';
     import { CANONICAL_SKILL_TAGS } from './shared/skills.js';
 
-    const gridEl = document.getElementById('catalog-grid');
+    const catalogContainerEl = document.getElementById('catalog-container');
     const statusEl = document.getElementById('catalog-status');
     const skillFiltersEl = document.getElementById('skill-filters');
     const engineFilterEl = document.getElementById('engine-filter');
     const ageFilterEl = document.getElementById('age-filter');
     const searchInputEl = document.getElementById('search-input');
+    const hideSolvedCheckbox = document.getElementById('hide-solved-checkbox');
+    const viewToggleBtns = [...document.querySelectorAll('[data-view-mode]')];
     const catalogCountEl = document.getElementById('catalog-count');
     const progressSummaryEl = document.getElementById('progress-summary');
     const themeToggleBtn = document.getElementById('theme-toggle');
+    const pickPuzzleBtn = document.getElementById('pick-puzzle-btn');
+
+    // Parent & Teacher modal elements
+    const parentViewBtn = document.getElementById('parent-view-btn');
+    const parentModal = document.getElementById('parent-modal');
+    const parentCloseBtn = document.getElementById('parent-close-btn');
+    const parentSummaryEl = document.getElementById('parent-overview-summary');
+    const skillBreakdownEl = document.getElementById('skill-breakdown-list');
+    const exportProgressBtn = document.getElementById('export-progress-btn');
+    const importProgressBtn = document.getElementById('import-progress-btn');
+    const importProgressInput = document.getElementById('import-progress-input');
+    const resetProgressBtn = document.getElementById('reset-progress-btn');
+    const resetConfirmBox = document.getElementById('reset-confirm-box');
+    const resetConfirmYes = document.getElementById('reset-confirm-yes');
+    const resetConfirmCancel = document.getElementById('reset-confirm-cancel');
+    const parentIoFeedback = document.getElementById('parent-io-feedback');
 
     let allItems = [];
     let allEngines = [];
@@ -111,6 +236,17 @@
     let selectedEngine = 'all';
     let selectedAge = 'all';
     let searchQuery = '';
+    let hideSolved = false;
+    let viewMode = 'grid';
+
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#39;');
+    }
 
     function initTheme() {
       const saved = getThemePreference();
@@ -142,7 +278,7 @@
       if (filterValue === 'all') return true;
       const parseRange = (str) => {
         const match = String(str).match(/(\d+)\s*[-–]\s*(\d+)/);
-        return match ? [Number(match[1]), Number(match[2])] : [7, 14];
+        return match ? [Number(match[1]), Number(match[2])] : [6, 14];
       };
       const [sMin, sMax] = parseRange(scenarioAgeRange);
       const [fMin, fMax] = parseRange(filterValue);
@@ -156,14 +292,32 @@
       return haystack.includes(needle);
     }
 
+    function isItemSolved(item, progress) {
+      const entry = progress[`${item.engineId}:${item.scenarioId}`];
+      return Boolean(entry && entry.completed);
+    }
+
+    function getFilteredItems(progress, { ignoreHideSolved = false } = {}) {
+      return allItems.filter((item) => {
+        const skillOk = selectedSkill === 'all' || item.skillTag === selectedSkill;
+        const engineOk = selectedEngine === 'all' || item.engineId === selectedEngine;
+        const ageOk = ageOverlaps(item.ageRange, selectedAge);
+        const searchOk = matchesSearch(item, searchQuery);
+        const solvedOk = ignoreHideSolved || !hideSolved || !isItemSolved(item, progress);
+        return skillOk && engineOk && ageOk && searchOk && solvedOk;
+      });
+    }
+
     function clearAllFilters() {
       selectedSkill = 'all';
       selectedEngine = 'all';
       selectedAge = 'all';
       searchQuery = '';
+      hideSolved = false;
       engineFilterEl.value = 'all';
       ageFilterEl.value = 'all';
       searchInputEl.value = '';
+      hideSolvedCheckbox.checked = false;
       renderSkillFilters(allItems);
       renderCatalog();
     }
@@ -200,25 +354,63 @@
       }
     }
 
+    function createGameCardElement(item, progress) {
+      const entry = progress[`${item.engineId}:${item.scenarioId}`];
+      const isCompleted = Boolean(entry && entry.completed);
+      const launchUrl = `play.html?engine=${encodeURIComponent(item.engineId)}&scenario=${encodeURIComponent(item.scenarioId)}`;
+      const accentColor = getEngineAccent(item.engineId, item.accentColor);
+      const iconSvg = getEngineIcon(item.engineId);
+
+      const card = document.createElement('article');
+      card.className = `game-card ${isCompleted ? 'game-card--solved' : ''}`;
+      card.style.setProperty('--card-accent', accentColor);
+      card.innerHTML = `
+        <div class="game-card__body">
+          <div class="game-card__meta">
+            <span class="pill pill--accent" title="${escapeHtml(item.skillTag)}">${escapeHtml(item.skillTag)}</span>
+            <span class="pill">Ages ${escapeHtml(item.ageRange)}</span>
+          </div>
+
+          <div class="game-card__heading">
+            <div class="engine-icon-badge" aria-hidden="true">${iconSvg}</div>
+            <div class="game-card__title-wrap">
+              <h3 class="game-card__title">
+                ${escapeHtml(item.title)}
+                ${isCompleted ? '<span class="solved-check" title="Solved" aria-label="Solved">✓</span>' : ''}
+              </h3>
+            </div>
+          </div>
+
+          <p class="game-card__desc">${escapeHtml(item.description || item.engineName)}</p>
+        </div>
+
+        <div class="game-card__footer">
+          <div class="game-card__footer-badges">
+            <span class="pill">${escapeHtml(item.engineName)}</span>
+            ${isCompleted ? `<span class="pill pill--success">✓ ${escapeHtml(entry.badge || 'Solved')}</span>` : ''}
+          </div>
+          <a class="btn btn--primary btn--sm" href="${launchUrl}">
+            ${isCompleted ? 'Play Again' : 'Play'}
+          </a>
+        </div>
+      `;
+      return card;
+    }
+
     function renderCatalog() {
       const progress = getAllProgress();
-      const filtered = allItems.filter((item) => {
-        const skillOk = selectedSkill === 'all' || item.skillTag === selectedSkill;
-        const engineOk = selectedEngine === 'all' || item.engineId === selectedEngine;
-        const ageOk = ageOverlaps(item.ageRange, selectedAge);
-        const searchOk = matchesSearch(item, searchQuery);
-        return skillOk && engineOk && ageOk && searchOk;
-      });
+      const filtered = getFilteredItems(progress);
+      const solvedTotal = allItems.filter((item) => isItemSolved(item, progress)).length;
 
-      progressSummaryEl.textContent = `${getCompletedCount()} / ${allItems.length} Solved`;
+      progressSummaryEl.textContent = `${solvedTotal} / ${allItems.length} Solved`;
       catalogCountEl.textContent = `Showing ${filtered.length} of ${allItems.length} ${allItems.length === 1 ? 'game' : 'games'}`;
-      gridEl.innerHTML = '';
+      catalogContainerEl.innerHTML = '';
 
       if (filtered.length === 0) {
         statusEl.innerHTML = `
           <div class="empty-state">
             <p><strong>No games match your current filters.</strong></p>
-            <p>Try broadening your search or resetting the skill, engine, and age filters.</p>
+            <p>Try broadening your search, turning off Hide Solved, or resetting filters.</p>
             <button type="button" class="btn btn--secondary btn--sm" id="clear-filters-btn">
               Clear Filters
             </button>
@@ -230,46 +422,193 @@
 
       statusEl.innerHTML = '';
 
-      for (const item of filtered) {
-        const entry = progress[`${item.engineId}:${item.scenarioId}`];
-        const isCompleted = Boolean(entry && entry.completed);
-        const launchUrl = `play.html?engine=${encodeURIComponent(item.engineId)}&scenario=${encodeURIComponent(item.scenarioId)}`;
-        const accentColor = getEngineAccent(item.engineId, item.accentColor);
-        const iconSvg = getEngineIcon(item.engineId);
+      if (viewMode === 'engine') {
+        const groupsWrap = document.createElement('div');
+        groupsWrap.className = 'engine-groups';
 
-        const card = document.createElement('article');
-        card.className = 'game-card';
-        card.style.setProperty('--card-accent', accentColor);
-        card.innerHTML = `
-          <div class="game-card__body">
-            <div class="game-card__meta">
-              <span class="pill pill--accent" title="${item.skillTag}">${item.skillTag}</span>
-              <span class="pill">Ages ${item.ageRange}</span>
-            </div>
+        for (const engine of allEngines) {
+          const engineItems = filtered.filter((item) => item.engineId === engine.id);
+          if (engineItems.length === 0) continue;
 
-            <div class="game-card__heading">
-              <div class="engine-icon-badge" aria-hidden="true">${iconSvg}</div>
-              <div class="game-card__title-wrap">
-                <h3 class="game-card__title">${item.title}</h3>
+          const allForEngine = allItems.filter((item) => item.engineId === engine.id);
+          const solvedInEngine = allForEngine.filter((item) => isItemSolved(item, progress)).length;
+          const accent = getEngineAccent(engine.id, engine.accentColor);
+
+          const details = document.createElement('details');
+          details.className = 'engine-group';
+          details.open = true;
+          details.style.setProperty('--card-accent', accent);
+
+          const summary = document.createElement('summary');
+          summary.className = 'engine-group__summary';
+          summary.innerHTML = `
+            <div class="engine-group__title-row">
+              <div class="engine-icon-badge" aria-hidden="true">${getEngineIcon(engine.id)}</div>
+              <div>
+                <h2 class="engine-group__name">${escapeHtml(engine.name)}</h2>
+                <p class="engine-group__desc">${escapeHtml(engine.description || '')}</p>
               </div>
             </div>
-
-            <p class="game-card__desc">${item.description || item.engineName}</p>
-          </div>
-
-          <div class="game-card__footer">
-            <div class="game-card__footer-badges">
-              <span class="pill">${item.engineName}</span>
-              ${isCompleted ? `<span class="pill pill--success">★ ${entry.badge || 'Solved'}</span>` : ''}
+            <div class="engine-group__meta">
+              <span class="pill ${solvedInEngine === allForEngine.length && allForEngine.length > 0 ? 'pill--success' : ''}">
+                ${solvedInEngine} / ${allForEngine.length} Solved
+              </span>
+              <span class="pill">${engineItems.length} shown</span>
             </div>
-            <a class="btn btn--primary btn--sm" href="${launchUrl}">
-              ${isCompleted ? 'Play Again' : 'Play'}
-            </a>
+          `;
+          details.appendChild(summary);
+
+          const groupGrid = document.createElement('div');
+          groupGrid.className = 'catalog-grid catalog-grid--nested';
+          for (const item of engineItems) {
+            groupGrid.appendChild(createGameCardElement(item, progress));
+          }
+          details.appendChild(groupGrid);
+          groupsWrap.appendChild(details);
+        }
+
+        catalogContainerEl.appendChild(groupsWrap);
+        return;
+      }
+
+      const gridEl = document.createElement('div');
+      gridEl.className = 'catalog-grid';
+      for (const item of filtered) {
+        gridEl.appendChild(createGameCardElement(item, progress));
+      }
+      catalogContainerEl.appendChild(gridEl);
+    }
+
+    function renderParentModal() {
+      const progress = getAllProgress();
+      const solvedTotal = allItems.filter((item) => isItemSolved(item, progress)).length;
+      const overallPct = allItems.length > 0 ? Math.round((solvedTotal / allItems.length) * 100) : 0;
+
+      parentSummaryEl.innerHTML = `
+        <div>
+          <strong>${solvedTotal} of ${allItems.length} puzzles solved</strong>
+          <span class="brand__subtitle" style="display: block;">${overallPct}% of the current MindGarden catalog explored</span>
+        </div>
+        <span class="pill pill--success">${allEngines.length} Game Engines</span>
+      `;
+
+      const rowsHtml = CANONICAL_SKILL_TAGS.map((skill) => {
+        const skillItems = allItems.filter((item) => item.skillTag === skill);
+        const solvedInSkill = skillItems.filter((item) => isItemSolved(item, progress)).length;
+        const totalInSkill = skillItems.length;
+        const pct = totalInSkill > 0 ? Math.round((solvedInSkill / totalInSkill) * 100) : 0;
+
+        return `
+          <div class="skill-bar-row">
+            <div class="skill-bar-row__meta">
+              <span class="skill-bar-row__label">${escapeHtml(skill)}</span>
+              <span class="skill-bar-row__count">${solvedInSkill} / ${totalInSkill}</span>
+            </div>
+            <div class="skill-bar-track" role="progressbar" aria-valuenow="${solvedInSkill}" aria-valuemin="0" aria-valuemax="${totalInSkill}" aria-label="${escapeHtml(skill)} progress">
+              <div class="skill-bar-fill" style="width: ${pct}%;"></div>
+            </div>
           </div>
         `;
-        gridEl.appendChild(card);
-      }
+      }).join('');
+
+      skillBreakdownEl.innerHTML = rowsHtml;
     }
+
+    function openParentModal() {
+      parentIoFeedback.textContent = '';
+      resetConfirmBox.hidden = true;
+      renderParentModal();
+      parentModal.hidden = false;
+      parentCloseBtn.focus();
+    }
+
+    function closeParentModal() {
+      parentModal.hidden = true;
+      parentViewBtn.focus();
+    }
+
+    parentViewBtn.addEventListener('click', openParentModal);
+    parentCloseBtn.addEventListener('click', closeParentModal);
+    parentModal.addEventListener('click', (event) => {
+      if (event.target === parentModal) closeParentModal();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !parentModal.hidden) {
+        closeParentModal();
+      }
+    });
+
+    exportProgressBtn.addEventListener('click', () => {
+      const json = exportProgressJson();
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'mindgarden-progress.json';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+      parentIoFeedback.textContent = 'Exported mindgarden-progress.json.';
+    });
+
+    importProgressBtn.addEventListener('click', () => {
+      importProgressInput.value = '';
+      importProgressInput.click();
+    });
+
+    importProgressInput.addEventListener('change', async () => {
+      const file = importProgressInput.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const result = importProgressJson(text);
+        if (result.ok) {
+          parentIoFeedback.textContent = `Imported progress cleanly (${result.count} solved badge${result.count === 1 ? '' : 's'}).`;
+          renderParentModal();
+          renderCatalog();
+        } else {
+          parentIoFeedback.textContent = result.error || 'Could not import progress.';
+        }
+      } catch {
+        parentIoFeedback.textContent = 'Unable to read the selected file.';
+      }
+    });
+
+    resetProgressBtn.addEventListener('click', () => {
+      resetConfirmBox.hidden = false;
+    });
+
+    resetConfirmCancel.addEventListener('click', () => {
+      resetConfirmBox.hidden = true;
+    });
+
+    resetConfirmYes.addEventListener('click', () => {
+      clearProgress();
+      resetConfirmBox.hidden = true;
+      parentIoFeedback.textContent = 'All saved progress on this device has been cleared.';
+      renderParentModal();
+      renderCatalog();
+    });
+
+    pickPuzzleBtn.addEventListener('click', () => {
+      const progress = getAllProgress();
+      const matching = getFilteredItems(progress, { ignoreHideSolved: true });
+      const unsolved = matching.filter((item) => !isItemSolved(item, progress));
+
+      if (unsolved.length === 0) {
+        statusEl.innerHTML = `
+          <div class="status-banner status-banner--won">
+            <strong>All matching puzzles are already solved!</strong>
+            <span>Clear filters or replay any favorite below.</span>
+          </div>
+        `;
+        return;
+      }
+
+      const chosen = unsolved[Math.floor(Math.random() * unsolved.length)];
+      window.location.href = `play.html?engine=${encodeURIComponent(chosen.engineId)}&scenario=${encodeURIComponent(chosen.scenarioId)}`;
+    });
 
     skillFiltersEl.addEventListener('click', (event) => {
       const btn = event.target.closest('button[data-skill]');
@@ -294,6 +633,23 @@
       renderCatalog();
     });
 
+    hideSolvedCheckbox.addEventListener('change', () => {
+      hideSolved = hideSolvedCheckbox.checked;
+      renderCatalog();
+    });
+
+    for (const btn of viewToggleBtns) {
+      btn.addEventListener('click', () => {
+        viewMode = btn.dataset.viewMode;
+        for (const other of viewToggleBtns) {
+          const active = other.dataset.viewMode === viewMode;
+          other.classList.toggle('view-toggle__btn--active', active);
+          other.setAttribute('aria-pressed', active ? 'true' : 'false');
+        }
+        renderCatalog();
+      });
+    }
+
     async function loadManifest() {
       try {
         const response = await fetch('./scenarios/manifest.json', { cache: 'no-store' });
@@ -305,7 +661,12 @@
         allEngines = [];
 
         for (const engine of manifest.engines || []) {
-          allEngines.push({ id: engine.id, name: engine.name });
+          allEngines.push({
+            id: engine.id,
+            name: engine.name,
+            description: engine.description || '',
+            accentColor: engine.accentColor || null
+          });
           for (const scenario of engine.scenarios || []) {
             allItems.push({
               engineId: engine.id,
@@ -330,7 +691,7 @@
             <div>
               <strong>Could not load the game catalog.</strong>
               <div>Serve this folder over HTTP (for example, <code>python3 -m http.server 8000</code>) so ES Modules and JSON files can load.</div>
-              <div class="error-details" style="margin-top: 0.5rem;">${String(err.message || err)}</div>
+              <div class="error-details" style="margin-top: 0.5rem;">${escapeHtml(err.message || err)}</div>
             </div>
           </div>
         `;

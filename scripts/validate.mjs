@@ -32,6 +32,24 @@ function hasCanonicalSkillEnum(schema) {
   return CANONICAL_SKILL_TAGS.every((tag) => enumValues.includes(tag));
 }
 
+function printSummaryTable(engineCounts, skillCounts, totalEngines, totalScenarios) {
+  const pad = (label, width) => String(label).padEnd(width, ' ');
+  console.log('\n[validate] MindGarden Catalog Summary');
+  console.log(`  Total Engines: ${totalEngines} | Total Scenarios: ${totalScenarios}`);
+
+  console.log('\n  By Engine:');
+  for (const [engineId, count] of engineCounts) {
+    console.log(`    ${pad(engineId, 24)} ${String(count).padStart(3, ' ')}`);
+  }
+
+  console.log('\n  By Canonical skillTag:');
+  for (const tag of CANONICAL_SKILL_TAGS) {
+    const count = skillCounts.get(tag) || 0;
+    console.log(`    ${pad(tag, 24)} ${String(count).padStart(3, ' ')}`);
+  }
+  console.log('');
+}
+
 async function main() {
   const ajv = new Ajv({ allErrors: true, strict: false });
   const errors = [];
@@ -56,10 +74,14 @@ async function main() {
   }
 
   const manifestScenarioPaths = new Set();
+  const seenGlobalScenarioIds = new Map();
+  const engineCounts = [];
+  const skillCounts = new Map(CANONICAL_SKILL_TAGS.map((tag) => [tag, 0]));
 
   for (const engine of manifest.engines || []) {
     const engineId = engine.id;
     const engineDir = path.join(ROOT, 'engines', engineId);
+    let countForEngine = 0;
 
     // Check required engine files
     for (const requiredFile of ['schema.json', 'state.js', 'render.js', 'engine.test.js']) {
@@ -100,6 +122,17 @@ async function main() {
         }
       }
 
+      if (entry.id) {
+        if (seenGlobalScenarioIds.has(entry.id)) {
+          const prevEngine = seenGlobalScenarioIds.get(entry.id);
+          errors.push(
+            `Duplicate global scenario ID "${entry.id}" found in "${engineId}" (already registered under "${prevEngine}").`
+          );
+        } else {
+          seenGlobalScenarioIds.set(entry.id, engineId);
+        }
+      }
+
       if (entry.skillTag && !ALLOWED_SKILL_SET.has(entry.skillTag)) {
         errors.push(
           `Invalid skillTag "${entry.skillTag}" in manifest.json for "${engineId}/${entry.id}". Allowed skillTag values: [${ALLOWED_SKILLS_TEXT}]`
@@ -135,6 +168,10 @@ async function main() {
         errors.push(`Schema validation failed for ${entry.path}: ${details}`);
       } else {
         validatedScenarios += 1;
+        countForEngine += 1;
+        if (ALLOWED_SKILL_SET.has(scenarioData.skillTag)) {
+          skillCounts.set(scenarioData.skillTag, (skillCounts.get(scenarioData.skillTag) || 0) + 1);
+        }
       }
 
       if (scenarioData.id !== entry.id) {
@@ -149,6 +186,8 @@ async function main() {
         );
       }
     }
+
+    engineCounts.push([engineId, countForEngine]);
 
     // Ensure no scenario JSON files on disk were forgotten in manifest.json
     const scenarioDir = path.join(ROOT, 'scenarios', engineId);
@@ -173,8 +212,9 @@ async function main() {
   }
 
   console.log(
-    `[validate] PASS — ${manifest.engines.length} engine(s), ${validatedScenarios} scenario(s), and ${CANONICAL_SKILL_TAGS.length} canonical skillTag rules verified with zero errors.`
+    `[validate] PASS — ${manifest.engines.length} engine(s), ${validatedScenarios} scenario(s), unique global IDs, and ${CANONICAL_SKILL_TAGS.length} canonical skillTag rules verified with zero errors.`
   );
+  printSummaryTable(engineCounts, skillCounts, manifest.engines.length, validatedScenarios);
 }
 
 main().catch((err) => {

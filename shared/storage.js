@@ -135,6 +135,82 @@ export function clearProgress() {
 }
 
 /**
+ * Serializes current progress as a portable JSON payload for moving between devices.
+ * @returns {string}
+ */
+export function exportProgressJson() {
+  const payload = {
+    app: 'MindGarden',
+    schemaVersion: 1,
+    exportedAt: new Date().toISOString(),
+    progress: getAllProgress()
+  };
+  return JSON.stringify(payload, null, 2);
+}
+
+/**
+ * Validates and imports a portable MindGarden progress JSON string into storage.
+ * Accepts either the wrapped `{ progress: { ... } }` format or a raw progress map.
+ * @param {string} rawJson
+ * @returns {{ ok: boolean, count?: number, error?: string }}
+ */
+export function importProgressJson(rawJson) {
+  if (typeof rawJson !== 'string' || rawJson.trim().length === 0) {
+    return { ok: false, error: 'Please provide a valid JSON progress file.' };
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(rawJson);
+  } catch {
+    return { ok: false, error: 'Could not parse JSON — check that the file is a valid MindGarden export.' };
+  }
+
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    return { ok: false, error: 'Unexpected file structure.' };
+  }
+
+  const sourceMap =
+    parsed.progress && typeof parsed.progress === 'object' && !Array.isArray(parsed.progress)
+      ? parsed.progress
+      : parsed;
+
+  const sanitized = {};
+  let importedCount = 0;
+
+  for (const [key, entry] of Object.entries(sourceMap)) {
+    if (!/^[a-z0-9-]+:[a-z0-9-]+$/.test(key)) continue;
+    if (!entry || typeof entry !== 'object') continue;
+    const completed = Boolean(entry.completed);
+    const completions =
+      typeof entry.completions === 'number' && Number.isFinite(entry.completions) && entry.completions >= 0
+        ? Math.trunc(entry.completions)
+        : completed
+          ? 1
+          : 0;
+    const bestMoves =
+      typeof entry.bestMoves === 'number' && Number.isFinite(entry.bestMoves) && entry.bestMoves >= 0
+        ? Math.trunc(entry.bestMoves)
+        : null;
+    const badge = typeof entry.badge === 'string' && entry.badge.trim() ? entry.badge.trim() : 'Solved';
+    const lastCompletedAt =
+      typeof entry.lastCompletedAt === 'string' ? entry.lastCompletedAt : null;
+
+    sanitized[key] = {
+      completed,
+      completions,
+      bestMoves,
+      badge,
+      lastCompletedAt
+    };
+    if (completed) importedCount += 1;
+  }
+
+  writeRaw(STORAGE_KEY, JSON.stringify(sanitized));
+  return { ok: true, count: importedCount };
+}
+
+/**
  * Reads saved light/dark theme preference ('light' | 'dark' | null).
  */
 export function getThemePreference() {
