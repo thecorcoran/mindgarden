@@ -1,0 +1,23 @@
+{
+  "id": "silk-road-spice-scales",
+  "engine": "number-balance",
+  "title": "Silk Road Spice Scales",
+  "ageRange": "9-14",
+  "skillTag": "Algebraic Thinking",
+  "accentColor": "#b45309",
+  "description": "Balance saffron and cardamom packets (16 + 11 units) with brass merchant weights across both scale pans.",
+  "defaultSeed": 2301,
+  "fixedLeftWeights": [16, 11],
+  "availableWeights": [5, 9, 18, 32, 36],
+  "allowLeftPan": true,
+  "hintText": "First add the two spice packets on the left pan (16 + 11 = 27). You can balance 27 directly on the right pan (18 + 9) or place a counterweight on the left pan (27 + 5 = 32).",
+  "completionBadge": "Caravan Weighmaster",
+  "pedagogy": {
+    "cognitiveSkill": "Multi-Term Equivalence & Two-Sided Counterweight Algebra",
+    "learningGoal": "Deepens flexible algebraic thinking by encouraging learners to spot both direct sums and two-sided balance equations.",
+    "discussionPrompts": [
+      "Which merchant weights solve 16 + 11 = x directly, and which ones solve 16 + 11 + y = z?",
+      "How many distinct valid balance equations can you build from these five weights?"
+    ]
+  }
+}

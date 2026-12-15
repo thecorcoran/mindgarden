@@ -1,0 +1,327 @@
+{
+  "id": "orbital-habitat-director",
+  "engine": "card-policy",
+  "title": "Orbital Habitat Director",
+  "ageRange": "10-14",
+  "skillTag": "Systems & Civics",
+  "accentColor": "#4f46e5",
+  "learningGoal": "Manage closed-loop life support and crew well-being by balancing Oxygen, Solar Power, Research Output, and Crew Morale across 12 orbital cycles.",
+  "description": "Lead a peaceful orbital research station through 12 mission cycles. Keep Oxygen, Solar Power, Research Output, and Crew Morale in steady balance.",
+  "defaultSeed": 2303,
+  "totalTurns": 12,
+  "turnLabel": "Cycle",
+  "meters": [
+    {
+      "id": "oxygen",
+      "label": "Oxygen",
+      "icon": "🫧",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Algae scrubbers fell behind demand, forcing the station to pause experiments and switch to backup reserves.",
+      "highFailMessage": "Over-pressurized oxygen tanks triggered an automatic safety vent and paused habitat operations."
+    },
+    {
+      "id": "power",
+      "label": "Solar Power",
+      "icon": "☀️",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Battery banks drained during an orbital eclipse, forcing non-essential science bays into sleep mode.",
+      "highFailMessage": "Unregulated solar surges overheated the main bus radiators, triggering an automatic station reset."
+    },
+    {
+      "id": "research",
+      "label": "Research Output",
+      "icon": "🔬",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Too many postponed experiments left the science consortium questioning the station's mission.",
+      "highFailMessage": "Nonstop lab runs crowded every storage locker with unanalyzed samples and strained crew routines."
+    },
+    {
+      "id": "morale",
+      "label": "Crew Morale",
+      "icon": "🧑‍🚀",
+      "initial": 50,
+      "min": 0,
+      "max": 100,
+      "lowFailThreshold": 0,
+      "highFailThreshold": 100,
+      "lowFailMessage": "Exhausted from back-to-back shifts without cupola rest time, the crew requested an early rotation home.",
+      "highFailMessage": "Extended zero-g music festivals left routine scrubber calibrations unfinished."
+    }
+  ],
+  "cards": [
+    {
+      "id": "algae-bay",
+      "seasonTag": "Orbit 1",
+      "speaker": "Botany Specialist",
+      "title": "Hydroponic Algae Expansion",
+      "prompt": "Expanding the green algae lamps boosts fresh oxygen and salad greens, drawing steady electricity from the solar batteries.",
+      "choices": [
+        {
+          "id": "expand-algae",
+          "label": "Power up the new hydroponic oxygen bay",
+          "outcomeNote": "Crisp air and fresh microgreens lifted spirits, drawing down battery reserves.",
+          "effects": { "oxygen": 14, "morale": 8, "power": -12 }
+        },
+        {
+          "id": "conserve-batteries",
+          "label": "Keep the current bay and bank extra solar charge",
+          "outcomeNote": "Batteries topped up nicely, though air scrubbers worked harder.",
+          "effects": { "power": 14, "research": 4, "oxygen": -10 }
+        }
+      ]
+    },
+    {
+      "id": "solar-wing-eva",
+      "seasonTag": "Orbit 2",
+      "speaker": "Flight Engineer",
+      "title": "Solar Array Alignment Walk",
+      "prompt": "A brief spacewalk will realign the starboard solar panels for higher power output, using oxygen packs and lab time.",
+      "choices": [
+        {
+          "id": "run-eva",
+          "label": "Schedule the spacewalk to realign the solar wing",
+          "outcomeNote": "Solar output jumped right away, using suit oxygen and pausing afternoon lab work.",
+          "effects": { "power": 15, "oxygen": -10, "research": -6 }
+        },
+        {
+          "id": "stay-inside",
+          "label": "Keep the crew inside to finish crystal-growth experiments",
+          "outcomeNote": "The lab logged crisp results and saved suit oxygen, while panel output drifted slightly.",
+          "effects": { "research": 14, "oxygen": 6, "power": -12 }
+        }
+      ]
+    },
+    {
+      "id": "earth-cupola",
+      "seasonTag": "Orbit 3",
+      "speaker": "Crew Physician",
+      "title": "Cupola Earth-Watch Evening",
+      "prompt": "An aurora storm is glowing over the poles. Giving the crew an evening off in the cupola lifts morale while pausing lab shifts.",
+      "choices": [
+        {
+          "id": "aurora-break",
+          "label": "Pause lab shifts for a shared aurora-watching evening",
+          "outcomeNote": "Shimmering green ribbons rejuvenated everyone, delaying two minor lab logs.",
+          "effects": { "morale": 15, "power": 6, "research": -12 }
+        },
+        {
+          "id": "aurora-sensors",
+          "label": "Keep crews at the spectrometers to record aurora data",
+          "outcomeNote": "Mission scientists cheered the rare data, though tired crew members missed the view.",
+          "effects": { "research": 15, "power": -6, "morale": -12 }
+        }
+      ]
+    },
+    {
+      "id": "scrubber-upgrade",
+      "seasonTag": "Orbit 4",
+      "speaker": "Life Support Lead",
+      "title": "Zeolite CO2 Scrubber Tune-Up",
+      "prompt": "Rebuilding the zeolite filters refreshes oxygen efficiency and yields atmospheric research, taking heavy power to bake the beds.",
+      "choices": [
+        {
+          "id": "bake-filters",
+          "label": "Run the high-power regeneration cycle on the scrubbers",
+          "outcomeNote": "Air quality is spotless and we published filter data, draining the solar array.",
+          "effects": { "oxygen": 14, "research": 6, "power": -14 }
+        },
+        {
+          "id": "low-power-mode",
+          "label": "Run a gentle low-power cycle to protect the batteries",
+          "outcomeNote": "Power levels climbed comfortably while oxygen margins stayed slightly tighter.",
+          "effects": { "power": 14, "morale": 4, "oxygen": -10 }
+        }
+      ]
+    },
+    {
+      "id": "protein-crystals",
+      "seasonTag": "Orbit 5",
+      "speaker": "Biochemist",
+      "title": "Microgravity Protein Furnace",
+      "prompt": "Running the microgravity furnace overnight produces breakthrough medical crystals at a notable electrical cost.",
+      "choices": [
+        {
+          "id": "run-furnace",
+          "label": "Power the microgravity furnace for the full run",
+          "outcomeNote": "Flawless crystal lattices thrilled Earth labs, dipping into our battery reserve.",
+          "effects": { "research": 15, "morale": 6, "power": -14 }
+        },
+        {
+          "id": "defer-furnace",
+          "label": "Wait for peak sunlight and tune the oxygen manifold instead",
+          "outcomeNote": "Power and oxygen stayed rock-solid while the furnace waited its turn.",
+          "effects": { "power": 10, "oxygen": 10, "research": -12 }
+        }
+      ]
+    },
+    {
+      "id": "school-radio",
+      "seasonTag": "Orbit 6",
+      "speaker": "Comms Officer",
+      "title": "Classroom Amateur Radio Call",
+      "prompt": "Elementary students across three continents want to ask the crew live questions over ham radio.",
+      "choices": [
+        {
+          "id": "answer-kids",
+          "label": "Host the live Q&A session from the habitat deck",
+          "outcomeNote": "Kids' curious questions sparked huge smiles onboard, pausing lab runs for an orbit.",
+          "effects": { "morale": 14, "oxygen": 4, "research": -10 }
+        },
+        {
+          "id": "send-recording",
+          "label": "Send a brief recorded greeting and stay in the science bay",
+          "outcomeNote": "Research output jumped ahead of schedule, though the crew missed the live banter.",
+          "effects": { "research": 12, "power": 6, "morale": -10 }
+        }
+      ]
+    },
+    {
+      "id": "eclipse-prep",
+      "seasonTag": "Orbit 7",
+      "speaker": "Power Officer",
+      "title": "Long Earth-Shadow Eclipse",
+      "prompt": "Our orbit enters a long shadow period. Dimming lab lights saves power, while keeping full heating keeps the crew cozy.",
+      "choices": [
+        {
+          "id": "dim-labs",
+          "label": "Put non-critical lab racks into low-power sleep",
+          "outcomeNote": "Batteries sailed through the eclipse smoothly, slowing experiments slightly.",
+          "effects": { "power": 15, "oxygen": 6, "research": -12 }
+        },
+        {
+          "id": "keep-bright",
+          "label": "Keep all bays warm and brightly lit for comfort",
+          "outcomeNote": "The crew stayed cozy and productive, pulling deeply from battery reserves.",
+          "effects": { "morale": 10, "research": 8, "power": -14 }
+        }
+      ]
+    },
+    {
+      "id": "greenhouse-harvest",
+      "seasonTag": "Orbit 8",
+      "speaker": "Botany Specialist",
+      "title": "Zero-G Tomato Harvest",
+      "prompt": "Our experimental cherry tomatoes ripened! We can eat them at a crew dinner or freeze-dry the whole batch for Earth lab analysis.",
+      "choices": [
+        {
+          "id": "crew-salad",
+          "label": "Share fresh tomatoes at a joyful habitat dinner",
+          "outcomeNote": "Fresh crunch in orbit lifted everyone's spirits and cleared greenhouse space for new seedlings.",
+          "effects": { "morale": 14, "oxygen": 8, "research": -10 }
+        },
+        {
+          "id": "archive-samples",
+          "label": "Catalog and freeze-dry every tomato for botany research",
+          "outcomeNote": "Botany data reached record detail, though the crew sighed over packaged rations.",
+          "effects": { "research": 14, "power": 4, "morale": -12 }
+        }
+      ]
+    },
+    {
+      "id": "radiator-flush",
+      "seasonTag": "Orbit 9",
+      "speaker": "Thermal Engineer",
+      "title": "Solar Radiator Loop Flush",
+      "prompt": "Flushing the coolant loop boosts solar conversion efficiency and takes two crew members off air-scrubber duty.",
+      "choices": [
+        {
+          "id": "flush-loop",
+          "label": "Flush the cooling loop for peak solar efficiency",
+          "outcomeNote": "Solar output surged cleanly while oxygen reserves dipped a touch during maintenance.",
+          "effects": { "power": 15, "research": 6, "oxygen": -12 }
+        },
+        {
+          "id": "service-scrubbers",
+          "label": "Prioritize oxygen tank balancing and crew rest instead",
+          "outcomeNote": "Fresh air and rested minds steadied the habitat, leaving solar panels slightly dusty.",
+          "effects": { "oxygen": 14, "morale": 8, "power": -12 }
+        }
+      ]
+    },
+    {
+      "id": "telescope-calibration",
+      "seasonTag": "Orbit 10",
+      "speaker": "Astrophysicist",
+      "title": "Exoplanet Star Tracker",
+      "prompt": "A rare exoplanet transit occurs tonight. Dedicating power to the star tracker brings huge science gains.",
+      "choices": [
+        {
+          "id": "track-transit",
+          "label": "Allocate power to capture the full exoplanet transit",
+          "outcomeNote": "Stunning light curves thrilled observatories worldwide, drawing down our batteries.",
+          "effects": { "research": 15, "morale": 6, "power": -12 }
+        },
+        {
+          "id": "skip-transit",
+          "label": "Charge batteries and enrich the habitat oxygen mix",
+          "outcomeNote": "Life-support systems hummed at peak safety while the transit passed unrecorded.",
+          "effects": { "power": 12, "oxygen": 10, "research": -12 }
+        }
+      ]
+    },
+    {
+      "id": "music-orbit",
+      "seasonTag": "Orbit 11",
+      "speaker": "Commander",
+      "title": "Zero-G Acoustic Jam",
+      "prompt": "One crew member brought a travel guitar. A short acoustic concert relaxes everyone before the final docking cycle.",
+      "choices": [
+        {
+          "id": "host-concert",
+          "label": "Hold a 30-minute zero-g acoustic concert in the hub",
+          "outcomeNote": "Warm melodies echoed through the modules and steadied everyone for the final orbit.",
+          "effects": { "morale": 14, "oxygen": -6, "research": -6 }
+        },
+        {
+          "id": "extra-diagnostics",
+          "label": "Run extra oxygen and power diagnostics instead",
+          "outcomeNote": "Every gauge sat squarely in the green, though the cabin felt quiet and tired.",
+          "effects": { "oxygen": 10, "power": 10, "morale": -12 }
+        }
+      ]
+    },
+    {
+      "id": "cargo-handover",
+      "seasonTag": "Orbit 12",
+      "speaker": "Mission Control",
+      "title": "Final Science Capsule Handover",
+      "prompt": "The return capsule is ready! We can pack one last high-power experiment or prioritize calm handover checks.",
+      "choices": [
+        {
+          "id": "final-experiment",
+          "label": "Run one final high-output experiment for the capsule",
+          "outcomeNote": "The science capsule departed packed with discoveries, using a final burst of power.",
+          "effects": { "research": 12, "morale": 6, "power": -10 }
+        },
+        {
+          "id": "calm-handover",
+          "label": "Top off oxygen and solar banks for the incoming crew",
+          "outcomeNote": "The next crew arrives to a spotless, fully charged orbital home!",
+          "effects": { "oxygen": 10, "power": 10, "research": -6 }
+        }
+      ]
+    }
+  ],
+  "winMessage": "Twelve peaceful, productive orbits complete! Oxygen, power, science, and crew spirits all finished in healthy harmony.",
+  "completionBadge": "Station Director",
+  "pedagogy": {
+    "cognitiveSkill": "Closed-Loop Life Support & Multi-Variable Equilibrium",
+    "learningGoal": "Manage closed-loop life support and crew well-being by balancing Oxygen, Solar Power, Research Output, and Crew Morale across 12 orbital cycles.",
+    "discussionPrompts": [
+      "Why is a space station a great example of a closed-loop system where every choice affects another meter?",
+      "How did you balance crew rest against urgent research and power needs?"
+    ]
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "id": "perseid-meteor-watch",
+  "engine": "probability-lab",
+  "title": "Perseid Meteor Watch",
+  "ageRange": "9-14",
+  "skillTag": "Probability & Data",
+  "accentColor": "#4f46e5",
+  "description": "Draw sky-sector observation batches across 4 dark-sky ridges to estimate meteor frequency and choose the highest-yield viewing quadrant.",
+  "defaultSeed": 2309,
+  "labTitle": "Cascade Dark-Sky Observatory",
+  "briefing": "Tonight is the peak of the August Perseid meteor shower! Draw 10-minute sky-camera sighting batches at four mountain ridges to pick the best camera quadrant and exposure plan.",
+  "passingScore": 3,
+  "learningGoal": "Use empirical frequency charts, sample-size confidence, and expected-count comparisons to plan astronomical observations.",
+  "winMessage": "Spectacular meteor catalog captured! Your data-backed quadrant choices recorded dozens of bright Perseids.",
+  "loseMessage": "A few camera quadrants missed the busiest part of the sky. Draw more observation batches so the sighting rates settle cleanly!",
+  "hintText": "Draw 2–4 sighting batches on each ridge to let the Northeast, Overhead, and Horizon percentages stabilize before aiming the telescope camera.",
+  "completionBadge": "Meteor Observer",
+  "rounds": [
+    {
+      "id": "cedar-overlook",
+      "title": "Ridge 1: Cedar Overlook",
+      "prompt": "Aim the wide-angle camera at whichever sky quadrant produces more than half of all meteor streaks.",
+      "distribution": [
+        { "label": "Northeast Radiant", "weight": 62, "color": "#4f46e5" },
+        { "label": "Overhead Zenith", "weight": 26, "color": "#0284c7" },
+        { "label": "South Horizon", "weight": 12, "color": "#64748b" }
+      ],
+      "sampleBatchSize": 15,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "aim-northeast",
+          "label": "Aim Camera Toward Northeast Radiant",
+          "detail": "Best when Northeast Radiant captures over 50% of streaks."
+        },
+        {
+          "id": "aim-zenith",
+          "label": "Aim Straight Up at Overhead Zenith",
+          "detail": "Best when Overhead Zenith is the highest-yield sector."
+        },
+        {
+          "id": "aim-south",
+          "label": "Aim Toward South Horizon",
+          "detail": "Best when South Horizon leads all quadrants."
+        }
+      ],
+      "correctOptionId": "aim-northeast",
+      "explanation": "True sky odds: 62% Northeast Radiant, 26% Overhead Zenith, 12% South Horizon — pointing the camera northeast captures the clear majority."
+    },
+    {
+      "id": "granite-knob",
+      "title": "Ridge 2: Granite Knob",
+      "prompt": "We switch to a fast fireball lens whenever Bright Fireballs make up at least 20% of sightings. Sample the sky to decide!",
+      "distribution": [
+        { "label": "Bright Fireballs", "weight": 28, "color": "#d97706" },
+        { "label": "Faint Streaks", "weight": 54, "color": "#4f46e5" },
+        { "label": "Satellite Glints", "weight": 18, "color": "#64748b" }
+      ],
+      "sampleBatchSize": 20,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "fireball-lens",
+          "label": "Mount Fast Fireball Lens",
+          "detail": "Triggered when Bright Fireballs reach 20% or higher."
+        },
+        {
+          "id": "standard-lens",
+          "label": "Keep Standard Faint-Streak Lens",
+          "detail": "Best when Bright Fireballs stay under 12%."
+        },
+        {
+          "id": "satellite-filter",
+          "label": "Switch to Satellite Tracking Filter",
+          "detail": "Used only if Satellite Glints exceed 50%."
+        }
+      ],
+      "correctOptionId": "fireball-lens",
+      "explanation": "True odds: 28% Bright Fireballs, 54% Faint Streaks, 18% Satellite Glints — well above the 20% threshold for mounting the fireball lens."
+    },
+    {
+      "id": "meadow-crest",
+      "title": "Ridge 3: Meadow Crest",
+      "prompt": "A quick 5-sighting glance saw 4 Cloud-Blocked frames. Draw full camera batches to see whether Clear Meteors actually dominate tonight.",
+      "priorChartData": [
+        { "label": "Cloud-Blocked", "count": 4 },
+        { "label": "Clear Meteors", "count": 1 },
+        { "label": "Airplane Trails", "count": 0 }
+      ],
+      "distribution": [
+        { "label": "Cloud-Blocked", "weight": 18, "color": "#64748b" },
+        { "label": "Clear Meteors", "weight": 70, "color": "#4f46e5" },
+        { "label": "Airplane Trails", "weight": 12, "color": "#d97706" }
+      ],
+      "sampleBatchSize": 25,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "stay-meadow-crest",
+          "label": "Keep Recording at Meadow Crest",
+          "detail": "Best when Clear Meteors make up 60%+ of frames."
+        },
+        {
+          "id": "pack-up-early",
+          "label": "Pack Up Early Due to Heavy Clouds",
+          "detail": "Best only when Cloud-Blocked frames remain above 50%."
+        }
+      ],
+      "correctOptionId": "stay-meadow-crest",
+      "explanation": "True sky conditions: 70% Clear Meteors, 18% Cloud-Blocked, 12% Airplane Trails. A brief passing cloud made the first 5 frames look grim, but larger batches show crisp skies!"
+    },
+    {
+      "id": "summit-dome",
+      "title": "Ridge 4: Summit Dome",
+      "prompt": "Narrow Telephoto scores 100 pts on Bright Fireballs + Clear Meteors (0 pts on Haze). Wide Panorama guarantees 70 pts. Sample to compare expected value!",
+      "distribution": [
+        { "label": "Bright Fireballs", "weight": 30, "color": "#d97706" },
+        { "label": "Clear Meteors", "weight": 55, "color": "#4f46e5" },
+        { "label": "High Haze", "weight": 15, "color": "#64748b" }
+      ],
+      "sampleBatchSize": 25,
+      "maxBatches": 4,
+      "options": [
+        {
+          "id": "narrow-telephoto",
+          "label": "Use Narrow Telephoto (Expected ~85 pts)",
+          "detail": "Beats Wide Panorama whenever Fireballs + Clear Meteors exceed 70%."
+        },
+        {
+          "id": "wide-panorama",
+          "label": "Use Guaranteed Wide Panorama (70 pts)",
+          "detail": "Beats Telephoto whenever High Haze exceeds 30%."
+        }
+      ],
+      "correctOptionId": "narrow-telephoto",
+      "explanation": "True odds: 30% Bright Fireballs + 55% Clear Meteors = 85% clear capture probability (expected value = 85 points), clearly beating the 70-point Wide Panorama."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Empirical Frequency Analysis, Small-Sample Correction & Expected Value",
+    "learningGoal": "Use empirical frequency charts, sample-size confidence, and expected-count comparisons to plan astronomical observations.",
+    "discussionPrompts": [
+      "In Meadow Crest, how did drawing more batches correct the misleading 5-frame cloud sample?",
+      "In Summit Dome, how did combining Bright Fireballs and Clear Meteors give you the expected score of 85 points?"
+    ]
+  }
+}

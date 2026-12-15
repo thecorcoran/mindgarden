@@ -1,0 +1,109 @@
+{
+  "id": "harbor-tide-predictor",
+  "engine": "sequence-lab",
+  "title": "Harbor Tide Predictor",
+  "ageRange": "8-12",
+  "skillTag": "Pattern & Number",
+  "accentColor": "#0284c7",
+  "description": "Discover 4 coastal tide-gauge rules (linear step, alternating ebb/flow offset, modular 12-hour wrap, and triangular wave counts) using probe inputs and output predictions.",
+  "defaultSeed": 2308,
+  "labTitle": "Puget Sound Tide-Gauge Lab",
+  "briefing": "Four brass tide gauges along the bay record water levels and wave sets using steady mathematical patterns. Probe each gauge and predict the upcoming readings.",
+  "learningGoal": "Apply function discovery across linear, alternating odd/even, modular 12-hour clock, and triangular coastal patterns.",
+  "winMessage": "All 4 tide gauges calibrated! Harbor ferries and kayakers have accurate tide predictions for the week.",
+  "hintText": "Probe small consecutive hours (1, 2, 3, 4) to see whether the water level climbs steadily, alternates between even and odd hours, wraps around 12, or grows by +2, +3, +4!",
+  "completionBadge": "Tide Forecaster",
+  "stages": [
+    {
+      "id": "rising-tide",
+      "title": "Incoming Pier Gauge",
+      "prompt": "Each hour the incoming tide adds 2 feet above a 4-foot low-water mark.",
+      "ruleType": "linear",
+      "ruleParams": { "a": 2, "b": 4 },
+      "examples": [
+        { "input": 1, "output": 6 },
+        { "input": 3, "output": 10 },
+        { "input": 6, "output": 16 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 20,
+      "challenges": [
+        { "input": 4, "expectedOutput": 12 },
+        { "input": 9, "expectedOutput": 22 }
+      ],
+      "ruleExplanation": "Output = 2 × Hour + 4. Every hour raises the tide gauge by 2 feet."
+    },
+    {
+      "id": "ebb-flow-step",
+      "title": "Alternating Ebb & Flow",
+      "prompt": "Even hours ride a high swell (+6), while odd hours dip into a calmer trough (+2).",
+      "ruleType": "alternating",
+      "ruleParams": { "evenA": 1, "evenB": 6, "oddA": 1, "oddB": 2 },
+      "examples": [
+        { "input": 2, "output": 8 },
+        { "input": 3, "output": 5 },
+        { "input": 4, "output": 10 },
+        { "input": 5, "output": 7 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 25,
+      "challenges": [
+        { "input": 6, "expectedOutput": 12 },
+        { "input": 7, "expectedOutput": 9 }
+      ],
+      "ruleExplanation": "Even hours compute n + 6 (6 → 12), while odd hours compute n + 2 (7 → 9)."
+    },
+    {
+      "id": "clock-tide-wrap",
+      "title": "12-Hour Tide Clock",
+      "prompt": "The brass tide dial advances 4 notches per cycle (starting at notch 2) and wraps around 12.",
+      "ruleType": "modulo",
+      "ruleParams": { "a": 4, "b": 2, "m": 12, "offset": 0 },
+      "examples": [
+        { "input": 1, "output": 6 },
+        { "input": 2, "output": 10 },
+        { "input": 3, "output": 2 },
+        { "input": 4, "output": 6 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 0,
+      "probeMax": 24,
+      "challenges": [
+        { "input": 5, "expectedOutput": 10 },
+        { "input": 6, "expectedOutput": 2 }
+      ],
+      "ruleExplanation": "Modular 12-hour cycle: Output = (4 × n + 2) mod 12, repeating 6, 10, 2 every 3 steps."
+    },
+    {
+      "id": "wave-sets",
+      "title": "Cumulative Swell Counter",
+      "prompt": "Wave sets build up in triangular counts above a 2-wave baseline.",
+      "ruleType": "triangular",
+      "ruleParams": { "scale": 1, "offset": 2 },
+      "examples": [
+        { "input": 1, "output": 3 },
+        { "input": 2, "output": 5 },
+        { "input": 3, "output": 8 },
+        { "input": 4, "output": 12 }
+      ],
+      "probeBudget": 4,
+      "probeMin": 1,
+      "probeMax": 15,
+      "challenges": [
+        { "input": 5, "expectedOutput": 17 },
+        { "input": 7, "expectedOutput": 30 }
+      ],
+      "ruleExplanation": "Shifted triangular numbers: Output = n × (n + 1) / 2 + 2 (n=5 → 17; n=7 → 30)."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Periodic Cycles, Parity Rules & Triangular Growth",
+    "learningGoal": "Apply function discovery across linear, alternating odd/even, modular 12-hour clock, and triangular coastal patterns.",
+    "discussionPrompts": [
+      "Why did the 12-Hour Tide Clock repeat the exact same three numbers (6, 10, 2) over and over?",
+      "How did probing even and odd hours separately help crack Stage 2?"
+    ]
+  }
+}

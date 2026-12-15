@@ -1,0 +1,24 @@
+{
+  "id": "heliostat-mirror-field",
+  "engine": "starlight-grid",
+  "title": "Heliostat Mirror Field",
+  "ageRange": "10-14",
+  "skillTag": "Spatial Logic",
+  "accentColor": "#d97706",
+  "description": "Align all 16 solar mirrors in the 4×4 collector field. Each tap toggles the mirror and its orthogonal (+) neighbors.",
+  "defaultSeed": 2302,
+  "rows": 4,
+  "cols": 4,
+  "togglePattern": "cross",
+  "scrambleSteps": 5,
+  "hintText": "Work calmly row by row from top to bottom: tapping a mirror directly below an unaligned mirror flips it into alignment without disturbing the rows above.",
+  "completionBadge": "Solar Architect",
+  "pedagogy": {
+    "cognitiveSkill": "Systematic Row-Chasing Strategy & 2D Parity Logic",
+    "learningGoal": "Encourages learners to discover structured row-by-row strategies on larger 4×4 orthogonal toggle grids.",
+    "discussionPrompts": [
+      "How does 'chasing dark mirrors downward' row by row simplify a 4×4 grid?",
+      "Why does tapping the same mirror twice always return the field to its previous state?"
+    ]
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "id": "grain-mill-chutes",
+  "engine": "flow-network",
+  "title": "Grain Mill & Sifter Grid",
+  "ageRange": "7-11",
+  "skillTag": "Physics & Engineering",
+  "accentColor": "#b45309",
+  "description": "Route grain hopper flow through splitter gates to supply the Stone Mill, Flour Sifter, and Bakery Bins without jamming any chute capacity.",
+  "defaultSeed": 2304,
+  "flowUnit": "kg/m",
+  "maxMoves": 4,
+  "learningGoal": "Explore proportional gravity-chute splitting and merging to avoid mechanical jams while meeting three bakery production targets.",
+  "winMessage": "Chutes flowing smoothly! The Stone Mill, Flour Sifter, and Bakery Bins are all fed with zero grain jams.",
+  "hintText": "Split the North Hopper (16 kg/m) into 8 + 8 and the South Hopper (12 kg/m) into 6 + 6 by opening both lines into the Center Hopper, which feeds 14 kg/m straight to the Flour Sifter.",
+  "completionBadge": "Millwright",
+  "nodes": [
+    {
+      "id": "hopper_north",
+      "label": "North Hopper",
+      "type": "source",
+      "x": 90,
+      "y": 115,
+      "supply": 16
+    },
+    {
+      "id": "hopper_south",
+      "label": "South Hopper",
+      "type": "source",
+      "x": 90,
+      "y": 325,
+      "supply": 12
+    },
+    {
+      "id": "j_north",
+      "label": "North Gate",
+      "type": "junction",
+      "x": 270,
+      "y": 115
+    },
+    {
+      "id": "j_center",
+      "label": "Center Chute",
+      "type": "junction",
+      "x": 430,
+      "y": 220
+    },
+    {
+      "id": "j_south",
+      "label": "South Gate",
+      "type": "junction",
+      "x": 270,
+      "y": 325
+    },
+    {
+      "id": "sink_mill",
+      "label": "Stone Mill",
+      "type": "sink",
+      "x": 660,
+      "y": 85,
+      "demandMin": 7,
+      "demandMax": 9
+    },
+    {
+      "id": "sink_sifter",
+      "label": "Flour Sifter",
+      "type": "sink",
+      "x": 660,
+      "y": 220,
+      "demandMin": 13,
+      "demandMax": 15
+    },
+    {
+      "id": "sink_bakery",
+      "label": "Bakery Bins",
+      "type": "sink",
+      "x": 660,
+      "y": 355,
+      "demandMin": 5,
+      "demandMax": 7
+    }
+  ],
+  "edges": [
+    {
+      "id": "e_hn_jn",
+      "from": "hopper_north",
+      "to": "j_north",
+      "capacity": 16,
+      "defaultOpen": true,
+      "toggleable": false
+    },
+    {
+      "id": "e_hs_js",
+      "from": "hopper_south",
+      "to": "j_south",
+      "capacity": 12,
+      "defaultOpen": true,
+      "toggleable": false
+    },
+    {
+      "id": "e_jn_mill",
+      "from": "j_north",
+      "to": "sink_mill",
+      "capacity": 10,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_jn_mid",
+      "from": "j_north",
+      "to": "j_center",
+      "capacity": 10,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_js_bakery",
+      "from": "j_south",
+      "to": "sink_bakery",
+      "capacity": 8,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_js_mid",
+      "from": "j_south",
+      "to": "j_center",
+      "capacity": 8,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_mid_sifter",
+      "from": "j_center",
+      "to": "sink_sifter",
+      "capacity": 16,
+      "defaultOpen": true,
+      "toggleable": true
+    },
+    {
+      "id": "e_mid_mill",
+      "from": "j_center",
+      "to": "sink_mill",
+      "capacity": 8,
+      "defaultOpen": false,
+      "toggleable": true
+    },
+    {
+      "id": "e_mid_bakery",
+      "from": "j_center",
+      "to": "sink_bakery",
+      "capacity": 8,
+      "defaultOpen": false,
+      "toggleable": true
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Gravity-Flow Splitting, Throughput Limits & Load Merging",
+    "learningGoal": "Explore proportional gravity-chute splitting and merging to avoid mechanical jams while meeting three bakery production targets.",
+    "discussionPrompts": [
+      "Why did opening the Center Chute stop both the Stone Mill and Bakery Bins chutes from jamming?",
+      "How does 8 kg/m from the North Gate plus 6 kg/m from the South Gate give the exact flow the Flour Sifter needs?"
+    ]
+  }
+}

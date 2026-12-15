@@ -1,0 +1,71 @@
+{
+  "id": "transcontinental-train-cars",
+  "engine": "logic-grid",
+  "title": "Transcontinental Train Cars",
+  "ageRange": "8-12",
+  "skillTag": "Deduction & Logic",
+  "accentColor": "#0369a1",
+  "description": "Cross-reference six yardmaster clues to match 4 freight railcars with their cargo manifest and destination depot on the 4×4 logic matrix.",
+  "defaultSeed": 2305,
+  "learningGoal": "Practice structured 4×4 deductive elimination and cross-grid matching on a railway logistics puzzle.",
+  "winMessage": "Freight train manifest verified! Every railcar, cargo load, and destination depot matches the yardmaster's ledger.",
+  "hintText": "Start with Car #1 (Timber → Portland) and Car #4 (Omaha → Iron Rails). Then use Clue 4 to place Car #2's Apples in Denver!",
+  "completionBadge": "Yardmaster",
+  "categories": [
+    {
+      "id": "railcar",
+      "name": "Railcar",
+      "items": ["Car #1", "Car #2", "Car #3", "Car #4"]
+    },
+    {
+      "id": "cargo",
+      "name": "Cargo",
+      "items": ["Timber", "Apples", "Books", "Iron Rails"]
+    },
+    {
+      "id": "depot",
+      "name": "Depot",
+      "items": ["Denver", "Omaha", "Portland", "Sacramento"]
+    }
+  ],
+  "clues": [
+    {
+      "id": "c1",
+      "text": "Car #1 carries Timber to Portland."
+    },
+    {
+      "id": "c2",
+      "text": "The car bound for Omaha carries Iron Rails."
+    },
+    {
+      "id": "c3",
+      "text": "Car #4 is bound for Omaha."
+    },
+    {
+      "id": "c4",
+      "text": "Car #2 carries Apples, and it is not headed to Sacramento."
+    },
+    {
+      "id": "c5",
+      "text": "Car #3 is bound for Sacramento."
+    },
+    {
+      "id": "c6",
+      "text": "The Books are headed to Sacramento."
+    }
+  ],
+  "solution": [
+    ["Car #1", "Timber", "Portland"],
+    ["Car #2", "Apples", "Denver"],
+    ["Car #3", "Books", "Sacramento"],
+    ["Car #4", "Iron Rails", "Omaha"]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "4×4 Transitive Deduction & Elimination Matrix",
+    "learningGoal": "Practice structured 4×4 deductive elimination and cross-grid matching on a railway logistics puzzle.",
+    "discussionPrompts": [
+      "How did combining Clues 2 and 3 prove what Car #4 is carrying?",
+      "Why did knowing Car #2 is not headed to Sacramento leave only one possible depot for the Apples?"
+    ]
+  }
+}

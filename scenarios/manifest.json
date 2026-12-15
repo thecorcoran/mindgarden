@@ -1,5 +1,5 @@
 {
-  "version": "2.2.0",
+  "version": "2.3.0",
   "engines": [
     {
       "id": "number-balance",
@@ -49,6 +49,15 @@
           "accentColor": "#ca8a04",
           "description": "Combine silver and brass mint weights across both scale pans to verify exact coin alloy balances against 14 + 9 gram ingots.",
           "path": "scenarios/number-balance/royal-mint-assay.json"
+        },
+        {
+          "id": "silk-road-spice-scales",
+          "title": "Silk Road Spice Scales",
+          "ageRange": "9-14",
+          "skillTag": "Algebraic Thinking",
+          "accentColor": "#b45309",
+          "description": "Balance saffron and cardamom packets (16 + 11 units) with brass merchant weights across both scale pans.",
+          "path": "scenarios/number-balance/silk-road-spice-scales.json"
         }
       ]
     },
@@ -100,6 +109,15 @@
           "accentColor": "#ea580c",
           "description": "Illuminate every paper lantern in the 3×3 evening courtyard. Each tap toggles the lantern and its orthogonal (+) neighbors.",
           "path": "scenarios/starlight-grid/lantern-courtyard.json"
+        },
+        {
+          "id": "heliostat-mirror-field",
+          "title": "Heliostat Mirror Field",
+          "ageRange": "10-14",
+          "skillTag": "Spatial Logic",
+          "accentColor": "#d97706",
+          "description": "Align all 16 solar mirrors in the 4×4 collector field. Each tap toggles the mirror and its orthogonal (+) neighbors.",
+          "path": "scenarios/starlight-grid/heliostat-mirror-field.json"
         }
       ]
     },
@@ -151,6 +169,15 @@
           "accentColor": "#15803d",
           "description": "Steward a beloved mountain national park through 12 seasonal decisions. Keep Wildlife Habitat, Trail Upkeep, Visitor Access, and Park Budget in healthy balance.",
           "path": "scenarios/card-policy/national-park-steward.json"
+        },
+        {
+          "id": "orbital-habitat-director",
+          "title": "Orbital Habitat Director",
+          "ageRange": "10-14",
+          "skillTag": "Systems & Civics",
+          "accentColor": "#4f46e5",
+          "description": "Lead a peaceful orbital research station through 12 mission cycles. Keep Oxygen, Solar Power, Research Output, and Crew Morale in steady balance.",
+          "path": "scenarios/card-policy/orbital-habitat-director.json"
         }
       ]
     },
@@ -204,6 +231,15 @@
           "accentColor": "#059669",
           "description": "Route rainwater cistern flow through valve manifolds to hydrate the Fern House, Citrus Grove, and Seedlings without exceeding pipe capacity.",
           "path": "scenarios/flow-network/greenhouse-drip-lines.json"
+        },
+        {
+          "id": "grain-mill-chutes",
+          "title": "Grain Mill & Sifter Grid",
+          "ageRange": "7-11",
+          "skillTag": "Physics & Engineering",
+          "accentColor": "#b45309",
+          "description": "Route grain hopper flow through splitter gates to supply the Stone Mill, Flour Sifter, and Bakery Bins without jamming any chute capacity.",
+          "path": "scenarios/flow-network/grain-mill-chutes.json"
         }
       ]
     },
@@ -257,6 +293,15 @@
           "accentColor": "#3730a3",
           "description": "Use six astronomical clues to match 4 guest astronomers with their dome lecture and evening showtime on the 4×4 logic matrix.",
           "path": "scenarios/logic-grid/planetarium-schedule.json"
+        },
+        {
+          "id": "transcontinental-train-cars",
+          "title": "Transcontinental Train Cars",
+          "ageRange": "8-12",
+          "skillTag": "Deduction & Logic",
+          "accentColor": "#0369a1",
+          "description": "Cross-reference six yardmaster clues to match 4 freight railcars with their cargo manifest and destination depot on the 4×4 logic matrix.",
+          "path": "scenarios/logic-grid/transcontinental-train-cars.json"
         }
       ]
     },
@@ -310,6 +355,15 @@
           "accentColor": "#1d4ed8",
           "description": "Pilot a research submersible past basalt walls and heavy currents (cost 2) to collect 3 core specimens and reach the recovery tether within battery limits.",
           "path": "scenarios/grid-tactics/deep-sea-submersible.json"
+        },
+        {
+          "id": "river-levee-defense",
+          "title": "River Levee Defense",
+          "ageRange": "9-13",
+          "skillTag": "Systems & Civics",
+          "accentColor": "#0369a1",
+          "description": "Place limited sandbag barriers each turn against rising floodwaters spreading across low terrain to shield the town clinic and waterworks.",
+          "path": "scenarios/grid-tactics/river-levee-defense.json"
         }
       ]
     },
@@ -363,6 +417,15 @@
           "accentColor": "#92400e",
           "description": "Cross-reference 4 stagecoach mail manifests against the Route Ledger and Postage Rate Table to approve valid dispatches or flag the exact discrepancy.",
           "path": "scenarios/investigation-desk/overland-mail-1861.json"
+        },
+        {
+          "id": "canyon-dig-field-notes",
+          "title": "Canyon Dig Field Notes",
+          "ageRange": "8-12",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#c2410c",
+          "description": "Cross-reference 4 excavation site tags against the Stratum Depth Guide and Pottery Catalog to approve accurate records or flag the exact contradiction.",
+          "path": "scenarios/investigation-desk/canyon-dig-field-notes.json"
         }
       ]
     },
@@ -416,6 +479,15 @@
           "accentColor": "#0284c7",
           "description": "Discover 4 acoustic tuning rules (linear offset, quadratic spacing, modular octave wrap, and Fibonacci-offset lengths) using probe inputs and output predictions.",
           "path": "scenarios/sequence-lab/wind-chime-harmonics.json"
+        },
+        {
+          "id": "harbor-tide-predictor",
+          "title": "Harbor Tide Predictor",
+          "ageRange": "8-12",
+          "skillTag": "Pattern & Number",
+          "accentColor": "#0284c7",
+          "description": "Discover 4 coastal tide-gauge rules (linear step, alternating ebb/flow offset, modular 12-hour wrap, and triangular wave counts) using probe inputs and output predictions.",
+          "path": "scenarios/sequence-lab/harbor-tide-predictor.json"
         }
       ]
     },
@@ -469,6 +541,15 @@
           "accentColor": "#0369a1",
           "description": "Draw observation batches across 4 marsh blinds to estimate migratory flock proportions and choose the most effective nesting-box placement.",
           "path": "scenarios/probability-lab/wetland-bird-banding.json"
+        },
+        {
+          "id": "perseid-meteor-watch",
+          "title": "Perseid Meteor Watch",
+          "ageRange": "9-14",
+          "skillTag": "Probability & Data",
+          "accentColor": "#4f46e5",
+          "description": "Draw sky-sector observation batches across 4 dark-sky ridges to estimate meteor frequency and choose the highest-yield viewing quadrant.",
+          "path": "scenarios/probability-lab/perseid-meteor-watch.json"
         }
       ]
     },
@@ -522,6 +603,15 @@
           "accentColor": "#a16207",
           "description": "Explore 9 timber mill rooms, read the miller's journal entries, and collect the Oak Wedge, Sail Rope, and Wind Vane Chart to restart the millstones safely.",
           "path": "scenarios/story-quest/old-windmill-gears.json"
+        },
+        {
+          "id": "secret-of-the-low-tide",
+          "title": "Secret of the Low Tide",
+          "ageRange": "6-9",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#0891b2",
+          "description": "Explore 9 rocky cove pools, read naturalist field sketches, and gather the Tide Chart, Glass Loupe, and Sea-Star Sketch to document a hidden octopus den.",
+          "path": "scenarios/story-quest/secret-of-the-low-tide.json"
         }
       ]
     }

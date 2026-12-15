@@ -1,0 +1,85 @@
+{
+  "id": "river-levee-defense",
+  "engine": "grid-tactics",
+  "mode": "containment",
+  "title": "River Levee Defense",
+  "ageRange": "9-13",
+  "skillTag": "Systems & Civics",
+  "accentColor": "#0369a1",
+  "description": "Place limited sandbag barriers each turn against rising floodwaters spreading across low terrain to shield the town clinic and waterworks.",
+  "defaultSeed": 2306,
+  "width": 7,
+  "height": 6,
+  "actionsPerTurn": 2,
+  "maxTurns": 6,
+  "windDirection": "E",
+  "learningGoal": "Practice civil flood-defense geometry by linking natural high-ground ridges with minimal sandbag levees under directional river spread.",
+  "winMessage": "Town protected! Both the Town Clinic and Waterworks stayed completely dry while the high water crested.",
+  "loseMessage": "Rising floodwaters reached a protected civic building. Use Undo to connect your sandbag line between the granite ridges!",
+  "hintText": "Connect the northern hill (2,0) down to the central granite ridge (3,3)–(3,4) by placing sandbags along (2,1), (2,2), and (2,3), then seal the southern low gap at (3,5).",
+  "completionBadge": "Levee Engineer",
+  "tiles": [
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall", "label": "Hill" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "hazard" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "protected", "label": "Clinic" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "hazard" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall", "label": "Ridge" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall", "label": "Ridge" },
+      { "terrain": "plain" },
+      { "terrain": "protected", "label": "Water" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Floodplain Geometry, Choke-Point Defense & Turn Planning",
+    "learningGoal": "Practice civil flood-defense geometry by linking natural high-ground ridges with minimal sandbag levees under directional river spread.",
+    "discussionPrompts": [
+      "Why is tying sandbag walls into existing hills and ridges much faster than building a circle around each building?",
+      "How does forecasting where water spreads next turn help you use 2 sandbags per turn effectively?"
+    ]
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "id": "canyon-dig-field-notes",
+  "engine": "investigation-desk",
+  "title": "Canyon Dig Field Notes",
+  "ageRange": "8-12",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#c2410c",
+  "description": "Cross-reference 4 excavation site tags against the Stratum Depth Guide and Pottery Catalog to approve accurate records or flag the exact contradiction.",
+  "defaultSeed": 2307,
+  "deskTitle": "Red Mesa Archaeology Field Tent",
+  "roleBriefing": "Four artifact tags came up from today's canyon excavation pits. Compare each tag's soil depth, era, and pottery style against the Stratum Depth Guide and Pottery Catalog.",
+  "passingScore": 4,
+  "learningGoal": "Build scientific reading skills by verifying stratigraphic depth ranges and material typology across field reference sheets.",
+  "winMessage": "Field catalog verified! Every excavation tag is cleanly documented for the university museum.",
+  "loseMessage": "A few mixed-up excavation tags slipped through. Compare the Stratum Depth Guide and Pottery Catalog closely and try again!",
+  "hintText": "Check three things on each field tag: (1) does the depth in meters match the named stratum layer, (2) does the pottery glaze fit that era, and (3) is the pit sector active?",
+  "completionBadge": "Field Archaeologist",
+  "referenceDocs": [
+    {
+      "id": "stratum-guide",
+      "title": "Stratum Depth Guide",
+      "sections": [
+        {
+          "heading": "Red Mesa Soil Layers",
+          "items": [
+            "Layer A (Upper Silt): 0.0 to 1.5 meters deep — Historic Era (1800s).",
+            "Layer B (Red Clay): 1.5 to 3.5 meters deep — Classic Pueblo Era (1100–1350 AD).",
+            "Layer C (Sandstone Base): 3.5 to 5.5 meters deep — Early Basketmaker Era (400–700 AD)."
+          ]
+        },
+        {
+          "heading": "Active Excavation Sectors",
+          "items": [
+            "Sectors North-1, East-2, and South-3 are active dig pits.",
+            "Sector West-4 is a protected rock-art overhang — NO digging is permitted there."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pottery-catalog",
+      "title": "Pottery Style Catalog",
+      "sections": [
+        {
+          "heading": "Diagnostic Pottery Features",
+          "items": [
+            "Black-on-White Geometric Bowls: Classic Pueblo Era (Layer B, 1.5–3.5 m).",
+            "Woven Yucca Baskets & Plain Gray Ware: Early Basketmaker Era (Layer C, 3.5–5.5 m).",
+            "Blue Transfer-Print Porcelain: Historic 1800s trade ware (Layer A, 0.0–1.5 m only)."
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "tag-201",
+      "title": "Field Tag #201 — Geometric Bowl Sherd",
+      "subtitle": "Sector East-2 — Morning Screen Find",
+      "fields": [
+        { "label": "Pit Sector", "value": "East-2 (Active)" },
+        { "label": "Recorded Depth", "value": "2.4 meters" },
+        { "label": "Soil Layer", "value": "Layer B (Red Clay)" },
+        { "label": "Artifact Description", "value": "Black-on-White Geometric Bowl rim sherd" }
+      ],
+      "correctVerdict": "approve",
+      "flagReasons": [
+        { "id": "depth-mismatch", "label": "Recorded depth does not match the named soil layer" },
+        { "id": "era-mismatch", "label": "Pottery style belongs to a completely different era/layer" },
+        { "id": "restricted-sector", "label": "Tagged inside a protected no-dig sector" }
+      ],
+      "explanation": "Approved: East-2 is an active pit, 2.4 meters sits squarely inside Layer B (1.5–3.5 m), and Black-on-White Geometric pottery matches Classic Pueblo Layer B."
+    },
+    {
+      "id": "tag-208",
+      "title": "Field Tag #208 — Plain Gray Jar",
+      "subtitle": "Sector North-1 — Deep Trench Find",
+      "fields": [
+        { "label": "Pit Sector", "value": "North-1 (Active)" },
+        { "label": "Recorded Depth", "value": "1.1 meters" },
+        { "label": "Soil Layer", "value": "Layer C (Sandstone Base)" },
+        { "label": "Artifact Description", "value": "Plain Gray Ware vessel fragment" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "depth-mismatch",
+      "flagReasons": [
+        { "id": "depth-mismatch", "label": "Recorded depth does not match the named soil layer" },
+        { "id": "era-mismatch", "label": "Pottery style belongs to a completely different era/layer" },
+        { "id": "restricted-sector", "label": "Tagged inside a protected no-dig sector" }
+      ],
+      "explanation": "Flagged (Depth Mismatch): Layer C (Sandstone Base) starts at 3.5 meters deep, so a depth of 1.1 meters belongs in Layer A (Upper Silt) — the tag depth was misrecorded."
+    },
+    {
+      "id": "tag-214",
+      "title": "Field Tag #214 — Blue Porcelain Plate",
+      "subtitle": "Sector South-3 — Afternoon Screen Find",
+      "fields": [
+        { "label": "Pit Sector", "value": "South-3 (Active)" },
+        { "label": "Recorded Depth", "value": "4.2 meters" },
+        { "label": "Soil Layer", "value": "Layer C (Sandstone Base)" },
+        { "label": "Artifact Description", "value": "Blue Transfer-Print Porcelain plate fragment" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "era-mismatch",
+      "flagReasons": [
+        { "id": "depth-mismatch", "label": "Recorded depth does not match the named soil layer" },
+        { "id": "era-mismatch", "label": "Pottery style belongs to a completely different era/layer" },
+        { "id": "restricted-sector", "label": "Tagged inside a protected no-dig sector" }
+      ],
+      "explanation": "Flagged (Era Mismatch): Blue Transfer-Print Porcelain is Historic 1800s trade ware (Layer A only) and could not originate undisturbed in Early Basketmaker Layer C (400–700 AD)."
+    },
+    {
+      "id": "tag-219",
+      "title": "Field Tag #219 — Woven Yucca Sandal",
+      "subtitle": "Sector West-4 — Alcove Test Pit",
+      "fields": [
+        { "label": "Pit Sector", "value": "West-4" },
+        { "label": "Recorded Depth", "value": "4.0 meters" },
+        { "label": "Soil Layer", "value": "Layer C (Sandstone Base)" },
+        { "label": "Artifact Description", "value": "Woven Yucca fiber fragment" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "restricted-sector",
+      "flagReasons": [
+        { "id": "depth-mismatch", "label": "Recorded depth does not match the named soil layer" },
+        { "id": "era-mismatch", "label": "Pottery style belongs to a completely different era/layer" },
+        { "id": "restricted-sector", "label": "Tagged inside a protected no-dig sector" }
+      ],
+      "explanation": "Flagged (Restricted Sector): Sector West-4 is a protected rock-art overhang where no excavation is permitted under site rules."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Stratigraphic Reading, Range Verification & Evidence Checking",
+    "learningGoal": "Build scientific reading skills by verifying stratigraphic depth ranges and material typology across field reference sheets.",
+    "discussionPrompts": [
+      "Why do archaeologists measure exact soil depth (stratigraphy) for every single artifact they find?",
+      "How did checking the Pottery Catalog catch the Blue Transfer-Print Porcelain in Layer C?"
+    ]
+  }
+}
