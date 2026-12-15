@@ -51,6 +51,22 @@ const ENGINE_ICONS = {
     <path d="M5.5 6.5l1 1 1.8-2" />
     <path d="M11.3 12.2l1 1 1.8-2" />
     <path d="M16.8 17.7l1 1 1.8-2" />
+  </svg>`,
+
+  'grid-tactics': `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="2.5" />
+    <path d="M3.5 12h17" stroke-opacity="0.35" />
+    <path d="M12 3.5v17" stroke-opacity="0.35" />
+    <polygon points="12 6.5 14.2 12 12 17.5 9.8 12 12 6.5" fill="currentColor" fill-opacity="0.25" />
+    <circle cx="12" cy="12" r="1.4" fill="currentColor" />
+  </svg>`,
+
+  'investigation-desk': `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M5 4.5h9.5l3 3v12a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 19.5V6A1.5 1.5 0 0 1 5 4.5z" />
+    <path d="M7 9h6" />
+    <path d="M7 12.5h3.5" />
+    <circle cx="14.5" cy="14.5" r="3" fill="currentColor" fill-opacity="0.2" />
+    <path d="M16.8 16.8L20 20" />
   </svg>`
 };
 
@@ -64,7 +80,9 @@ const DEFAULT_ENGINE_ACCENTS = {
   'starlight-grid': '#d97706',
   'card-policy': '#0f766e',
   'flow-network': '#0284c7',
-  'logic-grid': '#7c3aed'
+  'logic-grid': '#7c3aed',
+  'grid-tactics': '#ea580c',
+  'investigation-desk': '#b45309'
 };
 
 /**

@@ -1,0 +1,86 @@
+{
+  "id": "timberline-firebreak",
+  "engine": "grid-tactics",
+  "mode": "containment",
+  "title": "Timberline Firebreak",
+  "ageRange": "10-14",
+  "skillTag": "Systems & Civics",
+  "accentColor": "#15803d",
+  "description": "Place limited firebreaks each turn against an eastward-blowing wildfire to shield the ranger station and watershed cabins until the fire runs out of fuel.",
+  "defaultSeed": 602,
+  "width": 7,
+  "height": 6,
+  "actionsPerTurn": 2,
+  "maxTurns": 6,
+  "windDirection": "E",
+  "learningGoal": "Apply turn-based containment strategy by connecting natural river barriers with minimal firebreaks under directional wind spread.",
+  "winMessage": "Wildfire contained! Both the Ranger Station and Watershed Cabin are completely safe.",
+  "loseMessage": "The wildfire broke through to a protected structure. Use Undo to anchor your firebreaks against the river barriers!",
+  "hintText": "Connect the northern river tile (2,0) down to the central river tiles (3,3)–(3,4) by placing firebreaks along column 2 at (2,1), (2,2), and (2,3), then seal the southern gap at (3,5).",
+  "completionBadge": "Fire Marshal",
+  "tiles": [
+    [
+      { "terrain": "forest" },
+      { "terrain": "forest" },
+      { "terrain": "water", "label": "River" },
+      { "terrain": "forest" },
+      { "terrain": "forest" },
+      { "terrain": "forest" },
+      { "terrain": "forest" }
+    ],
+    [
+      { "terrain": "hazard" },
+      { "terrain": "forest" },
+      { "terrain": "plain" },
+      { "terrain": "forest" },
+      { "terrain": "forest" },
+      { "terrain": "protected", "label": "Ranger" },
+      { "terrain": "forest" }
+    ],
+    [
+      { "terrain": "forest" },
+      { "terrain": "plain" },
+      { "terrain": "forest" },
+      { "terrain": "plain" },
+      { "terrain": "forest" },
+      { "terrain": "forest" },
+      { "terrain": "forest" }
+    ],
+    [
+      { "terrain": "hazard" },
+      { "terrain": "forest" },
+      { "terrain": "plain" },
+      { "terrain": "water", "label": "River" },
+      { "terrain": "forest" },
+      { "terrain": "forest" },
+      { "terrain": "forest" }
+    ],
+    [
+      { "terrain": "forest" },
+      { "terrain": "plain" },
+      { "terrain": "forest" },
+      { "terrain": "water", "label": "River" },
+      { "terrain": "plain" },
+      { "terrain": "protected", "label": "Cabin" },
+      { "terrain": "forest" }
+    ],
+    [
+      { "terrain": "forest" },
+      { "terrain": "forest" },
+      { "terrain": "forest" },
+      { "terrain": "forest" },
+      { "terrain": "forest" },
+      { "terrain": "forest" },
+      { "terrain": "forest" }
+    ]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Systems defense, choke-point geometry, and directional spread forecasting",
+    "learningGoal": "Apply turn-based containment strategy by connecting natural river barriers with minimal firebreaks under directional wind spread.",
+    "discussionPrompts": [
+      "Why is building a firebreak that links existing river segments much faster than trying to surround each cabin individually?",
+      "How does the eastward wind change which tiles you need to block first?",
+      "What trade-offs do real forestry crews face when choosing where to cut a containment line?"
+    ]
+  }
+}

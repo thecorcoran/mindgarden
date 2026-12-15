@@ -1,0 +1,148 @@
+{
+  "id": "museum-forgery-audit",
+  "engine": "investigation-desk",
+  "title": "Museum Forgery Audit",
+  "ageRange": "10-14",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#be123c",
+  "description": "Cross-reference 4 artifact provenance records against the Historical Timeline and Lab Material Notes to certify authentic pieces or pinpoint the specific anachronism.",
+  "defaultSeed": 802,
+  "deskTitle": "Curator's Authentication Lab",
+  "roleBriefing": "Four newly donated artifacts are awaiting display certification. Compare each artifact's claimed date and lab composition against the Historical Timeline and Lab Material Notes.",
+  "passingScore": 4,
+  "learningGoal": "Build historical literacy and analytical reading by spotting chronological anachronisms and material contradictions across primary and scientific notes.",
+  "winMessage": "Audit certified! You separated genuine history from clever forgeries by catching every material anachronism.",
+  "loseMessage": "One or more historical anachronisms slipped past the lab. Review the timeline notes and run the audit again!",
+  "hintText": "Compare each artifact's claimed year against the invention year of its pigments, metals, or paper in the Historical Timeline and Lab Material Notes.",
+  "completionBadge": "Chief Archivist",
+  "referenceDocs": [
+    {
+      "id": "timeline",
+      "title": "Historical Timeline",
+      "sections": [
+        {
+          "heading": "Pigments & Dyes",
+          "items": [
+            "Natural Ultramarine (ground lapis lazuli): used in Europe from the 1300s onward.",
+            "Synthetic Prussian Blue: first synthesized in Berlin in 1704.",
+            "Titanium White: commercialized for artists in the 1920s."
+          ]
+        },
+        {
+          "heading": "Metals & Paper",
+          "items": [
+            "Cast Brass (copper + zinc): widely used in Renaissance instruments (1400s–1600s).",
+            "Refined Aluminum metal: first isolated in 1825; industrial refining began in the 1880s.",
+            "Bleached Wood-Pulp Paper: invented and manufactured starting in the 1840s."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lab-notes",
+      "title": "Lab Material Notes",
+      "sections": [
+        {
+          "heading": "Authentic Period Signatures",
+          "items": [
+            "15th-century European manuscripts were written on animal-skin parchment or rag linen paper.",
+            "Roman military buckles (1st–4th century AD) were cast in bronze (copper + tin) or iron — never aluminum.",
+            "16th-century Venetian navigational instruments used hand-engraved cast brass."
+          ]
+        },
+        {
+          "heading": "Common Forgery Clues",
+          "items": [
+            "A pigment, alloy, or paper type that did not exist in the claimed century proves a modern forgery or later repainting."
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "venetian-astrolabe",
+      "title": "Venetian Mariner's Astrolabe",
+      "subtitle": "Accession #A-104 — Claimed Date: 1580 AD",
+      "fields": [
+        { "label": "Claimed Origin", "value": "Venice, Italy (1580 AD)" },
+        { "label": "Primary Material", "value": "Cast brass (72% copper, 28% zinc)" },
+        { "label": "Craftsmanship", "value": "Hand-engraved degree scale with uneven chisel marks" },
+        { "label": "Provenance", "value": "Listed in a 1582 Venetian merchant estate inventory" }
+      ],
+      "correctVerdict": "approve",
+      "flagReasons": [
+        { "id": "anachronistic-pigment", "label": "Pigment did not exist in the claimed century" },
+        { "id": "modern-metal", "label": "Contains a metal not refined until centuries later" },
+        { "id": "modern-paper", "label": "Paper substrate was not invented until the 1840s" }
+      ],
+      "explanation": "Certified Authentic: Cast brass (copper + zinc) and hand-engraved scales match 16th-century Venetian navigational instruments, and the 1582 estate record fits the claimed 1580 date."
+    },
+    {
+      "id": "dutch-harbor",
+      "title": "\"Winter Sails at Haarlem\" Oil Painting",
+      "subtitle": "Accession #P-219 — Claimed Date: 1640 AD",
+      "fields": [
+        { "label": "Claimed Origin", "value": "Dutch Republic (1640 AD)" },
+        { "label": "Canvas & Medium", "value": "Hand-woven linen canvas with linseed oil paint" },
+        { "label": "Lab Pigment Scan", "value": "Sky layer contains Synthetic Prussian Blue" },
+        { "label": "Signature", "value": "Signed in dark umber at lower right" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "anachronistic-pigment",
+      "flagReasons": [
+        { "id": "anachronistic-pigment", "label": "Pigment did not exist in the claimed century" },
+        { "id": "modern-metal", "label": "Contains a metal not refined until centuries later" },
+        { "id": "modern-paper", "label": "Paper substrate was not invented until the 1840s" }
+      ],
+      "explanation": "Flagged (Anachronistic Pigment): Synthetic Prussian Blue was first synthesized in 1704 — 64 years after this painting's claimed 1640 date."
+    },
+    {
+      "id": "roman-buckle",
+      "title": "Roman Legionary Belt Buckle",
+      "subtitle": "Accession #M-088 — Claimed Date: 150 AD",
+      "fields": [
+        { "label": "Claimed Origin", "value": "Roman Frontier, Gaul (150 AD)" },
+        { "label": "XRF Metal Scan", "value": "Copper alloy containing 12% refined aluminum" },
+        { "label": "Surface Patina", "value": "Greenish surface oxidation" },
+        { "label": "Donation Note", "value": "Purchased at an estate auction in 1998" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "modern-metal",
+      "flagReasons": [
+        { "id": "anachronistic-pigment", "label": "Pigment did not exist in the claimed century" },
+        { "id": "modern-metal", "label": "Contains a metal not refined until centuries later" },
+        { "id": "modern-paper", "label": "Paper substrate was not invented until the 1840s" }
+      ],
+      "explanation": "Flagged (Modern Metal): Roman military buckles were cast in bronze (copper + tin) or iron. Refined aluminum was not isolated until 1825, making a 150 AD aluminum alloy impossible."
+    },
+    {
+      "id": "florentine-herbal",
+      "title": "Illuminated Florentine Herbal Folio",
+      "subtitle": "Accession #B-312 — Claimed Date: 1495 AD",
+      "fields": [
+        { "label": "Claimed Origin", "value": "Florence, Italy (1495 AD)" },
+        { "label": "Ink & Pigment", "value": "Iron-gall ink with natural lapis lazuli ultramarine" },
+        { "label": "Fiber Microscopy", "value": "Printed on bleached wood-pulp paper" },
+        { "label": "Binding", "value": "Brown calfskin cover" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "modern-paper",
+      "flagReasons": [
+        { "id": "anachronistic-pigment", "label": "Pigment did not exist in the claimed century" },
+        { "id": "modern-metal", "label": "Contains a metal not refined until centuries later" },
+        { "id": "modern-paper", "label": "Paper substrate was not invented until the 1840s" }
+      ],
+      "explanation": "Flagged (Modern Paper): Natural ultramarine was available in 1495, but 15th-century manuscripts used parchment or rag linen paper — bleached wood-pulp paper was not manufactured until the 1840s."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Chronological reasoning, scientific-historical cross-referencing, and spotting anachronisms",
+    "learningGoal": "Build historical literacy and analytical reading by spotting chronological anachronisms and material contradictions across primary and scientific notes.",
+    "discussionPrompts": [
+      "Why do museum scientists use chemistry and microscopy alongside historical documents to authenticate art?",
+      "What made the Florentine Herbal Folio tricky — which details were historically accurate and which single detail gave it away?",
+      "Can you think of a modern material today that would immediately expose a fake 19th-century artifact?"
+    ]
+  }
+}

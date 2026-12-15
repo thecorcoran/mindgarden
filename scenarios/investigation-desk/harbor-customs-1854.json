@@ -1,0 +1,158 @@
+{
+  "id": "harbor-customs-1854",
+  "engine": "investigation-desk",
+  "title": "Harbor Customs Desk (1854)",
+  "ageRange": "9-13",
+  "skillTag": "Reading & Evidence",
+  "accentColor": "#b45309",
+  "description": "Inspect 4 incoming cargo manifests against the Port Rulebook and Tariff Ledger to approve valid ships or flag the exact discrepancy.",
+  "defaultSeed": 701,
+  "deskTitle": "Astoria Customs House — Autumn 1854",
+  "roleBriefing": "You are the Harbor Inspector for the 1854 shipping season. Verify every vessel's manifest against the Port Rulebook and Tariff Ledger before clearing it to unload.",
+  "passingScore": 4,
+  "learningGoal": "Practice close reading, cross-referencing structured reference tables, and citing exact textual evidence for verification decisions.",
+  "winMessage": "Customs audit cleared! You verified all 4 ships with 100% accuracy and kept the harbor safe and compliant.",
+  "loseMessage": "A few harbor discrepancies slipped past the desk. Review the evidence notes and try the inspection shift again!",
+  "hintText": "Check four things on every manifest: (1) is the cargo allowed, (2) is the vessel within its tonnage limit, (3) is the permit dated 1854, and (4) is the origin port on the approved list?",
+  "completionBadge": "Harbor Inspector",
+  "referenceDocs": [
+    {
+      "id": "rulebook",
+      "title": "Port Rulebook",
+      "sections": [
+        {
+          "heading": "Vessel Tonnage Limits",
+          "items": [
+            "Single-deck Schooner: maximum cargo load is 120 tons.",
+            "Two-masted Brigantine: maximum cargo load is 220 tons.",
+            "Paddle Steamship: maximum cargo load is 400 tons."
+          ]
+        },
+        {
+          "heading": "Restricted & Prohibited Cargo",
+          "items": [
+            "Unsealed black powder or loose blasting caps are strictly prohibited at civilian wharves.",
+            "Timber, grain, flour, wool, tea, silk, and salted provisions are permitted standard cargo."
+          ]
+        },
+        {
+          "heading": "Harbor Permits",
+          "items": [
+            "All harbor docking permits must be issued for the current year (1854).",
+            "Any permit dated 1853 or earlier is expired and must be flagged for renewal."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ledger",
+      "title": "Tariff & Port Ledger",
+      "sections": [
+        {
+          "heading": "Approved Trade Ports",
+          "items": [
+            "Portland, San Francisco, Honolulu, Victoria, and Canton are cleared trade ports.",
+            "Standard barrel weights: Flour = 200 lbs/barrel; Salt Pork = 250 lbs/barrel."
+          ]
+        },
+        {
+          "heading": "Duty Rates (1854)",
+          "items": [
+            "Timber & Building Stone: Duty-free under the Coastal Charter.",
+            "Tea, Silk & Spices: 10% customs duty collected upon unloading."
+          ]
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "id": "morning-star",
+      "title": "Schooner \"Morning Star\"",
+      "subtitle": "Berth 2 — Incoming Coastal Timber Shipment",
+      "fields": [
+        { "label": "Vessel Class", "value": "Single-deck Schooner" },
+        { "label": "Origin Port", "value": "Portland" },
+        { "label": "Declared Cargo", "value": "Milled Cedar Timber & Shingles" },
+        { "label": "Cargo Weight", "value": "110 tons" },
+        { "label": "Harbor Permit", "value": "Issued May 12, 1854 (Valid)" }
+      ],
+      "correctVerdict": "approve",
+      "flagReasons": [
+        { "id": "restricted-cargo", "label": "Restricted or prohibited cargo on board" },
+        { "id": "overweight-vessel", "label": "Cargo exceeds vessel class tonnage limit" },
+        { "id": "expired-permit", "label": "Harbor docking permit is expired" }
+      ],
+      "explanation": "Approved: Cedar timber is permitted cargo, 110 tons is within the 120-ton schooner limit, Portland is an approved port, and the May 1854 permit is current."
+    },
+    {
+      "id": "silver-gull",
+      "title": "Brigantine \"Silver Gull\"",
+      "subtitle": "Berth 4 — Mining Supply Consignment",
+      "fields": [
+        { "label": "Vessel Class", "value": "Two-masted Brigantine" },
+        { "label": "Origin Port", "value": "San Francisco" },
+        { "label": "Declared Cargo", "value": "Pickaxes, Canvas Tents, and Unsealed Black Powder Kegs" },
+        { "label": "Cargo Weight", "value": "180 tons" },
+        { "label": "Harbor Permit", "value": "Issued July 4, 1854" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "restricted-cargo",
+      "flagReasons": [
+        { "id": "restricted-cargo", "label": "Restricted or prohibited cargo on board" },
+        { "id": "overweight-vessel", "label": "Cargo exceeds vessel class tonnage limit" },
+        { "id": "expired-permit", "label": "Harbor docking permit is expired" }
+      ],
+      "explanation": "Flagged (Restricted Cargo): Although the weight (180 of 220 tons) and 1854 permit are valid, the Port Rulebook strictly prohibits unsealed black powder kegs at civilian wharves."
+    },
+    {
+      "id": "cove-wren",
+      "title": "Schooner \"Cove Wren\"",
+      "subtitle": "Berth 1 — Autumn Grain & Provisions",
+      "fields": [
+        { "label": "Vessel Class", "value": "Single-deck Schooner" },
+        { "label": "Origin Port", "value": "Victoria" },
+        { "label": "Declared Cargo", "value": "Barrels of Flour and Salted Provisions" },
+        { "label": "Cargo Weight", "value": "155 tons" },
+        { "label": "Harbor Permit", "value": "Issued August 29, 1854" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "overweight-vessel",
+      "flagReasons": [
+        { "id": "restricted-cargo", "label": "Restricted or prohibited cargo on board" },
+        { "id": "overweight-vessel", "label": "Cargo exceeds vessel class tonnage limit" },
+        { "id": "expired-permit", "label": "Harbor docking permit is expired" }
+      ],
+      "explanation": "Flagged (Overweight Vessel): A single-deck schooner has a maximum legal cargo load of 120 tons, so 155 tons exceeds the safe tonnage limit by 35 tons."
+    },
+    {
+      "id": "pacific-crest",
+      "title": "Steamship \"Pacific Crest\"",
+      "subtitle": "Berth 6 — Trans-Pacific Tea & Silk",
+      "fields": [
+        { "label": "Vessel Class", "value": "Paddle Steamship" },
+        { "label": "Origin Port", "value": "Canton" },
+        { "label": "Declared Cargo", "value": "Crated Green Tea and Raw Silk Bolts" },
+        { "label": "Cargo Weight", "value": "310 tons" },
+        { "label": "Harbor Permit", "value": "Issued November 14, 1853" }
+      ],
+      "correctVerdict": "flag",
+      "correctReasonId": "expired-permit",
+      "flagReasons": [
+        { "id": "restricted-cargo", "label": "Restricted or prohibited cargo on board" },
+        { "id": "overweight-vessel", "label": "Cargo exceeds vessel class tonnage limit" },
+        { "id": "expired-permit", "label": "Harbor docking permit is expired" }
+      ],
+      "explanation": "Flagged (Expired Permit): The cargo and 310-ton weight (under the 400-ton steamship cap) are valid, but the harbor permit is dated November 14, 1853 — expired under 1854 port rules."
+    }
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Close reading, multi-source cross-referencing, and evidence-based verification",
+    "learningGoal": "Practice close reading, cross-referencing structured reference tables, and citing exact textual evidence for verification decisions.",
+    "discussionPrompts": [
+      "Which fields on a manifest were easiest to overlook if you didn't check them one by one?",
+      "Why is citing the exact reason for flagging a document more useful than just saying 'rejected'?",
+      "How did highlighting key rules in the Reference Binder help you compare facts?"
+    ]
+  }
+}

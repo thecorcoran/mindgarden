@@ -1,0 +1,94 @@
+{
+  "id": "mars-rover-route",
+  "engine": "grid-tactics",
+  "mode": "route",
+  "title": "Mars Rover Survey",
+  "ageRange": "8-12",
+  "skillTag": "Spatial Logic",
+  "accentColor": "#ea580c",
+  "description": "Guide a solar rover across plains, rough crater ridges (cost 2), and impassable cliffs to gather 3 core samples and reach the relay pad within a tight energy budget.",
+  "defaultSeed": 501,
+  "width": 7,
+  "height": 7,
+  "startPos": { "x": 0, "y": 0 },
+  "energyBudget": 19,
+  "learningGoal": "Practice shortest-path route planning, multi-stop ordering, and terrain-cost trade-offs under a fixed energy budget.",
+  "winMessage": "Survey complete! All 3 Martian core samples are safely aboard at the relay pad with solar power to spare.",
+  "loseMessage": "The rover's solar battery ran dry before reaching the relay pad. Use Undo to rethink your route around rough ridges!",
+  "hintText": "Avoid stepping on rough ridges (cost 2) whenever a smooth plain (cost 1) goes around them. Visit the middle sample (2,2), loop up to the north sample (5,0), then head south through the central corridor to (5,5) and the relay pad.",
+  "completionBadge": "Rover Navigator",
+  "tiles": [
+    [
+      { "terrain": "plain", "label": "Start" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall" },
+      { "terrain": "plain" },
+      { "terrain": "sample", "label": "Core B" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "plain" },
+      { "terrain": "wall" },
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "rough" },
+      { "terrain": "sample", "label": "Core A" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "wall" },
+      { "terrain": "rough" }
+    ],
+    [
+      { "terrain": "wall" },
+      { "terrain": "wall" },
+      { "terrain": "rough" },
+      { "terrain": "wall" },
+      { "terrain": "plain" },
+      { "terrain": "wall" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "wall" },
+      { "terrain": "rough" },
+      { "terrain": "wall" },
+      { "terrain": "rough" },
+      { "terrain": "sample", "label": "Core C" },
+      { "terrain": "plain" }
+    ],
+    [
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "plain" },
+      { "terrain": "goal", "label": "Relay" }
+    ]
+  ],
+  "pedagogy": {
+    "cognitiveSkill": "Spatial pathfinding, weighted cost estimation, and multi-target route optimization",
+    "learningGoal": "Practice shortest-path route planning, multi-stop ordering, and terrain-cost trade-offs under a fixed energy budget.",
+    "discussionPrompts": [
+      "When is taking a 2-step detour on smooth plains better than crossing a single rough crater ridge?",
+      "In what order did you collect the three core samples, and how did that affect your remaining energy?",
+      "How do real planetary rovers like Perseverance plan routes around steep terrain?"
+    ]
+  }
+}

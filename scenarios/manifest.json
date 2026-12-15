@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.5.0",
   "engines": [
     {
       "id": "number-balance",
@@ -122,6 +122,58 @@
           "accentColor": "#4f46e5",
           "description": "Cross-reference six field clues to match four explorers with their precision instrument and camp role before departure.",
           "path": "scenarios/logic-grid/expedition-manifest.json"
+        }
+      ]
+    },
+    {
+      "id": "grid-tactics",
+      "name": "Grid Tactics",
+      "accentColor": "#ea580c",
+      "description": "Turn-based tactical map puzzles for energy-budget route planning and directional hazard containment.",
+      "scenarios": [
+        {
+          "id": "mars-rover-route",
+          "title": "Mars Rover Survey",
+          "ageRange": "8-12",
+          "skillTag": "Spatial Logic",
+          "accentColor": "#ea580c",
+          "description": "Guide a solar rover across plains, rough crater ridges (cost 2), and impassable cliffs to gather 3 core samples and reach the relay pad within a tight energy budget.",
+          "path": "scenarios/grid-tactics/mars-rover-route.json"
+        },
+        {
+          "id": "timberline-firebreak",
+          "title": "Timberline Firebreak",
+          "ageRange": "10-14",
+          "skillTag": "Systems & Civics",
+          "accentColor": "#15803d",
+          "description": "Place limited firebreaks each turn against an eastward-blowing wildfire to shield the ranger station and watershed cabins until the fire runs out of fuel.",
+          "path": "scenarios/grid-tactics/timberline-firebreak.json"
+        }
+      ]
+    },
+    {
+      "id": "investigation-desk",
+      "name": "Investigation Desk",
+      "accentColor": "#b45309",
+      "description": "Document-verification puzzles where you cross-reference dossiers against historical rulebooks, timelines, and lab notes.",
+      "scenarios": [
+        {
+          "id": "harbor-customs-1854",
+          "title": "Harbor Customs Desk (1854)",
+          "ageRange": "9-13",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#b45309",
+          "description": "Inspect 4 incoming cargo manifests against the Port Rulebook and Tariff Ledger to approve valid ships or flag the exact discrepancy.",
+          "path": "scenarios/investigation-desk/harbor-customs-1854.json"
+        },
+        {
+          "id": "museum-forgery-audit",
+          "title": "Museum Forgery Audit",
+          "ageRange": "10-14",
+          "skillTag": "Reading & Evidence",
+          "accentColor": "#be123c",
+          "description": "Cross-reference 4 artifact provenance records against the Historical Timeline and Lab Material Notes to certify authentic pieces or pinpoint the specific anachronism.",
+          "path": "scenarios/investigation-desk/museum-forgery-audit.json"
         }
       ]
     }

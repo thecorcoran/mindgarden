@@ -1,0 +1,216 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Investigation Desk Scenario Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "engine",
+    "title",
+    "ageRange",
+    "skillTag",
+    "accentColor",
+    "description",
+    "defaultSeed",
+    "deskTitle",
+    "roleBriefing",
+    "referenceDocs",
+    "cases",
+    "passingScore",
+    "learningGoal",
+    "winMessage",
+    "loseMessage",
+    "hintText",
+    "completionBadge",
+    "pedagogy"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "engine": {
+      "const": "investigation-desk"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ageRange": {
+      "type": "string",
+      "pattern": "^[0-9]+-[0-9]+$"
+    },
+    "skillTag": {
+      "type": "string",
+      "enum": [
+        "Algebraic Thinking",
+        "Spatial Logic",
+        "Systems & Civics",
+        "Deduction & Logic",
+        "Physics & Engineering",
+        "Probability & Data",
+        "Pattern & Number",
+        "Reading & Evidence"
+      ]
+    },
+    "accentColor": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "defaultSeed": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "deskTitle": {
+      "type": "string",
+      "minLength": 1
+    },
+    "roleBriefing": {
+      "type": "string",
+      "minLength": 1
+    },
+    "referenceDocs": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "sections"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sections": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["heading", "items"],
+              "properties": {
+                "heading": { "type": "string", "minLength": 1 },
+                "items": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": { "type": "string", "minLength": 1 }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "cases": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "subtitle",
+          "fields",
+          "correctVerdict",
+          "flagReasons",
+          "explanation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "title": { "type": "string", "minLength": 1 },
+          "subtitle": { "type": "string", "minLength": 1 },
+          "fields": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["label", "value"],
+              "properties": {
+                "label": { "type": "string", "minLength": 1 },
+                "value": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "correctVerdict": {
+            "type": "string",
+            "enum": ["approve", "flag"]
+          },
+          "flagReasons": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["id", "label"],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9][a-z0-9-]*$"
+                },
+                "label": { "type": "string", "minLength": 1 }
+              }
+            }
+          },
+          "correctReasonId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "explanation": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "passingScore": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "learningGoal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "winMessage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "loseMessage": {
+      "type": "string",
+      "minLength": 1
+    },
+    "hintText": {
+      "type": "string",
+      "minLength": 1
+    },
+    "completionBadge": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pedagogy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cognitiveSkill", "learningGoal", "discussionPrompts"],
+      "properties": {
+        "cognitiveSkill": { "type": "string", "minLength": 1 },
+        "learningGoal": { "type": "string", "minLength": 1 },
+        "discussionPrompts": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}
